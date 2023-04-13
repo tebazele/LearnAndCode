@@ -1,92 +1,76 @@
-# 
-
 # **Learn & Code Curriculum for In Time Tec**
 
-Welcome to Learn & Code, a comprehensive internal course designed to help first-year engineers at In Time Tec develop the necessary skills and knowledge to advance in their careers. This curriculum revolves around Clean Code principles by Bob Martin and incorporates In Time Tec's Quality Manifesto. By the end of this 4.5-month course, you will have a strong foundation in various development concepts and practices, with an emphasis on clean coding principles.
+Welcome to Learn & Code, a comprehensive internal course designed to help first-year engineers at In Time Tec develop the necessary skills and knowledge to advance in their careers. This curriculum revolves around Clean Code principles by Bob Martin and incorporates In Time Tec's Quality Manifesto. By the end of this 4-month course, you will have a strong foundation in various development concepts and practices, with an emphasis on clean coding principles.
 
 ## **Course Duration**
+This course will be conducted over a period of 16 weeks, with each week dedicated to a specific topic.
 
-This course will be conducted over a period of 18 weeks, with each week dedicated to a specific topic.
+## **Project Selection**
+At the beginning of the course, each participant will choose one of their current or recent projects to use as a case study throughout the course. Encourage them to select a project that could benefit from improved code quality, better documentation, or enhanced test coverage.
+
+## **Mentorship**
+Each participant will be assigned a mentor who will meet with them on a weekly basis to provide guidance, support, and feedback on their project improvements and learnings.
 
 ## **Course Outline**
+### Week 1: Introduction to In Time Tec's Quality Manifesto & Clean Code Principles by Bob Martin
+Clean Code: Chapters 1 & 2
+Notes: Discuss the importance of clean code and introduce the quality manifesto, focusing on how these principles align with customer-centric design.
+Assignment: Write a reflection on the importance of clean code and how it can contribute to better customer-centric solutions. Choose a current or recent project to use as a case study throughout the course.
 
-Week 1: Introduction to In Time Tec's Quality Manifesto & Clean Code Principles by Bob Martin
-
-- Clean Code: Chapters 1 & 2
-- Notes: Discuss the importance of clean code and introduce the quality manifesto, focusing on how these principles align with customer-centric design.
-- Assignment: Write a reflection on the importance of clean code and how it can contribute to better customer-centric solutions.
-
-Week 2-3: Meaningful Names & Functions
-
+### Week 2-3: Meaningful Names & Functions
 - Clean Code: Chapters 2 & 3
 - Notes: Focus on naming conventions and writing efficient, readable functions, relating these practices to the importance of clear technical documentation in the Quality Manifesto.
-- Assignment: Refactor a given code snippet by improving function and variable names, and write a brief explanation of your changes.
+- Assignment: Refactor your chosen project by improving function and variable names. Discuss your changes with your mentor during your weekly meeting.
 
-Week 4-5: Comments & Formatting
-
+### Week 4-5: Comments & Formatting
 - Clean Code: Chapters 4 & 5
 - Notes: Learn about the role of comments and formatting in code readability, and how these practices contribute to In Time Tec's emphasis on technical documentation and code review.
-- Assignment: Improve a provided code sample by adding appropriate comments and applying consistent formatting.
+- Assignment: Improve your project by adding appropriate comments and applying consistent formatting. Share your progress with your mentor during your weekly meeting.
 
-Week 6-7: Objects, Data Structures & Error Handling
-
+### Week 6-7: Objects, Data Structures & Error Handling
 - Clean Code: Chapters 6 & 7
 - Notes: Understand the principles of organizing objects, data structures, and error handling, and how they contribute to the Quality Manifesto's focus on domain knowledge.
-- Assignment: Design a simple data structure for a given problem and implement error handling in a provided code snippet.
+- Assignment: Enhance your project by designing and implementing appropriate data structures and error handling. Discuss the changes with your mentor during your weekly meeting.
 
-Week 8: Boundaries & Integrations
-
+### Week 8: Boundaries & Integrations
 - Clean Code: Chapter 8
 - Notes: Learn how to define and manage boundaries in code, connecting this concept to In Time Tec's emphasis on continuous integration and deployment.
-- Assignment: Identify boundaries in a given codebase and refactor the code to improve integrations between components.
+- Assignment: Identify boundaries in your project and refactor the code to improve integrations between components. Review your progress with your mentor during your weekly meeting.
 
-Week 9: Version Control and Git
-
-- Notes: Understand the importance of version control and learn how to use Git for version control, including branching, merging, and conflict resolution.
-- Assignment: Set up a Git repository, create branches, perform merges, and resolve conflicts in a given codebase.
-
-Week 10-11: Unit Tests & Test-Driven Development
-
+### Week 9-10: Unit Tests & Test-Driven Development
 - Clean Code: Chapter 9
 - Notes: Explore the importance of unit testing and test-driven development, relating these practices to In Time Tec's focus on automated testing and the test automation pyramid.
-- Assignment: Write unit tests for a provided code snippet and implement a new feature using test-driven development.
+- Assignment: Write unit tests for your project and implement a new feature using test-driven development. Share your experiences with your mentor during your weekly meeting.
 
-Week 12-13: Classes & Systems
-
+### Week 11-12: Classes & Systems
 - Clean Code: Chapters 10 & 11
-- Notes: Understand the principles of organizing classes and systems, connecting these concepts to the Quality Manifesto's emphasis on continuous integration and deployment.
-- Assignment: Refactor a given codebase to improve class organization and system architecture.
+- Notes: Understand the principles of organizing classes and systems, connecting these concepts to In Time Tec's focus on modular, maintainable code and the Quality Manifesto's emphasis on technical excellence.
+- Assignment: Refactor your project's classes and system architecture to improve modularity and maintainability. Discuss your changes with your mentor during your weekly meeting.
 
-Week 14: SOLID Principles
+### Week 13: Emergent Design
+- Clean Code: Chapter 12
+- Notes: Learn about the concept of emergent design and how it relates to In Time Tec's approach to agile development and continuous improvement.
+- Assignment: Apply the principles of emergent design to your project, identifying opportunities for iterative improvements. Review your progress with your mentor during your weekly meeting.
 
-- Notes: Dive deep into the SOLID principles and learn how they help create maintainable and scalable code, connecting these concepts to the Quality Manifesto's emphasis on code review.
-- Assignment: Refactor a provided code sample to follow SOLID principles and write a
-    
-    brief explanation of your changes.
-    
+### Week 14: Concurrency & Performance
+- Clean Code: Chapter 13
+- Notes: Understand the principles of concurrent programming and performance optimization, and how they contribute to In Time Tec's commitment to delivering high-quality, scalable solutions.
+- Assignment: Analyze your project for potential concurrency and performance improvements. Implement changes and discuss the impact with your mentor during your weekly meeting.
 
-Week 15: Emergent Design & Concurrency
+### Week 15: Code Smells & Refactoring
+- Clean Code: Chapter 14
+- Notes: Learn about common code smells and refactoring techniques to improve code quality, connecting these concepts to In Time Tec's focus on technical excellence.
+- Assignment: Identify code smells in your project and apply appropriate refactoring techniques. Share your findings and the results of your refactoring with your mentor during your weekly meeting.
 
-- Clean Code: Chapters 12 & 13
-- Notes: Learn about emergent design and concurrency, and how they relate to In Time Tec's focus on refactoring and non-functional requirements.
-- Assignment: Optimize a provided code snippet for concurrency and explain how emergent design principles were applied.
+### Week 16: Final Project Presentation & Course Wrap-Up
+- Notes: Reflect on the course and the improvements made to your project. Prepare a presentation showcasing the changes you've implemented and the lessons learned throughout the course.
+- Assignment: Present your improved project to your mentor, highlighting the key clean coding principles applied and the benefits gained from the refactoring process.
 
-Week 16: Successive Refinement & JUnit Internals
+## **Peer Reviews**
+Organize peer review sessions where participants can share their project improvements, discuss challenges they faced, and learn from each other's experiences. This will encourage collaboration and enable participants to apply their learnings to a broader range of projects.
 
-- Clean Code: Chapters 14 & 15
-- Notes: Understand successive refinement and JUnit internals, connecting these concepts to the Quality Manifesto's emphasis on code review and SOLID principles.
-- Assignment: Apply successive refinement to a given code sample and explain the changes made.
-
-Week 17: Clean Code Applied & Mocking
-
-- Clean Code: Chapters 16 & 17
-- Notes: Explore real-world applications of clean code principles, and learn about mocking and its role in testing. Connect these concepts to In Time Tec's focus on secure by design and automated testing.
-- Assignment: Refactor a real-world code sample, applying clean code principles and incorporating mocking in the testing process.
-
-Week 18: Final Project Presentation & Course Reflection
-
-- Notes: Present final projects incorporating learned concepts and reflect on the course's impact on your understanding of clean code and the Quality Manifesto.
-- Assignment: Prepare and present a final project that demonstrates your mastery of clean code principles and In Time Tec's Quality Manifesto. Write a reflection on the most valuable lessons learned during the course.
+## **Progress Tracking**
+Have the participants track their progress by creating a dedicated Git branch for their Learn & Code improvements. This will allow them to compare the original codebase with their refactored version and showcase the improvements they've made during the course.
 
 ## **Learning Objectives**
 
