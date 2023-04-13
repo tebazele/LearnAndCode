@@ -13,9 +13,9 @@ Each participant will be assigned a mentor who will meet with them on a weekly b
 
 ## **Course Outline**
 ### Week 1: Introduction to In Time Tec's Quality Manifesto & Clean Code Principles by Bob Martin
-Clean Code: Chapters 1 & 2
-Notes: Discuss the importance of clean code and introduce the quality manifesto, focusing on how these principles align with customer-centric design.
-Assignment: Write a reflection on the importance of clean code and how it can contribute to better customer-centric solutions. Choose a current or recent project to use as a case study throughout the course.
+- Clean Code: Chapters 1 & 2
+- Notes: Discuss the importance of clean code and introduce the quality manifesto, focusing on how these principles align with customer-centric design.
+- Assignment: Write a reflection on the importance of clean code and how it can contribute to better customer-centric solutions. Choose a current or recent project to use as a case study throughout the course.
 
 ### Week 2-3: Meaningful Names & Functions
 - Clean Code: Chapters 2 & 3
