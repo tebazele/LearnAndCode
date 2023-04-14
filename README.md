@@ -19,28 +19,40 @@ Each participant will be assigned a mentor who will meet with them on a weekly b
 - Notes: Discuss the importance of clean code and introduce the quality manifesto, focusing on how these principles align with customer-centric design.
 - Assignment: Write a reflection on the importance of clean code and how it can contribute to better customer-centric solutions. Choose a current or recent project to use as a case study throughout the course. Be prepared to share your reflections and the current state of your project with your peers and mentor.
 
-### **Week 2-3: Meaningful Names & Functions**
+### **Week 2: Meaningful Names**
 
-- Clean Code: Chapters 2 & 3
-- Notes: Focus on naming conventions and writing efficient, readable functions, relating these practices to the importance of clear technical documentation in the Quality Manifesto.
-- Assignment: Refactor your chosen project by improving function and variable names. Discuss your changes with your mentor during your weekly meeting and be prepared to share your progress with your peers.
+- Clean Code: Chapter 2
+- Notes: Focus on naming conventions and how they contribute to clean code principles and the importance of clear technical documentation in the Quality Manifesto.
+- Assignment: Refactor your chosen project by improving variable names. Discuss your changes with your mentor during your weekly meeting and be prepared to share your progress with your peers.
+
+### **Week 3: Functions**
+
+- Clean Code: Chapter 3
+- Notes: Understand how to write efficient and readable functions, relating these practices to clean code principles and the Quality Manifesto's emphasis on clear technical documentation.
+- Assignment: Refactor your chosen project by improving function names and optimizing their efficiency. Discuss your changes with your mentor during your weekly meeting and be prepared to share your progress with your peer
 
 ### **Week 4: Code Review**
 
 - Notes: Understand the importance of code review in creating high-quality software and how it aligns with In Time Tec's emphasis on technical excellence.
 - Assignment: Conduct a code review of your project with your mentor and implement the feedback. Be prepared to share the feedback you received and the changes you made with your peers.
 
-### **Week 5-6: Objects, Data Structures & Error Handling**
-
-- Clean Code: Chapters 6 & 7
-- Notes: Understand the principles of organizing objects, data structures, and error handling, and how they contribute to the Quality Manifesto's focus on domain knowledge.
-- Assignment: Enhance your project by designing and implementing appropriate data structures and error handling. Discuss the changes with your mentor during your weekly meeting and be prepared to share your progress with your peers.
-
-### **Week 7-8: SOLID Principles**
+### **Week 5: SOLID Principles**
 
 - Clean Code: Chapter 5
 - Notes: Introduce the SOLID principles and how they contribute to writing maintainable, extensible, and testable code, aligning with the Quality Manifesto's focus on technical excellence.
 - Assignment: Identify areas of your project where the SOLID principles can be applied and refactor the code accordingly. Discuss your changes with your mentor during your weekly meeting and be prepared to share your progress with your peers.
+
+### **Week 6: Objects & Data Structures**
+
+- Clean Code: Chapter 6
+- Notes: Understand the principles of organizing objects and data structures, connecting these concepts to In Time Tec's focus on modular, maintainable code and the Quality Manifesto's emphasis on technical excellence.
+- Assignment: Refactor your project by improving your object and data structure design. Discuss your changes with your mentor during your weekly meeting and be prepared to share your progress with your peers.
+
+### **Week 7: Error Handling**
+
+- Clean Code: Chapter 7
+- Notes: Understand the importance of error handling and how it contributes to the Quality Manifesto's focus on domain knowledge.
+- Assignment: Enhance your project by implementing appropriate error handling. Discuss the changes with your mentor during your weekly meeting and be prepared to share your progress with your peers.
 
 ### **Week 8: Boundaries & Integrations**
 
@@ -48,40 +60,51 @@ Each participant will be assigned a mentor who will meet with them on a weekly b
 - Notes: Learn how to define and manage boundaries in code, connecting this concept to In Time Tec's emphasis on continuous integration and deployment.
 - Assignment: Identify boundaries in your project and refactor the code to improve integrations between components. Review your progress with your mentor during your weekly meeting and be prepared to share your progress with your peers.
 
-### **Week 9-10: Unit Tests & Test-Driven Development**
+### **Week 9: Unit Tests & Test-Driven Development**
 
 - Clean Code: Chapter 9
 - Notes: Explore the importance of unit testing and test-driven development, relating these practices to In Time Tec's focus on automated testing and the test automation pyramid.
 - Assignment: Write unit tests for your project and implement a new feature using test-driven development. Share your experiences with your mentor during your weekly meeting and be prepared to share your progress with your peers.
 
-### **Week 11: Code Review**
+### **Week 10: Code Review**
 
 - Clean Code: Chapter 14
 - Notes: Discuss the importance of code review and its role in maintaining code quality and fostering a culture of continuous improvement, connecting this concept to the Quality Manifesto's emphasis on technical excellence.
 - Assignment: Perform a code review of your peer's project and provide constructive feedback. Receive feedback on your own project during the weekly mentor meeting.
 
-### **Week 12-13: Classes & Systems**
+### **Week 11: Classes & Systems**
 
 - Clean Code: Chapters 10 & 11
 - Notes: Understand the principles of organizing classes and systems, connecting these concepts to In Time Tec's focus on modular, maintainable code and the Quality Manifesto's emphasis on technical excellence.
 - Assignment: Refactor your project's classes and system architecture to improve modularity and maintainability. Discuss your changes with your mentor during your weekly meeting.
 
-### **Week 14: Emergent Design**
+### **Week 12: Emergent Design**
 
 - Clean Code: Chapter 12
 - Notes: Learn about the concept of emergent design and how it relates to In Time Tec's approach to agile development and continuous improvement.
 - Assignment: Apply the principles of emergent design to your project, identifying opportunities for iterative improvements. Review your progress with your mentor during your weekly meeting.
 
-### **Week 15: Concurrency & Performance**
+### **Week 13: Concurrency & Performance**
 
 - Clean Code: Chapter 13
 - Notes: Understand the principles of concurrent programming and performance optimization, and how they contribute to In Time Tec's commitment to delivering high-quality, scalable solutions.
 - Assignment: Analyze your project for potential concurrency and performance improvements. Implement changes and discuss the impact with your mentor during your weekly meeting.
 
-### **Week 16: GIT**
+### **Week 14: GIT**
 
 - Notes: Introduce version control using Git, aligning with In Time Tec's emphasis on collaboration, communication, and continuous integration and deployment.
 - Assignment: See how Git is being used in your project and perform basic version control tasks, such as branching, merging, and conflict resolution. Discuss your experiences with your mentor during your weekly meeting about what your project's branching strategy looks like.
+
+### **Week 15: Refactoring & Code Smells**
+
+- Clean Code: Chapter 17
+- Notes: Learn about refactoring techniques and how to identify code smells, connecting these concepts to In Time Tec's commitment to continuous improvement and the Quality Manifesto's emphasis on technical excellence.
+- Assignment: Analyze your project for code smells and refactor your code accordingly. Share your experiences with your mentor during your weekly meeting and discuss the benefits of addressing these code smells.
+
+### **Week 16: Documentation & Communication**
+
+- Notes: Understand the importance of clear and concise documentation, both for internal use and client-facing communication. Relate this to In Time Tec's emphasis on collaboration and the Quality Manifesto's focus on customer-centric design.
+- Assignment: Review the documentation of your project and improve it where needed. Create clear and concise client-facing documentation for a new feature. Discuss the improvements and the new documentation with your mentor during your weekly meeting, and be prepared to share your progress with your peers.
 
 ### **Week 17: Final Project Presentation & Course Wrap-Up**
 
