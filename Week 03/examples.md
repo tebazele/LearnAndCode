@@ -1,6 +1,4 @@
-# 
-
-## **Week 3: Functions - Refactoring Example**
+# **Week 3: Functions - Refactoring Example**
 
 This README showcases an example of refactoring code with a focus on improving function names and structure. The purpose of this example is to demonstrate the positive impact of well-named and well-structured functions on code readability and maintainability.
 
