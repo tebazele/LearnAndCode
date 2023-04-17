@@ -4,10 +4,10 @@ This README showcases an example of a code review process with a focus on improv
 
 ## **Table of Contents**
 
-- **[Before Code Review](https://chat.openai.com/?model=gpt-4#before-code-review)**
-- **[Feedback from Code Review](https://chat.openai.com/?model=gpt-4#feedback-from-code-review)**
-- **[After Implementing Feedback](https://chat.openai.com/?model=gpt-4#after-implementing-feedback)**
-- **[Code Review Impact](https://chat.openai.com/?model=gpt-4#code-review-impact)**
+- **[Before Code Review](#before-code-review)**
+- **[Feedback from Code Review](#feedback-from-code-review)**
+- **[After Implementing Feedback](#after-implementing-feedback)**
+- **[Code Review Impact](#code-review-impact)**
 
 ## **Before Code Review**
 
