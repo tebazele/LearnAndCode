@@ -1,4 +1,4 @@
-## **Week 2: Meaningful Names - Refactoring Example**
+# **Week 2: Meaningful Names - Refactoring Example**
 
 This README showcases an example of refactoring code with a focus on improving meaningful names. The purpose of this example is to demonstrate the positive impact of clear and descriptive naming conventions on code readability and maintainability.
 
