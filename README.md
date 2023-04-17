@@ -43,7 +43,7 @@ Each participant will be assigned a mentor who will meet with them on a weekly b
 
 ## **Course Outline**
 
-### **Week 1: Introduction to In Time Tec's Quality Manifesto & Clean Code Principles by Bob Martin**
+### [Week 1: Introduction to In Time Tec's Quality Manifesto & Clean Code Principles by Bob Martin](https://github.com/In-Time-Tec/LearnAndCode/blob/main/Week%2001/overview.md)
 
 - Clean Code: Chapters 1 & 2
 - Notes: Discuss the importance of clean code and introduce the quality manifesto, focusing on how these principles align with customer-centric design.
