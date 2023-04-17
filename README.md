@@ -2,6 +2,36 @@
 
 Welcome to Learn & Code, a comprehensive internal course designed to help first-year engineers at In Time Tec develop the necessary skills and knowledge to advance in their careers. This curriculum revolves around Clean Code principles by Bob Martin and incorporates In Time Tec's Quality Manifesto. By the end of this 4-month course, you will have a strong foundation in various development concepts and practices, with an emphasis on clean coding principles.
 
+## **Table of Contents**
+
+- **[Learn & Code Curriculum for In Time Tec](https://chat.openai.com/?model=gpt-4#learn--code-curriculum-for-in-time-tec)**
+    - **[Course Duration](https://chat.openai.com/?model=gpt-4#course-duration)**
+    - **[Project Selection](https://chat.openai.com/?model=gpt-4#project-selection)**
+    - **[Mentorship](https://chat.openai.com/?model=gpt-4#mentorship)**
+    - **[Course Outline](https://chat.openai.com/?model=gpt-4#course-outline)**
+        - **[Week 1: Introduction to In Time Tec's Quality Manifesto & Clean Code Principles by Bob Martin](https://chat.openai.com/?model=gpt-4#week-1-introduction-to-in-time-tecs-quality-manifesto--clean-code-principles-by-bob-martin)**
+        - **[Week 2: Meaningful Names](https://chat.openai.com/?model=gpt-4#week-2-meaningful-names)**
+        - **[Week 3: Functions](https://chat.openai.com/?model=gpt-4#week-3-functions)**
+        - **[Week 4: Code Review](https://chat.openai.com/?model=gpt-4#week-4-code-review)**
+        - **[Week 5: SOLID Principles](https://chat.openai.com/?model=gpt-4#week-5-solid-principles)**
+        - **[Week 6: Objects & Data Structures](https://chat.openai.com/?model=gpt-4#week-6-objects--data-structures)**
+        - **[Week 7: Error Handling](https://chat.openai.com/?model=gpt-4#week-7-error-handling)**
+        - **[Week 8: Boundaries & Integrations](https://chat.openai.com/?model=gpt-4#week-8-boundaries--integrations)**
+        - **[Week 9: Unit Tests & Test-Driven Development](https://chat.openai.com/?model=gpt-4#week-9-unit-tests--test-driven-development)**
+        - **[Week 10: Code Review](https://chat.openai.com/?model=gpt-4#week-10-code-review)**
+        - **[Week 11: Classes & Systems](https://chat.openai.com/?model=gpt-4#week-11-classes--systems)**
+        - **[Week 12: Emergent Design](https://chat.openai.com/?model=gpt-4#week-12-emergent-design)**
+        - **[Week 13: Concurrency & Performance](https://chat.openai.com/?model=gpt-4#week-13-concurrency--performance)**
+        - **[Week 14: GIT](https://chat.openai.com/?model=gpt-4#week-14-git)**
+        - **[Week 15: Refactoring & Code Smells](https://chat.openai.com/?model=gpt-4#week-15-refactoring--code-smells)**
+        - **[Week 16: Documentation & Communication](https://chat.openai.com/?model=gpt-4#week-16-documentation--communication)**
+        - **[Week 17: Final Project Presentation & Course Wrap-Up](https://chat.openai.com/?model=gpt-4#week-17-final-project-presentation--course-wrap-up)**
+    - **[Peer Reviews](https://chat.openai.com/?model=gpt-4#peer-reviews)**
+    - **[Progress Tracking](https://chat.openai.com/?model=gpt-4#progress-tracking)**
+    - **[Learning Objectives](https://chat.openai.com/?model=gpt-4#learning-objectives)**
+    - **[Continuous Improvement and Feedback](https://chat.openai.com/?model=gpt-4#continuous-improvement-and-feedback)**
+    - **[Additional Resources](https://chat.openai.com/?model=gpt-4#additional-resources)**
+
 ## **Course Duration**
 This course will be conducted over a period of 17 weeks, with each week dedicated to a specific topic.
 
