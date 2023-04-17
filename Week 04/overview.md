@@ -5,12 +5,12 @@ This week, we are focusing on the importance of code review in creating high-qua
 
 ## **Table of Contents**
 
-- **[Learning Objectives](https://chat.openai.com/?model=gpt-4#learning-objectives)**
-- **[Reading Assignment](https://chat.openai.com/?model=gpt-4#reading-assignment)**
-- **[Resources](https://chat.openai.com/?model=gpt-4#resources)**
-- **[Weekly Assignment](https://chat.openai.com/?model=gpt-4#weekly-assignment)**
-- **[Submission Guidelines](https://chat.openai.com/?model=gpt-4#submission-guidelines)**
-- **[Discussion Topics](https://chat.openai.com/?model=gpt-4#discussion-topics)**
+- **[Learning Objectives](#learning-objectives)**
+- **[Reading Assignment](#reading-assignment)**
+- **[Resources](#resources)**
+- **[Weekly Assignment](#weekly-assignment)**
+- **[Submission Guidelines](#submission-guidelines)**
+- **[Discussion Topics](#discussion-topics)**
 
 ## **Learning Objectives**
 
