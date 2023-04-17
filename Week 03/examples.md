@@ -4,9 +4,9 @@ This README showcases an example of refactoring code with a focus on improving f
 
 ## **Table of Contents**
 
-- **[Before Refactoring](https://chat.openai.com/?model=gpt-4#before-refactoring)**
-- **[After Refactoring](https://chat.openai.com/?model=gpt-4#after-refactoring)**
-- **[Refactoring Explanation](https://chat.openai.com/?model=gpt-4#refactoring-explanation)**
+- **[Before Refactoring](#before-refactoring)**
+- **[After Refactoring](#after-refactoring)**
+- **[Refactoring Explanation](#refactoring-explanation)**
 
 ## **Before Refactoring**
 
