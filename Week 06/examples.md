@@ -4,10 +4,10 @@ This README showcases examples of improving object and data structure organizati
 
 ## **Table of Contents**
 
-- **[Before Refactoring](https://chat.openai.com/c/db57d2a8-f1ab-4da5-bbf1-4c7f6c21b3ff#before-refactoring)**
-- **[After Refactoring](https://chat.openai.com/c/db57d2a8-f1ab-4da5-bbf1-4c7f6c21b3ff#after-refactoring)**
-- **[Changes Made](https://chat.openai.com/c/db57d2a8-f1ab-4da5-bbf1-4c7f6c21b3ff#changes-made)**
-- **[Impact of Changes](https://chat.openai.com/c/db57d2a8-f1ab-4da5-bbf1-4c7f6c21b3ff#impact-of-changes)**
+- **[Before Refactoring](#before-refactoring)**
+- **[After Refactoring](#after-refactoring)**
+- **[Changes Made](#changes-made)**
+- **[Impact of Changes](#impact-of-changes)**
 
 ## **Before Refactoring**
 
