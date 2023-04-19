@@ -123,7 +123,7 @@ Each participant will be assigned a mentor who will meet with them on a weekly b
 - Notes: Introduce version control using Git, aligning with In Time Tec's emphasis on collaboration, communication, and continuous integration and deployment.
 - Assignment: See how Git is being used in your project and perform basic version control tasks, such as branching, merging, and conflict resolution. Discuss your experiences with your mentor during your weekly meeting about what your project's branching strategy looks like.
 
-### [Week 15: Refactoring & Code Smells](https://github.com/In-Time-Tec/LearnAndCode/blob/main/Week%2015/overview.md)
+### [Week 15: Code Smells & Herustics](https://github.com/In-Time-Tec/LearnAndCode/blob/main/Week%2015/overview.md)
 
 - Clean Code: Chapter 17
 - Notes: Learn about refactoring techniques and how to identify code smells, connecting these concepts to In Time Tec's commitment to continuous improvement and the Quality Manifesto's emphasis on technical excellence.
