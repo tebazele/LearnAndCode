@@ -18,7 +18,7 @@ Welcome to Learn & Code, a comprehensive internal course designed to help first-
         - **[Week 7: Error Handling](#week-7-error-handling)**
         - **[Week 8: Boundaries & Integrations](#week-8-boundaries--integrations)**
         - **[Week 9: Unit Tests & Test-Driven Development](#week-9-unit-tests--test-driven-development)**
-        - **[Week 10: Code Review](#week-10-code-review)**
+        - **[Week 10: Design Patterns](#week-10-design-patterns)**
         - **[Week 11: Classes & Systems](#week-11-classes--systems)**
         - **[Week 12: Emergent Design](#week-12-emergent-design)**
         - **[Week 13: Concurrency & Performance](#week-13-concurrency--performance)**
@@ -96,11 +96,9 @@ Each participant will be assigned a mentor who will meet with them on a weekly b
 - Notes: Explore the importance of unit testing and test-driven development, relating these practices to In Time Tec's focus on automated testing and the test automation pyramid.
 - Assignment: Write unit tests for your project and implement a new feature using test-driven development. Share your experiences with your mentor during your weekly meeting and be prepared to share your progress with your peers.
 
-### [Week 10: Code Review](https://github.com/In-Time-Tec/LearnAndCode/blob/main/Week%2010/overview.md)
-
-- Clean Code: Chapter 14
-- Notes: Discuss the importance of code review and its role in maintaining code quality and fostering a culture of continuous improvement, connecting this concept to the Quality Manifesto's emphasis on technical excellence.
-- Assignment: Perform a code review of your peer's project and provide constructive feedback. Receive feedback on your own project during the weekly mentor meeting.
+### [Week 10: Design Patterns](https://github.com/In-Time-Tec/LearnAndCode/blob/main/Week%2010/overview.md)
+- Notes: Explore various design patterns and their applications, connecting these concepts to In Time Tec's emphasis on technical excellence and the Quality Manifesto's focus on well-structured code.
+- Assignment: Identify and implement appropriate design patterns in your project to improve code quality and maintainability. Discuss your progress with your mentor during your weekly meeting and be prepared to share your experiences with your peers.
 
 ### [Week 11: Classes & Systems](https://github.com/In-Time-Tec/LearnAndCode/blob/main/Week%2011/overview.md)
 
