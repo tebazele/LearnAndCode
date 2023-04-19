@@ -6,8 +6,10 @@ This week, we will explore the concept of emergent design and how it relates to 
 
 - **[Learning Objectives](#learning-objectives)**
 - **[Reading Assignment](#reading-assignment)**
-- **[Notes](#notes)**
-- **[Assignment](#assignment)**
+- **[Resources](#resources)**
+- **[Weekly Assignment](#weekly-assignment)**
+- **[Submission Guidelines](#submission-guidelines)**
+- **[Discussion Topics](#discussion-topics)**
 
 ## **Learning Objectives**
 
@@ -22,16 +24,23 @@ By the end of this week, you should be able to:
 
 - Read Chapter 12 of "Clean Code" by Robert C. Martin
 
-## **Notes**
+## **Resources**
 
-- Learn about the concept of emergent design and how it relates to In Time Tec's approach to agile development and continuous improvement.
+- **[Emergent Design: A Key Concept in Agile Development](https://dzone.com/articles/emergent-design-key-concept)**
+- **[Applying Emergent Design in Software Development](https://www.infoq.com/articles/applying-emergent-design/)**
 
-## **Assignment**
+## **Weekly Assignment**
 
 1. Apply the principles of emergent design to your project, identifying opportunities for iterative improvements.
 2. Review your progress with your mentor during your weekly meeting.
 
-During your weekly meeting with your mentor, be prepared to discuss the following topics:
+## **Submission Guidelines**
+
+- Submit a README file to the submissions folder for your cohort with a description of the changes you made to your project's classes and system architecture, as well as the reasons for those changes. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-12
+
+## **Discussion Topics**
+
+During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
 - Share examples of how you applied the principles of emergent design in your project.
 - Discuss the opportunities for iterative improvements you identified and the actions you took.
