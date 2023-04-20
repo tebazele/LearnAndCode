@@ -14,10 +14,69 @@ This week, we focused on the importance of meaningful names in code and how they
 
 Here are some examples of the changes I made:
 
-1. **Before**: **`List<Book> bks;`After**: **`List<Book> books;`Reason**: Changed the abbreviation **`bks`** to the full word **`books`** for better readability.
-2. **Before**: **`void dispOrdDetls(Order ord)`After**: **`void displayOrderDetails(Order order)`Reason**: Expanded the abbreviated method and parameter names to their full words for better understanding of their purpose.
-3. **Before**: **`private Date crtDt;`After**: **`private Date creationDate;`Reason**: Renamed **`crtDt`** to **`creationDate`** for a clearer understanding of the variable's purpose.
-4. **Before**: **`public void updPrc(double prc)`After**: **`public void updatePrice(double price)`Reason**: Expanded the abbreviated method and parameter names for better readability and understanding of their purpose.
+1. **Before**:
+    
+    ```cs
+    List<Book> bks;
+    
+    ```
+    
+    **After**:
+    
+    ```cs
+    List<Book> books;
+    
+    ```
+    
+    **Reason**: Changed the abbreviation **`bks`** to the full word **`books`** for better readability.
+    
+2. **Before**:
+    
+    ```cs
+    void dispOrdDetls(Order ord)
+    
+    ```
+    
+    **After**:
+    
+    ```cs
+    void displayOrderDetails(Order order)
+    
+    ```
+    
+    **Reason**: Expanded the abbreviated method and parameter names to their full words for better understanding of their purpose.
+    
+3. **Before**:
+    
+    ```cs
+    private Date crtDt;
+    
+    ```
+    
+    **After**:
+    
+    ```cs
+    private Date creationDate;
+    
+    ```
+    
+    **Reason**: Renamed **`crtDt`** to **`creationDate`** for a clearer understanding of the variable's purpose.
+    
+4. **Before**:
+    
+    ```cs
+    public void updPrc(double prc)
+    
+    ```
+    
+    **After**:
+    
+    ```cs
+    public void updatePrice(double price)
+    
+    ```
+    
+    **Reason**: Expanded the abbreviated method and parameter names for better readability and understanding of their purpose.
 
 ## **Reflection**
 
