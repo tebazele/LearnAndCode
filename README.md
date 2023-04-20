@@ -8,7 +8,7 @@ Welcome to Learn & Code, a comprehensive internal course designed to help first-
     - **[Course Duration](#course-duration)**
     - **[Project Selection](#project-selection)**
     - **[Mentorship](#mentorship)**
-    - **[Course Outline](#course-outline)**
+    - **Course Outline**
         - **[Week 1: Introduction to In Time Tec's Quality Manifesto & Clean Code Principles by Bob Martin](https://github.com/In-Time-Tec/LearnAndCode/blob/main/Week%2001/overview.md)**
         - **[Week 2: Meaningful Names](https://github.com/In-Time-Tec/LearnAndCode/blob/main/Week%2002/overview.md)**
         - **[Week 3: Functions](https://github.com/In-Time-Tec/LearnAndCode/blob/main/Week%2003/overview.md)**
@@ -40,13 +40,6 @@ At the beginning of the course, each participant will choose one of their curren
 
 ## **Mentorship**
 Each participant will be assigned a mentor who will meet with them on a weekly basis to provide guidance, support, and feedback on their project improvements and learnings.
-
-## **Course Outline**
-
-### [Week 17: Final Project Presentation & Course Wrap-Up](https://github.com/In-Time-Tec/LearnAndCode/blob/main/Week%2017/overview.md)
-
-- Notes: Reflect on the course and the improvements made to your project. Prepare a presentation showcasing the changes you've implemented and the lessons learned throughout the course.
-- Assignment: Present your improved project to your mentor, highlighting the key clean coding principles applied and the benefits gained from the refactoring process. Be prepared to share your project with the class and the teachers.
 
 ## **Peer Reviews**
 Organize peer review sessions where participants can share their project improvements, discuss challenges they faced, and learn from each other's experiences. This will encourage collaboration and enable participants to apply their learnings to a broader range of projects.
