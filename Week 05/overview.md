@@ -25,9 +25,11 @@ By the end of this week, you should be able to:
 
 ## **Resources**
 
-- **[SOLID Principles: The Definitive Guide](https://www.freecodecamp.org/news/solid-principles-explained/)**
-- **[Understanding the SOLID Principles in C#](https://www.codeproject.com/Articles/703634/SOLID-architecture-principles-using-simple-Csharp)**
+- **[The SOLID Principles of Object-Oriented Programming Explained in Plain English](https://www.freecodecamp.org/news/solid-principles-explained-in-plain-english/)**
+- **[A Solid Guide to SOLID Principles](https://www.baeldung.com/solid-principles)**
 - **[SOLID Principles with Real-world Examples](https://medium.com/backticks-tildes/the-s-o-l-i-d-principles-in-pictures-b34ce2f1e898)**
+- **[Learn SOLID Principles with CLEAN CODE Examples](https://www.youtube.com/watch?v=_jDNAf3CzeY)**
+- **[Why SOLID principles are still the foundation for modern software architecture](https://stackoverflow.blog/2021/11/01/why-solid-principles-are-still-the-foundation-for-modern-software-architecture/)**
 
 ## **Weekly Assignment**
 
