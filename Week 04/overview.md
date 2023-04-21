@@ -31,7 +31,7 @@ By the end of this week, you should be able to:
 - **[Code Review Best Practices](https://www.kevinlondon.com/2015/05/05/code-review-best-practices.html)**
 - **[Code Review Guidelines for C# Programmers](https://www.codeproject.com/Articles/524235/CodeplusreviewplusguidelinesplusforplusC-23pluspr)**
 - **[30 Proven Code Review Best Practices from Microsoft](https://www.michaelagreiler.com/code-review-best-practices/)**
-- **[How to Do Code Reviews Like a Human](https://www.youtube.com/watch?v=0t4_MfHgb_A)**
+- **[Youtube: How to Do Code Reviews Like a Human](https://www.youtube.com/watch?v=0t4_MfHgb_A)**
 
 ## **Weekly Assignment**
 
