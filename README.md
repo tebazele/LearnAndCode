@@ -84,7 +84,7 @@ Review and master the key takeaways from the course:
 
 By mastering these concepts and applying them to your work at In Time Tec, you will be well-prepared to advance in your career as an engineer. The course's focus on clean coding principles, combined with the practical application of the Quality Manifesto, will help you contribute effectively to projects, collaborate efficiently with your team, and create high-quality, secure software solutions for In Time Tec's clients.
 
-### **Openness and Collaboration in Learn & Code**
+## **Openness and Collaboration in Learn & Code**
 
 At Learn & Code, we believe that openness and collaboration are key elements in fostering a successful learning experience. By sharing the course structure, weekly content, and participants' submissions, we aim to create an environment that encourages growth, knowledge sharing, and continuous improvement.
 
