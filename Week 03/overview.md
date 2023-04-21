@@ -29,6 +29,10 @@ By the end of this week, you should be able to:
 - **[Google Java Style Guide: Function Names](https://google.github.io/styleguide/javaguide.html#s5.2.3-method-names)**
 - **[PEP 8: Style Guide for Python Code - Function Names](https://www.python.org/dev/peps/pep-0008/#function-and-variable-names)**
 - **[C# Coding Conventions: Function Names](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/inside-a-program/coding-conventions#naming-conventions)**
+- **[Clean Code Functions](https://dipta007.com/clean-code-functions/)**
+- **[The Art of Writing Small and Plain Functions](https://dmitripavlutin.com/the-art-of-writing-small-and-plain-functions/)**
+- **[A Good Function-Writing Process](https://education.launchcode.org/intro-to-professional-web-dev/chapters/functions/process.html)**
+- **[Youtube: The Ultimate Guide to Writing Functions](https://www.youtube.com/watch?v=yatgY4NpZXE)**
 
 ## **Weekly Assignment**
 
