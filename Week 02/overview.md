@@ -29,6 +29,9 @@ By the end of this week, you should be able to:
 - **[Google Java Style Guide: Naming Conventions](https://google.github.io/styleguide/javaguide.html#s5-naming)**
 - **[PEP 8: Style Guide for Python Code - Naming Conventions](https://www.python.org/dev/peps/pep-0008/#naming-conventions)**
 - **[C# Coding Conventions: Naming Conventions](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/inside-a-program/coding-conventions#naming-conventions)**
+- **[Naming Things](https://deviq.com/practices/naming-things)**
+- **[Taming Names](https://www.simplethread.com/taming-names-in-software-development/)**
+- **[Naming Conventions 101](https://medium.com/swlh/naming-conventions-101-for-developers-8997bb96fd60)**
 
 ## **Weekly Assignment**
 
