@@ -34,11 +34,14 @@ By the end of this week, you should be able to:
 
 1. Analyze your project for code smells.
 2. Refactor your code to address identified code smells.
-3. Review your progress with your mentor during your weekly meeting.
+3. Prepare individual code presentations for the code smells you refactored.
+4. Review your progress with your mentor during your weekly meeting.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with a description of the code smells you identified and the refactoring techniques you applied. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-15
+- Submit a README file to the submissions folder for your cohort with a description of the code smells you identified and the refactoring techniques you applied.
+- Include details of the individual code presentations, focusing on the examples from the refactoring challenge.
+- Open a PR with your name and week number, and your instructor will review the PR and provide comments. Feel free to engage with other students' PRs and generate a discussion. Example: jdoe-week-15.
 
 ## **Discussion Topics**
 
