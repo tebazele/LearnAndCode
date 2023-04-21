@@ -33,13 +33,14 @@ By the end of this week, you should be able to:
 
 ## **Weekly Assignment**
 
-1. Analyze your project for potential concurrency and performance improvements.
-2. Implement changes based on your analysis to improve concurrency and performance in your project.
-3. Review your progress with your mentor during your weekly meeting.
+1. Examine your project to identify areas where concurrency is currently used or could enhance performance.
+2. Prepare examples of concurrency from your project, or propose areas where concurrency could improve the performance.
+3. Discuss these examples or proposals with your mentor during your weekly meeting.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with a description of the changes you made to your project's classes and system architecture, as well as the reasons for those changes. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-13
+- Submit a README file to the submissions folder for your cohort, including a description of the examples of concurrency from your project, or the areas where you believe concurrency could enhance performance. Explain the reasons for your proposals, if applicable.
+- Open a PR with your name and week number, and your instructor will review the PR and provide comments. Feel free to engage with other students' PRs and generate a discussion. Example: jdoe-week-13.
 
 ## **Discussion Topics**
 
