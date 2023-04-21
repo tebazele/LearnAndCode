@@ -32,6 +32,7 @@ By the end of this week, you should be able to:
 - **[Naming Things](https://deviq.com/practices/naming-things)**
 - **[Taming Names](https://www.simplethread.com/taming-names-in-software-development/)**
 - **[Naming Conventions 101](https://medium.com/swlh/naming-conventions-101-for-developers-8997bb96fd60)**
+- **[Youtube: Naming Things in Code](https://www.youtube.com/watch?v=-J3wNP6u5YU)**
 
 ## **Weekly Assignment**
 
