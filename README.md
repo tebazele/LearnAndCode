@@ -28,10 +28,10 @@ Welcome to Learn & Code, a comprehensive internal course designed to help first-
         - **[Week 17: Final Project Presentation & Course Wrap-Up](https://github.com/In-Time-Tec/LearnAndCode/blob/main/Week%2017/overview.md)**
     - **[Peer Reviews](#peer-reviews)**
     - **[Progress Tracking](#progress-tracking)**
+    - **[Learning Objectives](#learning-objectives)**
     - **[Supportive Accountability Model](supportive-accountability-model)**
     - **[Openness and Collaboration in Learn & Code](#openness-and-collaboration-in-learn--code)**
     - **[Benefits of Openness and Collaboration](#benefits-of-openness-and-collaboration)**
-    - **[Learning Objectives](#learning-objectives)**
     - **[Continuous Improvement and Feedback](#continuous-improvement-and-feedback)**
     - **[Additional Resources](#additional-resources)**
 
