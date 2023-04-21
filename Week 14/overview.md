@@ -20,10 +20,6 @@ By the end of this week, you should be able to:
 - Perform basic version control tasks, such as branching, merging, and conflict resolution
 - Discuss the relationship between Git, collaboration, communication, and In Time Tec's commitment to continuous integration and deployment
 
-## **Reading Assignment**
-
-- Read **[Pro Git](https://git-scm.com/book/en/v2)** by Scott Chacon and Ben Straub
-
 ## **Resources**
 
 - **[Git Documentation](https://git-scm.com/doc)**
@@ -32,12 +28,15 @@ By the end of this week, you should be able to:
 
 ## **Weekly Assignment**
 
-1. See how Git is being used in your project and perform basic version control tasks, such as branching, merging, and conflict resolution.
-2. Discuss your experiences with your mentor during your weekly meeting about what your project's branching strategy looks like.
+1. Analyze how Git is being used in your project, and perform basic version control tasks such as branching, merging, and conflict resolution.
+2. Complete the following Git tutorial: **[https://learngitbranching.js.org/?locale=en_US](https://learngitbranching.js.org/?locale=en_US)**
+3. Review your project's branching strategy and your experiences with the Git tutorial during your weekly meeting with your mentor.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with a description of your experiences with Git, as well as the branching strategy used in your project. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-14
+- Submit a README file to the submissions folder for your cohort with a description of your experiences with Git, and an overview of the branching strategy used in your project.
+- Discuss any challenges or insights you gained from completing the Git tutorial.
+- Open a PR with your name and week number, and your instructor will review the PR and provide comments. Feel free to engage with other students' PRs and generate a discussion. Example: jdoe-week-14.
 
 ## **Discussion Topics**
 
