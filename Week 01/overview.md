@@ -21,7 +21,7 @@ By the end of this week, you should be able to:
 
 ## **Reading Assignment**
 
-- Read Chapter 1 of "Clean Code" by Robert C. Martin
+- Read Chapter 1 of "Clean Code" by Robert C. Martin and review the main LearnAndCode README.
 
 ## **Weekly Assignment**
 
