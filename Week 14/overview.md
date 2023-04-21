@@ -5,7 +5,6 @@ This week, we will introduce version control using Git, aligning with In Time Te
 ## **Table of Contents**
 
 - **[Learning Objectives](#learning-objectives)**
-- **[Reading Assignment](#reading-assignment)**
 - **[Resources](#resources)**
 - **[Weekly Assignment](#weekly-assignment)**
 - **[Submission Guidelines](#submission-guidelines)**
