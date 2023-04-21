@@ -28,6 +28,7 @@ Welcome to Learn & Code, a comprehensive internal course designed to help first-
         - **[Week 17: Final Project Presentation & Course Wrap-Up](https://github.com/In-Time-Tec/LearnAndCode/blob/main/Week%2017/overview.md)**
     - **[Peer Reviews](#peer-reviews)**
     - **[Progress Tracking](#progress-tracking)**
+    - **[Supportive Accountability Model](supportive-accountability-model)**
     - **[Openness and Collaboration in Learn & Code](#openness-and-collaboration-in-learn--code)**
     - **[Benefits of Openness and Collaboration](#benefits-of-openness-and-collaboration)**
     - **[Learning Objectives](#learning-objectives)**
@@ -83,6 +84,47 @@ Review and master the key takeaways from the course:
 - Present a final project that demonstrates your mastery of clean code principles and In Time Tec's Quality Manifesto
 
 By mastering these concepts and applying them to your work at In Time Tec, you will be well-prepared to advance in your career as an engineer. The course's focus on clean coding principles, combined with the practical application of the Quality Manifesto, will help you contribute effectively to projects, collaborate efficiently with your team, and create high-quality, secure software solutions for In Time Tec's clients.
+
+## **Supportive Accountability Model**
+
+The Supportive Accountability Model is based on four pillars that help create an environment conducive to learning and growth. By adhering to these principles, leaders, participants, and mentors can work together to foster a positive and productive learning experience.
+
+### **The 4 Pillars**
+
+1. **Define**: What behavior or outcome are we trying to influence?
+2. **Communicate**: How will we communicate that expectation?
+3. **Assess**: How effective is the current level of consequences? (Positive or negative)
+    - Celebrate successes with individual or group acknowledgement
+    - Make shortcomings learning opportunities - "Fail forward"
+4. **Follow through**: What adjustments are we willing to make to meet our commitments?
+
+Our goal as leaders, participants, and mentors is to be in the upper right echelon of "Supportive Accountability." When we fall into any other category, it does not work, the ball gets dropped, and things start to get "pushed under the rug."
+
+### **Leader Expectations**
+
+Leaders should hold each other accountable for meeting the expectations set for the group. This includes attendance, participation, and completion of assignments. If a leader is not meeting these expectations, they should be held accountable by their co-leaders and mentors.
+
+- **Role modeling**: Leaders are expected to model the behavior and principles of the group, including attending meetings, participating in discussions, and grading assignments on time.
+- **Accountability**: Leaders are expected to hold themselves accountable to the same expectations as group members and actively engage in the group's accountability structure.
+- **Communication**: Leaders are expected to communicate effectively with group members, including sharing meeting agendas and notes, providing feedback on assignments, and responding to member questions or concerns promptly.
+- **Conflict resolution**: Leaders are expected to handle conflicts within the group in a fair and professional manner, striving to maintain a positive and productive environment for all members.
+- **Mentorship**: Leaders are expected to serve as mentors to group members, offering guidance and support as needed to help members improve their coding skills and understanding of Clean Coding principles.
+
+### **Participant Expectations**
+
+Participants should hold each other accountable for meeting the expectations set for the group. This includes attendance, participation, and completion of assignments. If a participant is not meeting these expectations, they should be held accountable by their leaders, mentor, or accountability partner.
+
+Participants of Learn & Code will be encouraged to find an accountability partner who is also in Learn & Code at the same time. They should hold each other to their commitments and support each other if there are any roadblocks. By keeping each other accountable, this can lead to a better experience for everyone involved rather than walking this road alone.
+
+- **Attendance**: Members are expected to attend all meetings unless they have a valid reason for missing. If a member cannot attend, they should notify their accountability partner and/or group leader in advance.
+- **Participation**: Members are expected to actively participate in group discussions and activities. This includes asking questions, providing feedback, and sharing their own experiences and insights.
+- **Completion of assignments**: Members are expected to complete all assigned readings and coding exercises on time. If a member is struggling with an assignment, they should reach out to their accountability partner and/or group leader for help.
+
+### **Mentor Expectations**
+
+- **Availability**: Mentors are expected to make themselves available to group members for questions and support during scheduled mentoring times.
+- **Knowledge and expertise**: Mentors are expected to have a prominent level of knowledge and expertise in Clean Coding principles and related coding concepts and be able to effectively communicate and share that knowledge with group members.
+- **Feedback**: Mentors are expected to provide constructive feedback to group members on their coding assignments, helping them identify areas for improvement and suggesting ways to address those areas.
 
 ## **Openness and Collaboration in Learn & Code**
 
