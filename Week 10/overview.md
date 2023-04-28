@@ -30,6 +30,7 @@ By the end of this week, you should be able to:
 - **[Refactoring Guru: Design Patterns](https://refactoring.guru/design-patterns)**
 - **[Sourcemaking: Design Patterns](https://sourcemaking.com/design_patterns)**
 - **[Tutorialspoint Design Patterns Overview](https://www.tutorialspoint.com/design_pattern/design_pattern_overview.htm)**
+- **[YouTube: 10 Design Patterns Explained in 10 Minutes](https://www.youtube.com/watch?v=tv-_1er1mWI)**
 
 ## **Weekly Assignment**
 
