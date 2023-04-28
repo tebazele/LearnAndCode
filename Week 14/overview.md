@@ -23,7 +23,7 @@ By the end of this week, you should be able to:
 
 - **[Git Documentation](https://git-scm.com/doc)**
 - **[Atlassian Git Tutorials](https://www.atlassian.com/git/tutorials)**
-- **[GitHub Guides](https://guides.github.com/)**
+- **[YouTube: Tools & Concepts for Mastering Version Control with Git](https://www.youtube.com/watch?v=Uszj_k0DGsg)**
 
 ## **Weekly Assignment**
 
