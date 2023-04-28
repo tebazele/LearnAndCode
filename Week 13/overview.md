@@ -27,9 +27,9 @@ By the end of this week, you should be able to:
 
 ## **Resources**
 
-- **[Concurrency in C#: A Beginner's Guide](https://www.pluralsight.com/guides/concurrency-csharp-beginners-guide)**
-- **[Performance Optimization in C#: Tips and Techniques](https://www.red-gate.com/simple-talk/dotnet/c-programming/performance-optimization-in-c-tips-and-techniques/)**
-- **[A Guide to Concurrent Programming in C#](https://www.toptal.com/c-sharp/a-guide-to-concurrent-programming-in-c-sharp)**
+- **[MIT: Concurrency](https://web.mit.edu/6.005/www/fa14/classes/17-concurrency/)**
+- **[Introduction to Concurrent Programming: A Beginner's Guide](https://www.toptal.com/software/introduction-to-concurrent-programming)**
+- **[Concurrency in JavaScript](https://www.honeybadger.io/blog/javascript-concurrency/#:~:text=JavaScript's%20concurrency%20model%20is%20based,promises%2C%20or%20async%2Fawait.)**
 
 ## **Weekly Assignment**
 
