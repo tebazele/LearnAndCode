@@ -24,7 +24,9 @@ By the end of this week, you should be able to:
 
 - **[Technical Documentation Best Practices](https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/)**
 - **[Markdown Cheat Sheet](https://www.markdownguide.org/cheat-sheet/)**
-- **[Writing Great Client-Facing Documentation](https://www.toptal.com/designers/technical-documentation/writing-great-client-facing-documentation)**
+- **[The Art of Writing Good Documentation](https://medium.com/analysts-corner/the-art-of-writing-good-documentation-6e4ce4cd3126)**
+- **[YouTube: Writing effective documentation | Beth Aitman](https://www.youtube.com/watch?v=R6zeikbTgVc)**
+- **[YouTube: A practical guide to making good documentation | Beth Aitman](https://www.youtube.com/watch?v=8TD-20Mb_7M)**
 
 ## **Weekly Assignment**
 
