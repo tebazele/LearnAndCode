@@ -26,9 +26,10 @@ By the end of this week, you should be able to:
 
 ## **Resources**
 
-- **[Refactoring Guru: Code Smells](https://refactoring.guru/refactoring/code-smells)**
-- **[A Comprehensive Guide to Code Smells and Refactoring Techniques](https://www.freecodecamp.org/news/a-comprehensive-guide-to-code-smells-and-refactoring-techniques/)**
-- **[Code Smells: A Primer](https://dev.to/codegiant/code-smells-a-primer-1c23)**
+- **[Clean Code Smells And Heuristics](https://medium.com/@mut_e/clean-code-smells-and-heuristics-9080d9ab67c1)**
+- **[Refactoring Guru: Code Smells](https://refactoring.guru/refactoring/smells)**
+- **[YouTube: Why Code with Code Smells is Harder to Understand](https://www.youtube.com/watch?v=gkjbWKp4VgM)**
+- **[YouTube: Code Refactoring: Learn Code Smells And Level Up Your Game!](https://www.youtube.com/watch?v=D4auWwMsEnY)**
 
 ## **Weekly Assignment**
 
