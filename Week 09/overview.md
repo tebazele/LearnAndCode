@@ -26,9 +26,10 @@ By the end of this week, you should be able to:
 
 ## **Resources**
 
-- **[Introduction to Unit Testing](https://www.guru99.com/unit-testing-guide.html)**
-- **[Test-Driven Development (TDD): Example Walkthrough](https://technologyconversations.com/2013/12/20/test-driven-development-tdd-example-walkthrough/)**
-- **[Unit Testing Best Practices](https://www.toptal.com/qa/how-to-write-testable-code-and-why-it-matters)**
+- **[The Art of Writing Beautiful Unit Tests](https://levelup.gitconnected.com/4-rules-for-clean-expressive-and-reliable-unit-tests-d88d5db82b7c)**
+- **[Clean Code Tip: F.I.R.S.T. acronym for better unit tests](https://code4it.dev/cleancodetips/f-i-r-s-t-unit-tests/)**
+- **[What is Test Driven Development (TDD)?](https://www.guru99.com/test-driven-development.html)**
+- **[YouTube: Test Driven Development | Crash Course](https://www.youtube.com/watch?v=z6gOPonp2t0)**
 
 ## **Weekly Assignment**
 
