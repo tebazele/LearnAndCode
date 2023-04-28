@@ -29,6 +29,8 @@ By the end of this week, you should be able to:
 - **[Exception Handling Best Practices in .NET](https://stackify.com/csharp-exception-handling-best-practices/)**
 - **[Error Handling Patterns and Techniques](https://dzone.com/articles/error-handling-patterns-and-techniques)**
 - **[Error Handling in Large .NET Projects](https://www.codeproject.com/Articles/9538/Exception-Handling-Best-Practices-in-NET)**
+- **[Clean Code and the Art of Exception Handling](https://www.toptal.com/abap/clean-code-and-the-art-of-exception-handling)**
+- **[Art of Clean Code — Error Handling](https://blog.devgenius.io/art-of-clean-code-error-handling-7951587eac98)**
 
 ## **Weekly Assignment**
 
