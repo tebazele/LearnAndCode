@@ -27,9 +27,8 @@ By the end of this week, you should be able to:
 ## **Resources**
 
 - **[Designing Software with Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)**
-- **[Defining and Managing Boundaries in Software Development](https://martinfowler.com/articles/microservice-boundaries.html)**
-- **[Integrating Components: Best Practices](https://www.codeproject.com/Articles/33073/Best-Practices-for-Integrating-Components)**
-- **[The Art of Separation of Concerns](https://www.toptal.com/software/separation-of-concerns)**
+- **[Reading Clean Code: Boundaries](https://medium.com/codex/reading-clean-code-week-5-boundaries-aba7fbefb861)**
+- **[Clean Architecture](https://github.com/serodriguez68/clean-architecture/blob/master/part-5-2-architecture.md)**
 
 ## **Weekly Assignment**
 
