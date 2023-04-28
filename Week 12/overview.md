@@ -26,8 +26,8 @@ By the end of this week, you should be able to:
 
 ## **Resources**
 
-- **[Emergent Design: A Key Concept in Agile Development](https://dzone.com/articles/emergent-design-key-concept)**
-- **[Applying Emergent Design in Software Development](https://www.infoq.com/articles/applying-emergent-design/)**
+- **[Clean Code Chapter 12: Emergence](https://medium.com/the-command-line/clean-code-chapter-12-emergence-bc4a23105a26)**
+- **[Emergent Design with Clean Code](https://medium.com/codex/emergent-design-with-clean-code-2116cec8edf1)**
 
 ## **Weekly Assignment**
 
