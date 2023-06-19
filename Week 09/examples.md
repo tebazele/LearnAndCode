@@ -1,154 +1,378 @@
-# **Week 9: Unit Tests & Test-Driven Development - Example**
+# **Week 9: SOLID Principles - Example**
 
-This README showcases examples of unit tests and test-driven development (TDD) to demonstrate the importance of these practices in creating high-quality, maintainable software.
+This README showcases examples of applying each of the SOLID principles to a sample codebase with a focus on improving code maintainability, extensibility, and testability. The purpose of this example is to demonstrate the positive impact of following the SOLID principles on software quality and technical excellence.
 
 ## **Table of Contents**
 
-- **[Before Unit Tests & TDD](#before-unit-tests--tdd)**
-- **[Writing Unit Tests](#writing-unit-tests)**
-- **[Test-Driven Development](#test-driven-development)**
-- **[After Unit Tests & TDD](#after-unit-tests--tdd)**
-- **[Impact of Unit Tests & TDD](#impact-of-unit-tests--tdd)**
+- **[Single Responsibility Principle](#single-responsibility-principle)**
+- **[Open Closed Principle](#open-closed-principle)**
+- **[Liskov Substitution Principle](#liskov-substitution-principle)**
+- **[Interface Segregation Principle](#interface-segregation-principle)**
+- **[Dependency Inversion Principle](#dependency-inversion-principle)**
+- **[SOLID Principles Explanation of Examples](#solid-principles-explanation-of-examples)**
 
-## **Before Unit Tests & TDD**
+## **Single Responsibility Principle**
+
+**Before:**
 
 ```cs
-public class Calculator
+public class Employee
 {
-    public int Add(int a, int b)
+    public string Name { get; set; }
+
+    public void Save()
     {
-        return a + b;
+        // Save employee data to database
     }
 
-    public int Subtract(int a, int b)
+    public void CalculateSalary()
     {
-        return a - b;
-    }
-
-    public int Multiply(int a, int b)
-    {
-        return a * b;
-    }
-
-    public int Divide(int a, int b)
-    {
-        return a / b;
+        // Calculate employee salary
     }
 }
 
 ```
 
-## **Writing Unit Tests**
+**After:**
 
 ```cs
-[TestFixture]
-public class CalculatorTests
+public class Employee
 {
-    private Calculator calculator;
+    public string Name { get; set; }
+}
 
-    [SetUp]
-    public void SetUp()
+public class EmployeeRepository
+{
+    public void Save(Employee employee)
     {
-        calculator = new Calculator();
-    }
-
-    [Test]
-    public void Add_WhenCalled_ReturnsSum()
-    {
-        int result = calculator.Add(1, 2);
-
-        Assert.AreEqual(3, result);
-    }
-
-    [Test]
-    public void Subtract_WhenCalled_ReturnsDifference()
-    {
-        int result = calculator.Subtract(5, 2);
-
-        Assert.AreEqual(3, result);
-    }
-
-    [Test]
-    public void Multiply_WhenCalled_ReturnsProduct()
-    {
-        int result = calculator.Multiply(3, 4);
-
-        Assert.AreEqual(12, result);
-    }
-
-    [Test]
-    public void Divide_WhenCalled_ReturnsQuotient()
-    {
-        int result = calculator.Divide(10, 2);
-
-        Assert.AreEqual(5, result);
+        // Save employee data to database
     }
 }
+
+public class SalaryCalculator
+{
+    public void CalculateSalary(Employee employee)
+    {
+        // Calculate employee salary
+    }
+}
+
 ```
 
-## **Test-Driven Development**
+## **Open Closed Principle**
 
-1. Write a failing test for the Square method:
+**Before:**
 
 ```cs
-[Test]
-public void Square_WhenCalled_ReturnsSquare()
+public class AreaCalculator
 {
-    int result = calculator.Square(4);
-
-    Assert.AreEqual(16, result);
+    public double CalculateArea(object[] shapes)
+    {
+        double area = 0;
+        foreach (var shape in shapes)
+        {
+            if (shape is Rectangle)
+            {
+                Rectangle rectangle = (Rectangle)shape;
+                area += rectangle.Width * rectangle.Height;
+            }
+            else if (shape is Circle)
+            {
+                Circle circle = (Circle)shape;
+                area += Math.PI * Math.Pow(circle.Radius, 2);
+            }
+        }
+        return area;
+    }
 }
+
 ```
 
-1. Implement the Square method in the Calculator class to make the test pass:
+**After:**
 
 ```cs
-public int Square(int a)
+public interface IShape
 {
-    return a * a;
+    double CalculateArea();
 }
+
+public class Rectangle : IShape
+{
+    public double Width { get; set; }
+    public double Height { get; set; }
+
+    public double CalculateArea()
+    {
+        return Width * Height;
+    }
+}
+
+public class Circle : IShape
+{
+    public double Radius { get; set; }
+
+    public double CalculateArea()
+    {
+        return Math.PI * Math.Pow(Radius, 2);
+    }
+}
+
+public class AreaCalculator
+{
+    public double CalculateArea(IShape[] shapes)
+    {
+        double area = 0;
+        foreach (var shape in shapes)
+        {
+            area += shape.CalculateArea();
+        }
+        return area;
+    }
+}
+
 ```
 
-## **After Unit Tests & TDD**
+## **Liskov Substitution Principle**
+
+**Before:**
 
 ```cs
-public class Calculator
+public class Bird
 {
-    public int Add(int a, int b)
+    public virtual void Fly()
     {
-        return a + b;
-    }
-
-    public int Subtract(int a, int b)
-    {
-        return a - b;
-    }
-
-    public int Multiply(int a, int b)
-    {
-        return a * b;
-    }
-
-    public int Divide(int a, int b)
-    {
-        return a / b;
-    }
-
-    public int Square(int a)
-    {
-        return a * a;
+        // Fly behavior for birds
     }
 }
+
+public class Penguin : Bird
+{
+    public override void Fly()
+    {
+        // Penguins can't fly
+        throw new NotSupportedException("Penguins can't fly.");
+    }
+}
+
 ```
 
-## **Impact of Unit Tests & TDD**
+**After:**
 
-The introduction of unit tests and the use of TDD have led to the following improvements in the code:
+```cs
+public abstract class Bird
+{
+}
 
-- The unit tests ensure that the Calculator class's methods are working correctly, increasing confidence in the code's functionality.
-- The test suite makes it easier to identify and fix bugs, as any changes that introduce issues will cause the tests to fail.
-- Unit tests serve as documentation, providing examples of how to use the Calculator class's methods.
-- The test-driven development process ensures that the new Square method is implemented correctly from the start, as it was guided by a test case.
-- The presence of unit tests encourages a modular design that facilitates easier testing and maintenance of the code.
+public class FlyingBird : Bird
+{
+    public void Fly()
+    {
+        // Fly behavior for birds that can fly
+    }
+}
 
-These changes have made the code more reliable, maintainable, and robust, showcasing the importance of unit tests and test-driven development in ensuring high-quality software.
+public class Penguin : Bird
+{
+    // Penguins can't fly, so no Fly() method is present
+}
+
+```
+
+## **Interface Segregation Principle**
+
+**Before:**
+
+```cs
+public interface IWorker
+{
+    void Work();
+    void Eat();
+    void Sleep();
+}
+
+public class HumanWorker : IWorker
+{
+    public void Work()
+    {
+        // Human work behavior
+    }
+
+    public void Eat()
+    {
+        // Human eat behavior
+    }
+
+    public void Sleep()
+    {
+        // Human sleep behavior
+    }
+}
+
+public class RobotWorker : IWorker
+{
+    public void Work()
+    {
+        // Robot work behavior
+    }
+
+    public void Eat()
+    {
+        // Robots don't eat
+        throw new NotSupportedException("Robots don't eat.");
+    }
+
+    public void Sleep()
+    {
+        // Robots don't sleep
+        throw new NotSupportedException("Robots don't sleep.");
+    }
+}
+
+```
+
+**After:**
+
+```cs
+public interface IWorker
+{
+    void Work();
+}
+
+public interface IEater
+{
+    void Eat();
+}
+
+public interface ISleeper
+{
+    void Sleep();
+}
+
+public class HumanWorker : IWorker, IEater, ISleeper
+{
+    public void Work()
+    {
+        // Human work behavior
+    }
+
+    public void Eat()
+    {
+        // Human eat behavior
+    }
+
+    public void Sleep()
+    {
+        // Human sleep behavior
+    }
+}
+
+public class RobotWorker : IWorker
+{
+    public void Work()
+    {
+        // Robot work behavior
+    }
+
+    // No Eat() and Sleep() methods since robots don't eat or sleep
+}
+
+```
+
+## **Dependency Inversion Principle**
+
+**Before:**
+
+```cs
+public class FileLogger
+{
+    public void Log(string message)
+    {
+        // Log message to a file
+    }
+}
+
+public class OrderProcessor
+{
+    private readonly FileLogger _logger;
+
+    public OrderProcessor()
+    {
+        _logger = new FileLogger();
+    }
+
+    public void ProcessOrder(Order order)
+    {
+        // Process order logic
+        _logger.Log("Order processed.");
+    }
+}
+
+```
+
+**After:**
+
+```cs
+public interface ILogger
+{
+    void Log(string message);
+}
+
+public class FileLogger : ILogger
+{
+    public void Log(string message)
+    {
+        // Log message to a file
+    }
+}
+
+public class OrderProcessor
+{
+    private readonly ILogger _logger;
+
+    public OrderProcessor(ILogger logger)
+    {
+        _logger = logger;
+    }
+
+    public void ProcessOrder(Order order)
+    {
+        // Process order logic
+        _logger.Log("Order processed.");
+    }
+}
+
+```
+
+## **SOLID Principles: Explanation of Examples**
+
+Below is an explanation of each example in the context of the corresponding SOLID principle.
+
+### **Single Responsibility Principle (SRP)**
+
+- **Before**: In the initial example, the **`Employee`** class handles both data storage and salary calculation. This violates the SRP because the class has more than one responsibility.
+
+- **After**: The **`Employee`** class is refactored to focus only on employee data. Two new classes, **`EmployeeRepository`** and **`SalaryCalculator`**, handle data storage and salary calculation, respectively. This separation of concerns ensures that each class has only one responsibility, adhering to the SRP.
+
+### **Open/Closed Principle (OCP)**
+
+- **Before**: The **`AreaCalculator`** class calculates the area of different shapes using conditional statements. This approach requires modifying the **`AreaCalculator`** class to support new shapes, violating the OCP.
+
+- **After**: The **`IShape`** interface is introduced, along with two implementing classes, **`Rectangle`** and **`Circle`**. The **`AreaCalculator`** class is refactored to calculate the area of any shape that implements the **`IShape`** interface. This design allows for the addition of new shapes without modifying the **`AreaCalculator`** class, adhering to the OCP.
+
+### **Liskov Substitution Principle (LSP)**
+
+- **Before**: The **`Penguin`** class inherits from the **`Bird`** class and overrides the **`Fly`** method to throw a **`NotSupportedException`**. This design violates the LSP because a **`Penguin`** cannot be substituted for a **`Bird`** without altering the correctness of the program.
+
+- **After**: The **`Bird`** class is made abstract, and a new **`FlyingBird`** class is introduced. The **`Penguin`** class now directly inherits from the **`Bird`** class, and the **`Fly`** method is moved to the **`FlyingBird`** class. This design adheres to the LSP, as **`Penguin`** is no longer required to provide a **`Fly`** method that it cannot support.
+
+### **Interface Segregation Principle (ISP)**
+
+- **Before**: The **`IWorker`** interface contains methods for working, eating, and sleeping. This design forces the **`RobotWorker`** class to implement methods that it doesn't support (eating and sleeping), violating the ISP.
+
+- **After**: The **`IWorker`** interface is refactored to include only the **`Work`** method. Two new interfaces, **`IEater`** and **`ISleeper`**, are introduced for handling eating and sleeping behavior. The **`HumanWorker`** class implements all three interfaces, while the **`RobotWorker`** class implements only the **`IWorker`** interface. This design adheres to the ISP, as classes are no longer forced to implement methods they don't support.
+
+### **Dependency Inversion Principle (DIP)**
+
+- **Before**: The **`OrderProcessor`** class has a direct dependency on the **`FileLogger`** class for logging messages. This design violates the DIP because the **`OrderProcessor`** class is tightly coupled to the specific implementation of the **`FileLogger`**.
+
+- **After**: The **`ILogger`** interface is introduced, and the **`FileLogger`** class implements the interface. The **`OrderProcessor`** class is refactored to depend on the **`ILogger`** interface rather than the **`FileLogger`** class directly. This design adheres to the DIP, as it allows for greater flexibility and easier substitution of logging mechanisms without modifying the **`OrderProcessor`** class.

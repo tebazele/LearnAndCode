@@ -1,145 +1,399 @@
-# **Week 11: Classes & Systems - Examples**
+# **Week 11: Design Patterns - Examples**
 
-This README provides examples related to organizing classes and systems with a focus on modularity and maintainability. These examples demonstrate how applying principles learned from Clean Code and other resources can result in improvements to your codebase.
+This README showcases examples of implementing design patterns in software development projects to improve code quality and maintainability. The purpose of this example is to demonstrate the positive impact of design patterns and their alignment with the Quality Manifesto's focus on well-structured code.
 
 ## **Table of Contents**
 
-- **[Example 1: Improving Class Organization](#example-1-improving-class-organization)**
-- **[Example 2: Separation of Concerns in System Design](#example-2-separation-of-concerns-in-system-design)**
-- **[Example 3: Dependency Management](#example-3-dependency-management)**
+- **[Singleton Pattern](#singleton-pattern)**
+- **[Strategy Pattern](#strategy-pattern)**
+- **[Observer Pattern](#observer-pattern)**
+- **[Factory Method Pattern](#factory-method-pattern)**
+- **[Decorator Pattern](#decorator-pattern)**
 
-## **Example 1: Improving Class Organization**
+## **Singleton Pattern**
 
-Before:
+The Singleton pattern ensures that a class has only one instance and provides a global point of access to it. This pattern can be useful for controlling access to shared resources, such as logging or configuration objects.
 
-```cs
-public class UserManager
-{
-    public void CreateUser(string name, string email)
-    {
-        // User creation logic
-    }
-
-    public User GetUserByEmail(string email)
-    {
-        // Retrieving user by email logic
-    }
-
-    public void SendEmail(string email, string subject, string body)
-    {
-        // Sending email logic
-    }
-}
-
-```
-
-After refactoring:
+### **Before**
 
 ```cs
-public class UserCreator
+public class Logger
 {
-    public void CreateUser(string name, string email)
+    public void Log(string message)
     {
-        // User creation logic
+        // Log message to a file or console
     }
 }
 
-public class UserRepository
+public class Application
 {
-    public User GetUserByEmail(string email)
+    public void Run()
     {
-        // Retrieving user by email logic
-    }
-}
-
-public class EmailSender
-{
-    public void SendEmail(string email, string subject, string body)
-    {
-        // Sending email logic
+        Logger logger = new Logger();
+        logger.Log("Application started.");
+        // ...
     }
 }
 
 ```
 
-**Explanation:**
-
-In the initial example, the **`UserManager`** class has multiple responsibilities: creating users, retrieving users, and sending emails. After refactoring, the responsibilities are separated into three classes: **`UserCreator`**, **`UserRepository`**, and **`EmailSender`**. This separation adheres to the Single Responsibility Principle and results in more maintainable code.
-
-## **Example 2: Separation of Concerns in System Design**
-
-Before:
-
-```lua
-|---------------------|
-|    Web Application  |
-|---------------------|
-
-```
-
-After refactoring:
-
-```lua
-|------------------|    |--------------------|    |---------------------|
-|  Web Application |<-->|  Business Services |<-->|  Data Access Layer  |
-|------------------|    |--------------------|    |---------------------|
-
-```
-
-**Explanation:**
-
-In the initial example, the web application handles all aspects of the system, including presentation, business logic, and data access. After refactoring, the system is divided into three separate layers: the web application (presentation layer), the business services (business logic layer), and the data access layer. This separation of concerns leads to better modularity, making it easier to maintain and evolve the system.
-
-## **Example 3: Dependency Management**
-
-Before:
+### **After**
 
 ```cs
-public class OrderProcessor
+public class Logger
 {
-    private OrderValidator _orderValidator = new OrderValidator();
-    private OrderRepository _orderRepository = new OrderRepository();
+    private static Logger _instance;
 
-    public void ProcessOrder(Order order)
+    private Logger() { }
+
+    public static Logger Instance
     {
-        if (_orderValidator.IsValid(order))
+        get
         {
-            _orderRepository.Save(order);
+            if (_instance == null)
+            {
+                _instance = new Logger();
+            }
+            return _instance;
+        }
+    }
+
+    public void Log(string message)
+    {
+        // Log message to a file or console
+    }
+}
+
+public class Application
+{
+    public void Run()
+    {
+        Logger.Instance.Log("Application started.");
+        // ...
+    }
+}
+
+```
+
+## **Strategy Pattern**
+
+The Strategy pattern allows you to define a family of algorithms, encapsulate each one, and make them interchangeable. This pattern can help you decouple the algorithm from the client that uses it and promote the use of composition over inheritance.
+
+### **Before**
+
+```cs
+public class ShoppingCart
+{
+    public double CalculateShippingCost()
+    {
+        // Different shipping calculations depending on the shipping method
+    }
+}
+
+```
+
+### **After**
+
+```cs
+public interface IShippingStrategy
+{
+    double CalculateShippingCost(Order order);
+}
+
+public class FedExShippingStrategy : IShippingStrategy
+{
+    public double CalculateShippingCost(Order order)
+    {
+        // Calculate shipping cost using FedEx rates
+    }
+}
+
+public class UPSShippingStrategy : IShippingStrategy
+{
+    public double CalculateShippingCost(Order order)
+    {
+        // Calculate shipping cost using UPS rates
+    }
+}
+
+public class ShoppingCart
+{
+    private IShippingStrategy _shippingStrategy;
+
+    public ShoppingCart(IShippingStrategy shippingStrategy)
+    {
+        _shippingStrategy = shippingStrategy;
+    }
+
+    public double CalculateShippingCost()
+    {
+        return _shippingStrategy.CalculateShippingCost(this);
+    }
+}
+
+```
+
+## **Observer Pattern**
+
+The Observer pattern defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically. This pattern can be useful when dealing with events and notifications in an application.
+
+### **Before**
+
+```cs
+public class WeatherData
+{
+    public void MeasurementsChanged()
+    {
+        // Code to update display components directly
+    }
+}
+
+```
+
+### **After**
+
+```cs
+public interface IObserver
+{
+    void Update(float temperature, float humidity, float pressure);
+}
+
+public interface ISubject
+{
+    void RegisterObserver(IObserver observer);
+    void RemoveObserver(IObserver observer);
+    void NotifyObservers();
+}
+
+public class WeatherData : ISubject
+{
+    private List<IObserver> _observers;
+    // other instance variables
+
+    public void RegisterObserver(IObserver observer)
+    {
+        _observers.Add(observer);
+    }
+
+public void RemoveObserver(IObserver observer)
+{
+	_observers.Remove(observer);
+}
+
+public void NotifyObservers()
+{
+	foreach (IObserver observer in _observers)
+	{
+		observer.Update(/temperature, humidity, pressure/);
+	}
+}
+
+public void MeasurementsChanged()
+{
+	NotifyObservers();
+}
+
+// other methods
+}
+
+public class CurrentConditionsDisplay : IObserver
+{
+	public void Update(float temperature, float humidity, float pressure)
+	{
+		// Update display with the new weather data
+	}
+}
+
+public class WeatherApp
+{
+	public void Run()
+	{
+		WeatherData weatherData = new WeatherData();
+		CurrentConditionsDisplay currentConditionsDisplay = new CurrentConditionsDisplay();
+		
+		weatherData.RegisterObserver(currentConditionsDisplay);
+		
+		// Simulate new weather measurements
+		weatherData.MeasurementsChanged();
+	}
+}
+```
+
+## **Factory Method Pattern**
+
+The Factory Method pattern provides an interface for creating objects in a superclass, but allows subclasses to alter the type of objects that will be created. This pattern can help you create objects without exposing the creation logic to the client and refer to newly created objects using a common interface.
+
+### **Before**
+
+```cs
+public class DocumentReader
+{
+    public void ReadDocument(string filePath)
+    {
+        if (filePath.EndsWith(".pdf"))
+        {
+            // Read PDF document
+        }
+        else if (filePath.EndsWith(".docx"))
+        {
+            // Read Word document
         }
     }
 }
 
 ```
 
-After refactoring:
+### **After**
 
 ```cs
-public class OrderProcessor
+public interface IDocumentReader
 {
-    private readonly IOrderValidator _orderValidator;
-    private readonly IOrderRepository _orderRepository;
+    void ReadDocument(string filePath);
+}
 
-    public OrderProcessor(IOrderValidator orderValidator, IOrderRepository orderRepository)
+public class PdfReader : IDocumentReader
+{
+    public void ReadDocument(string filePath)
     {
-        _orderValidator = orderValidator;
-        _orderRepository = orderRepository;
+        // Read PDF document
     }
+}
 
-    public void ProcessOrder(Order order)
+public class WordReader : IDocumentReader
+{
+    public void ReadDocument(string filePath)
     {
-        if (_orderValidator.IsValid(order))
+        // Read Word document
+    }
+}
+
+public static class DocumentReaderFactory
+{
+    public static IDocumentReader CreateReader(string filePath)
+    {
+        if (filePath.EndsWith(".pdf"))
         {
-            _orderRepository.Save(order);
+            return new PdfReader();
         }
+        else if (filePath.EndsWith(".docx"))
+        {
+            return new WordReader();
+        }
+        else
+        {
+            throw new NotSupportedException("File format not supported");
+        }
+    }
+}
+
+public class Application
+{
+    public void Run(string filePath)
+    {
+        IDocumentReader reader = DocumentReaderFactory.CreateReader(filePath);
+        reader.ReadDocument(filePath);
     }
 }
 
 ```
 
-**Explanation:**
+In the refactored version using the Factory Method pattern, we created an **`IDocumentReader`** interface and concrete implementations for reading PDF and Word documents. Instead of having conditional statements within the **`ReadDocument`** method in the **`DocumentReader`** class, we moved the creation logic to a separate **`DocumentReaderFactory`**. This approach allows for better separation of concerns and makes it easier to add support for new document formats in the future.
 
-In the initial example, the **`OrderProcessor`** class directly creates instances of **`OrderValidator`** and **`OrderRepository`**, creating tight coupling between the classes. This makes it difficult to test and maintain the code, as any changes to the validator or repository classes would require modifications to the **`OrderProcessor`** class.
+## **Decorator Pattern**
 
-To address this issue, the code is refactored to use dependency injection. Instead of directly creating instances of the **`OrderValidator`** and **`OrderRepository`** classes, the **`OrderProcessor`** class takes in instances of **`IOrderValidator`** and **`IOrderRepository`** interfaces through the constructor. This allows the dependencies to be injected into the class, making it easier to test and maintain.
+The Decorator pattern allows you to dynamically attach new responsibilities to objects without modifying their existing behavior. This pattern is useful when you want to extend the functionality of a class but inheritance is not the best solution, as it may lead to a large number of subclasses.
 
-By using interfaces, the **`OrderProcessor`** class is decoupled from specific implementations of the **`OrderValidator`** and **`OrderRepository`** classes, and can work with any class that implements the required interfaces. This makes the code more flexible and extensible, and better aligns with In Time Tec's focus on modular, maintainable code and the Quality Manifesto's emphasis on technical excellence.
+### **Before**
+
+```cs
+public interface ICoffee
+{
+    string GetDescription();
+    double GetCost();
+}
+
+public class Espresso : ICoffee
+{
+    public string GetDescription()
+    {
+        return "Espresso";
+    }
+
+    public double GetCost()
+    {
+        return 1.99;
+    }
+}
+
+```
+
+### **After**
+
+```cs
+public interface ICoffee
+{
+    string GetDescription();
+    double GetCost();
+}
+
+public class Espresso : ICoffee
+{
+    public string GetDescription()
+    {
+        return "Espresso";
+    }
+
+    public double GetCost()
+    {
+        return 1.99;
+    }
+}
+
+public abstract class CoffeeDecorator : ICoffee
+{
+    protected ICoffee _coffee;
+
+    public CoffeeDecorator(ICoffee coffee)
+    {
+        _coffee = coffee;
+    }
+
+    public abstract string GetDescription();
+    public abstract double GetCost();
+}
+
+public class Milk : CoffeeDecorator
+{
+    public Milk(ICoffee coffee) : base(coffee) { }
+
+    public override string GetDescription()
+    {
+        return _coffee.GetDescription() + ", Milk";
+    }
+
+    public override double GetCost()
+    {
+        return _coffee.GetCost() + 0.30;
+    }
+}
+
+public class WhippedCream : CoffeeDecorator
+{
+    public WhippedCream(ICoffee coffee) : base(coffee) { }
+
+    public override string GetDescription()
+    {
+        return _coffee.GetDescription() + ", Whipped Cream";
+    }
+
+    public override double GetCost()
+    {
+        return _coffee.GetCost() + 0.50;
+    }
+}
+
+```
+
+In the refactored version using the Decorator pattern, we have the **`ICoffee`** interface which has the base methods **`GetDescription`** and **`GetCost`**. The **`Espresso`** class implements the **`ICoffee`** interface. To add new functionalities, we create a **`CoffeeDecorator`** abstract class that also implements the **`ICoffee`** interface and maintains a reference to the **`ICoffee`** object it is decorating.
+
+We then create concrete decorator classes, such as **`Milk`** and **`WhippedCream`**, which inherit from the **`CoffeeDecorator`** abstract class. These decorators can be dynamically attached to any **`ICoffee`** object, allowing us to extend the object's functionality without modifying its existing behavior. This pattern makes it easy to add new features and combine them as needed.
