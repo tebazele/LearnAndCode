@@ -13,13 +13,13 @@ Welcome to Learn & Code, a comprehensive internal course designed to help first-
         - **[Week 2: Meaningful Names](Week%2002/overview.md)**
         - **[Week 3: Functions](Week%2003/overview.md)**
         - **[Week 4: Code Review](Week%2004/overview.md)**
-        - **[Week 5: SOLID Principles](Week%2005/overview.md)**
+        - **[Week 5: Classes & Systems](Week%2005/overview.md)**
         - **[Week 6: Objects & Data Structures](Week%2006/overview.md)**
         - **[Week 7: Error Handling](Week%2007/overview.md)**
         - **[Week 8: Boundaries & Integrations](Week%2008/overview.md)**
-        - **[Week 9: Unit Tests & Test-Driven Development](Week%2009/overview.md)**
-        - **[Week 10: Design Patterns](Week%2010/overview.md)**
-        - **[Week 11: Classes & Systems](Week%2011/overview.md)**
+        - **[Week 9: SOLID Principles](Week%2009/overview.md)**
+        - **[Week 10: Unit Tests & Test-Driven Development](Week%2010/overview.md)**
+        - **[Week 11: Design Patterns](Week%2011/overview.md)**
         - **[Week 12: Emergent Design](Week%2012/overview.md)**
         - **[Week 13: Concurrency & Performance](Week%2013/overview.md)**
         - **[Week 14: GIT](Week%2014/overview.md)**

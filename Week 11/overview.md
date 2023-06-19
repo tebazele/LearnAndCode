@@ -1,6 +1,6 @@
-# **Week 11: Classes & Systems**
+# **Week 11: Design Patterns**
 
-This week, we will focus on the principles of organizing classes and systems, emphasizing how these concepts align with In Time Tec's commitment to modular, maintainable code and the Quality Manifesto's focus on technical excellence.
+This week, we will explore various design patterns and their applications in software development, focusing on how these concepts align with In Time Tec's emphasis on technical excellence and the Quality Manifesto's focus on well-structured code.
 
 ## **Table of Contents**
 
@@ -15,36 +15,39 @@ This week, we will focus on the principles of organizing classes and systems, em
 
 By the end of this week, you should be able to:
 
-- Understand the principles of organizing classes and systems for modularity and maintainability
-- Apply best practices for organizing classes and systems in your project
-- Refactor your project's classes and system architecture to improve modularity and maintainability
-- Discuss the relationship between class and system organization and the Quality Manifesto's emphasis on technical excellence
+- Understand the purpose and benefits of design patterns in software development
+- Identify and differentiate between various design patterns
+- Apply appropriate design patterns to your project to improve code quality and maintainability
+- Discuss the relationship between design patterns and the Quality Manifesto's emphasis on well-structured code
 
 ## **Reading Assignment**
 
-- Read Chapters 10 and 11 of Clean Code.
+- Go through the articles provided in the resources section below.
 
 ## **Resources**
 
-- **[System Design in Sofwate Development](https://medium.com/the-andela-way/system-design-in-software-development-f360ce6fcbb9)**
-- **[Clean Code: Chapter 10 Classes](https://medium.com/the-command-line/clean-code-chapter-10-classes-98be694f1fa2)**
+- **[Patterns.dev](https://www.patterns.dev/posts)**
+- **[Refactoring Guru: Design Patterns](https://refactoring.guru/design-patterns)**
+- **[Sourcemaking: Design Patterns](https://sourcemaking.com/design_patterns)**
+- **[Tutorialspoint Design Patterns Overview](https://www.tutorialspoint.com/design_pattern/design_pattern_overview.htm)**
+- **[YouTube: 10 Design Patterns Explained in 10 Minutes](https://www.youtube.com/watch?v=tv-_1er1mWI)**
 
 ## **Weekly Assignment**
 
-1. Analyze your project's classes and system architecture to identify areas for improvement in modularity and maintainability.
-2. Refactor your project's classes and system architecture based on the principles learned from the reading assignment and resources.
-3. Document the changes you made to your project's classes and system architecture in a brief report.
-4. Be prepared to share the changes you made with your mentor during your weekly meeting and discuss the impact on modularity and maintainability.
+1. Identify areas in your project where design patterns can be applied to improve code quality and maintainability.
+2. Implement the chosen design patterns in your project.
+3. Document the design patterns you applied, the reasons for choosing them, and the changes you made in a brief report.
+4. Be prepared to share your experiences with implementing design patterns with your peers during your weekly meeting.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with a description of the changes you made to your project's classes and system architecture, as well as the reasons for those changes. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-11
+- Submit a README file to the submissions folder for your cohort with an explanation of the design patterns you applied, the reasons for choosing them, and the changes you made. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-10
 
 ## **Discussion Topics**
 
 During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Share the changes you made to your project's classes and system architecture, as well as the reasons for those changes.
-- Discuss the impact of the changes on modularity and maintainability.
-- Share challenges you faced while refactoring your project's classes and system architecture and how you overcame them.
-- Discuss the relationship between class and system organization and the Quality Manifesto's emphasis on technical excellence.
+- Share the design patterns you applied in your project and the reasons for choosing them.
+- Discuss the impact of implementing design patterns on code quality and maintainability.
+- Share challenges you faced while implementing design patterns and how you overcame them.
+- Discuss the relationship between design patterns and the Quality Manifesto's emphasis on well-structured code.

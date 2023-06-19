@@ -1,378 +1,145 @@
-# **Week 5: SOLID Principles - Example**
+# **Week 05: Classes & Systems - Examples**
 
-This README showcases examples of applying each of the SOLID principles to a sample codebase with a focus on improving code maintainability, extensibility, and testability. The purpose of this example is to demonstrate the positive impact of following the SOLID principles on software quality and technical excellence.
+This README provides examples related to organizing classes and systems with a focus on modularity and maintainability. These examples demonstrate how applying principles learned from Clean Code and other resources can result in improvements to your codebase.
 
 ## **Table of Contents**
 
-- **[Single Responsibility Principle](#single-responsibility-principle)**
-- **[Open Closed Principle](#open-closed-principle)**
-- **[Liskov Substitution Principle](#liskov-substitution-principle)**
-- **[Interface Segregation Principle](#interface-segregation-principle)**
-- **[Dependency Inversion Principle](#dependency-inversion-principle)**
-- **[SOLID Principles Explanation of Examples](#solid-principles-explanation-of-examples)**
+- **[Example 1: Improving Class Organization](#example-1-improving-class-organization)**
+- **[Example 2: Separation of Concerns in System Design](#example-2-separation-of-concerns-in-system-design)**
+- **[Example 3: Dependency Management](#example-3-dependency-management)**
 
-## **Single Responsibility Principle**
+## **Example 1: Improving Class Organization**
 
-**Before:**
+Before:
 
 ```cs
-public class Employee
+public class UserManager
 {
-    public string Name { get; set; }
-
-    public void Save()
+    public void CreateUser(string name, string email)
     {
-        // Save employee data to database
+        // User creation logic
     }
 
-    public void CalculateSalary()
+    public User GetUserByEmail(string email)
     {
-        // Calculate employee salary
+        // Retrieving user by email logic
+    }
+
+    public void SendEmail(string email, string subject, string body)
+    {
+        // Sending email logic
     }
 }
 
 ```
 
-**After:**
+After refactoring:
 
 ```cs
-public class Employee
+public class UserCreator
 {
-    public string Name { get; set; }
-}
-
-public class EmployeeRepository
-{
-    public void Save(Employee employee)
+    public void CreateUser(string name, string email)
     {
-        // Save employee data to database
+        // User creation logic
     }
 }
 
-public class SalaryCalculator
+public class UserRepository
 {
-    public void CalculateSalary(Employee employee)
+    public User GetUserByEmail(string email)
     {
-        // Calculate employee salary
+        // Retrieving user by email logic
+    }
+}
+
+public class EmailSender
+{
+    public void SendEmail(string email, string subject, string body)
+    {
+        // Sending email logic
     }
 }
 
 ```
 
-## **Open Closed Principle**
+**Explanation:**
 
-**Before:**
+In the initial example, the **`UserManager`** class has multiple responsibilities: creating users, retrieving users, and sending emails. After refactoring, the responsibilities are separated into three classes: **`UserCreator`**, **`UserRepository`**, and **`EmailSender`**. This separation adheres to the Single Responsibility Principle and results in more maintainable code.
 
-```cs
-public class AreaCalculator
-{
-    public double CalculateArea(object[] shapes)
-    {
-        double area = 0;
-        foreach (var shape in shapes)
-        {
-            if (shape is Rectangle)
-            {
-                Rectangle rectangle = (Rectangle)shape;
-                area += rectangle.Width * rectangle.Height;
-            }
-            else if (shape is Circle)
-            {
-                Circle circle = (Circle)shape;
-                area += Math.PI * Math.Pow(circle.Radius, 2);
-            }
-        }
-        return area;
-    }
-}
+## **Example 2: Separation of Concerns in System Design**
+
+Before:
+
+```lua
+|---------------------|
+|    Web Application  |
+|---------------------|
 
 ```
 
-**After:**
+After refactoring:
 
-```cs
-public interface IShape
-{
-    double CalculateArea();
-}
-
-public class Rectangle : IShape
-{
-    public double Width { get; set; }
-    public double Height { get; set; }
-
-    public double CalculateArea()
-    {
-        return Width * Height;
-    }
-}
-
-public class Circle : IShape
-{
-    public double Radius { get; set; }
-
-    public double CalculateArea()
-    {
-        return Math.PI * Math.Pow(Radius, 2);
-    }
-}
-
-public class AreaCalculator
-{
-    public double CalculateArea(IShape[] shapes)
-    {
-        double area = 0;
-        foreach (var shape in shapes)
-        {
-            area += shape.CalculateArea();
-        }
-        return area;
-    }
-}
+```lua
+|------------------|    |--------------------|    |---------------------|
+|  Web Application |<-->|  Business Services |<-->|  Data Access Layer  |
+|------------------|    |--------------------|    |---------------------|
 
 ```
 
-## **Liskov Substitution Principle**
+**Explanation:**
 
-**Before:**
+In the initial example, the web application handles all aspects of the system, including presentation, business logic, and data access. After refactoring, the system is divided into three separate layers: the web application (presentation layer), the business services (business logic layer), and the data access layer. This separation of concerns leads to better modularity, making it easier to maintain and evolve the system.
 
-```cs
-public class Bird
-{
-    public virtual void Fly()
-    {
-        // Fly behavior for birds
-    }
-}
+## **Example 3: Dependency Management**
 
-public class Penguin : Bird
-{
-    public override void Fly()
-    {
-        // Penguins can't fly
-        throw new NotSupportedException("Penguins can't fly.");
-    }
-}
-
-```
-
-**After:**
+Before:
 
 ```cs
-public abstract class Bird
-{
-}
-
-public class FlyingBird : Bird
-{
-    public void Fly()
-    {
-        // Fly behavior for birds that can fly
-    }
-}
-
-public class Penguin : Bird
-{
-    // Penguins can't fly, so no Fly() method is present
-}
-
-```
-
-## **Interface Segregation Principle**
-
-**Before:**
-
-```cs
-public interface IWorker
-{
-    void Work();
-    void Eat();
-    void Sleep();
-}
-
-public class HumanWorker : IWorker
-{
-    public void Work()
-    {
-        // Human work behavior
-    }
-
-    public void Eat()
-    {
-        // Human eat behavior
-    }
-
-    public void Sleep()
-    {
-        // Human sleep behavior
-    }
-}
-
-public class RobotWorker : IWorker
-{
-    public void Work()
-    {
-        // Robot work behavior
-    }
-
-    public void Eat()
-    {
-        // Robots don't eat
-        throw new NotSupportedException("Robots don't eat.");
-    }
-
-    public void Sleep()
-    {
-        // Robots don't sleep
-        throw new NotSupportedException("Robots don't sleep.");
-    }
-}
-
-```
-
-**After:**
-
-```cs
-public interface IWorker
-{
-    void Work();
-}
-
-public interface IEater
-{
-    void Eat();
-}
-
-public interface ISleeper
-{
-    void Sleep();
-}
-
-public class HumanWorker : IWorker, IEater, ISleeper
-{
-    public void Work()
-    {
-        // Human work behavior
-    }
-
-    public void Eat()
-    {
-        // Human eat behavior
-    }
-
-    public void Sleep()
-    {
-        // Human sleep behavior
-    }
-}
-
-public class RobotWorker : IWorker
-{
-    public void Work()
-    {
-        // Robot work behavior
-    }
-
-    // No Eat() and Sleep() methods since robots don't eat or sleep
-}
-
-```
-
-## **Dependency Inversion Principle**
-
-**Before:**
-
-```cs
-public class FileLogger
-{
-    public void Log(string message)
-    {
-        // Log message to a file
-    }
-}
-
 public class OrderProcessor
 {
-    private readonly FileLogger _logger;
+    private OrderValidator _orderValidator = new OrderValidator();
+    private OrderRepository _orderRepository = new OrderRepository();
 
-    public OrderProcessor()
+    public void ProcessOrder(Order order)
     {
-        _logger = new FileLogger();
+        if (_orderValidator.IsValid(order))
+        {
+            _orderRepository.Save(order);
+        }
+    }
+}
+
+```
+
+After refactoring:
+
+```cs
+public class OrderProcessor
+{
+    private readonly IOrderValidator _orderValidator;
+    private readonly IOrderRepository _orderRepository;
+
+    public OrderProcessor(IOrderValidator orderValidator, IOrderRepository orderRepository)
+    {
+        _orderValidator = orderValidator;
+        _orderRepository = orderRepository;
     }
 
     public void ProcessOrder(Order order)
     {
-        // Process order logic
-        _logger.Log("Order processed.");
+        if (_orderValidator.IsValid(order))
+        {
+            _orderRepository.Save(order);
+        }
     }
 }
 
 ```
 
-**After:**
+**Explanation:**
 
-```cs
-public interface ILogger
-{
-    void Log(string message);
-}
+In the initial example, the **`OrderProcessor`** class directly creates instances of **`OrderValidator`** and **`OrderRepository`**, creating tight coupling between the classes. This makes it difficult to test and maintain the code, as any changes to the validator or repository classes would require modifications to the **`OrderProcessor`** class.
 
-public class FileLogger : ILogger
-{
-    public void Log(string message)
-    {
-        // Log message to a file
-    }
-}
+To address this issue, the code is refactored to use dependency injection. Instead of directly creating instances of the **`OrderValidator`** and **`OrderRepository`** classes, the **`OrderProcessor`** class takes in instances of **`IOrderValidator`** and **`IOrderRepository`** interfaces through the constructor. This allows the dependencies to be injected into the class, making it easier to test and maintain.
 
-public class OrderProcessor
-{
-    private readonly ILogger _logger;
-
-    public OrderProcessor(ILogger logger)
-    {
-        _logger = logger;
-    }
-
-    public void ProcessOrder(Order order)
-    {
-        // Process order logic
-        _logger.Log("Order processed.");
-    }
-}
-
-```
-
-## **SOLID Principles: Explanation of Examples**
-
-Below is an explanation of each example in the context of the corresponding SOLID principle.
-
-### **Single Responsibility Principle (SRP)**
-
-- **Before**: In the initial example, the **`Employee`** class handles both data storage and salary calculation. This violates the SRP because the class has more than one responsibility.
-
-- **After**: The **`Employee`** class is refactored to focus only on employee data. Two new classes, **`EmployeeRepository`** and **`SalaryCalculator`**, handle data storage and salary calculation, respectively. This separation of concerns ensures that each class has only one responsibility, adhering to the SRP.
-
-### **Open/Closed Principle (OCP)**
-
-- **Before**: The **`AreaCalculator`** class calculates the area of different shapes using conditional statements. This approach requires modifying the **`AreaCalculator`** class to support new shapes, violating the OCP.
-
-- **After**: The **`IShape`** interface is introduced, along with two implementing classes, **`Rectangle`** and **`Circle`**. The **`AreaCalculator`** class is refactored to calculate the area of any shape that implements the **`IShape`** interface. This design allows for the addition of new shapes without modifying the **`AreaCalculator`** class, adhering to the OCP.
-
-### **Liskov Substitution Principle (LSP)**
-
-- **Before**: The **`Penguin`** class inherits from the **`Bird`** class and overrides the **`Fly`** method to throw a **`NotSupportedException`**. This design violates the LSP because a **`Penguin`** cannot be substituted for a **`Bird`** without altering the correctness of the program.
-
-- **After**: The **`Bird`** class is made abstract, and a new **`FlyingBird`** class is introduced. The **`Penguin`** class now directly inherits from the **`Bird`** class, and the **`Fly`** method is moved to the **`FlyingBird`** class. This design adheres to the LSP, as **`Penguin`** is no longer required to provide a **`Fly`** method that it cannot support.
-
-### **Interface Segregation Principle (ISP)**
-
-- **Before**: The **`IWorker`** interface contains methods for working, eating, and sleeping. This design forces the **`RobotWorker`** class to implement methods that it doesn't support (eating and sleeping), violating the ISP.
-
-- **After**: The **`IWorker`** interface is refactored to include only the **`Work`** method. Two new interfaces, **`IEater`** and **`ISleeper`**, are introduced for handling eating and sleeping behavior. The **`HumanWorker`** class implements all three interfaces, while the **`RobotWorker`** class implements only the **`IWorker`** interface. This design adheres to the ISP, as classes are no longer forced to implement methods they don't support.
-
-### **Dependency Inversion Principle (DIP)**
-
-- **Before**: The **`OrderProcessor`** class has a direct dependency on the **`FileLogger`** class for logging messages. This design violates the DIP because the **`OrderProcessor`** class is tightly coupled to the specific implementation of the **`FileLogger`**.
-
-- **After**: The **`ILogger`** interface is introduced, and the **`FileLogger`** class implements the interface. The **`OrderProcessor`** class is refactored to depend on the **`ILogger`** interface rather than the **`FileLogger`** class directly. This design adheres to the DIP, as it allows for greater flexibility and easier substitution of logging mechanisms without modifying the **`OrderProcessor`** class.
+By using interfaces, the **`OrderProcessor`** class is decoupled from specific implementations of the **`OrderValidator`** and **`OrderRepository`** classes, and can work with any class that implements the required interfaces. This makes the code more flexible and extensible, and better aligns with In Time Tec's focus on modular, maintainable code and the Quality Manifesto's emphasis on technical excellence.
