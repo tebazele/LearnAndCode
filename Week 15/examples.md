@@ -203,15 +203,4 @@ public decimal CalculatePrice(decimal basePrice, int quantity, decimal discount)
 {
     return basePrice * quantity * (1 - discount);
 }
-
-public decimal CalculatePriceForProductA(int quantity)
-{
-    return CalculatePrice(100, quantity, 0.1m);
-}
-
-public decimal CalculatePriceForProductB(int quantity)
-{
-    return CalculatePrice(200, quantity, 0.1m);
-}
-
 ```
