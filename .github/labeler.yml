@@ -1,0 +1,18 @@
+# .github/labeler.yml
+
+# Apply label based on week number for changes in week folders
+'Week 1':
+  - 'week 1/**/*'
+'Week 2':
+  - 'week 2/**/*'
+# ... repeat this pattern for all weeks
+
+# Apply label 'Assignment' for changes in submissions folder in each week
+'Assignment':
+  - 'week */submissions/**/*'
+
+# Apply label 'Enhancement' for changes at top level or changes in week folders but not in submissions
+'Enhancement':
+  - '*'
+  - 'week */**/*'
+  - '!week */submissions/**/*' # exclude changes in the submissions folder
