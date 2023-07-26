@@ -20,6 +20,7 @@ $customFieldsUpdated -> $customFieldIDsUpdateNeeded
 Original name doesn't really reflect that it's a boolean seeing if the IDs of the custom fields stored locally need to be updated because fields were added/changed in resource manager
 
 Reflection
+
 These name changes that I made primarily reflect the principle in Learn and Code that names should be informative  and convey intent. In these instances, my goal with these renames was to make it clearer what kind of data is stored in these variables, where the data comes from, and what the variable will be used for. In the case of $levelsCodes, that name was actively disinformative and so definitely had to be changed. When someone reads this code, better naming will allow them to understand it in a simple, sentence-like structure as opposed to having to decipher what certain elements of the code are from their unclear names.
 
 I will continue to use these principles in my future endeavors. 
