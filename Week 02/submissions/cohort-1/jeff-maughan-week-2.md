@@ -1,4 +1,4 @@
-# **Jane Doe - Week 2: Meaningful Names**
+# **Jeff Maughan - Week 2: Meaningful Names**
 
 ## **Table of Contents**
 
@@ -8,78 +8,44 @@
 
 ## **Introduction**
 
-This week, we focused on the importance of meaningful names in code and how they contribute to clean code principles. I have refactored the Online Bookstore project I chose for this course by improving variable names to make the code more readable and maintainable.
+This week, we focused on the importance of meaningful names in code and how they contribute to clean code principles. I focused my efforts this week on the names for our new data structure in the application for the fiscal department.
 
 ## **Changes Made**
 
-Here are some examples of the changes I made:
+Here is one example of a change I made this week:
 
 1. **Before**:
     
-    ```cs
-    List<Book> bks;
+    ```mermaid
+    erDiagram
+        ISIF-TOTAL ||--o{ ISIF-REPORT : groups
+        SURETY ||--o{ ISIF-REPORT : submits
+        SURETY ||--o{ PAYMENT : submits
+        SURETY ||--o{ ISIF-ASSESSMENT : "is billed"
+        ISIF-ASSESSMENT ||--|{ PAYMENT : has
+        ISIF-ASSESSMENT ||--o{ PENALTY : has
+        ISIF-REPORT ||--o{ PAYMENT : has
     
     ```
     
     **After**:
     
-    ```cs
-    List<Book> books;
+    ```mermaid
+    erDiagram
+        SURETY ||--o{ ISIF-REPORT : submits
+        SURETY ||--o{ ISIF-ASSESSMENT : "is assessed"
+        ISIF-REPORTING-PERIOD ||--o{ ISIF-REPORT : groups
+        ISIF-REPORT ||--|{ ISIF-ASSESSMENT : informs
+        ISIF-ASSESSMENT ||--|{ ISIF-BILL : has
+        ISIF-BILL ||--|{ ISIF-TRANSACTION : has
+        ISIF-REPORT ||--o{ ISIF-TRANSACTION : has
     
     ```
     
-    **Reason**: Changed the abbreviation **`bks`** to the full word **`books`** for better readability.
-    
-2. **Before**:
-    
-    ```cs
-    void dispOrdDetls(Order ord)
-    
-    ```
-    
-    **After**:
-    
-    ```cs
-    void displayOrderDetails(Order order)
-    
-    ```
-    
-    **Reason**: Expanded the abbreviated method and parameter names to their full words for better understanding of their purpose.
-    
-3. **Before**:
-    
-    ```cs
-    private Date crtDt;
-    
-    ```
-    
-    **After**:
-    
-    ```cs
-    private Date creationDate;
-    
-    ```
-    
-    **Reason**: Renamed **`crtDt`** to **`creationDate`** for a clearer understanding of the variable's purpose.
-    
-4. **Before**:
-    
-    ```cs
-    public void updPrc(double prc)
-    
-    ```
-    
-    **After**:
-    
-    ```cs
-    public void updatePrice(double price)
-    
-    ```
-    
-    **Reason**: Expanded the abbreviated method and parameter names for better readability and understanding of their purpose.
+    **Reason**: Because this is not in the code, but in the data structure, I chose to represent this as a mermaid diagram. I'm hoping the markdown displays it correctly. The tables associated with the Idaho Second Injury Fund reporting and the subsequent assessments, bills, payments and penalties was not straightforward in the old system. Focusing just on the naming conventions, we changed the ISIF Totals table to be named the ISIF Reporting Period, which will still include summary information about the period in question.  We also split the assessments table into two tables, both to establish the correct data structure, as well as to make it more apparent what and assessment actually is/means to the commission.  In the old system, they were called assessments, but what they were really recording in that table were the bills.  Splitting the tables out and naming them appropriately give them the context needed to understand their data more completely.  Lastly, we merged two tables together to form the ISIF Transactions table. This will contain payments, penalties, and writeoffs that are applied against both the reports and the bills/assessments. 
 
 ## **Reflection**
 
-Refactoring the Online Bookstore project to have more meaningful names has made a significant difference in the code's readability and maintainability. The changes allow for better understanding of the variables, methods, and their purposes without having to dig deeper into the code. I have also discussed the role of clear technical documentation in the Quality Manifesto and understood how it plays an essential part in making code maintainable and more accessible to all team members.
+As I have interacted with other team members regarding the importance of choosing names that describe the intent of the thing they are naming, whether it be a variable, a function name, or a table/column name in our database, it has highlighted that the required effort to create meaningful names has a large downstream impact for all who will touch or use that application in the future. In some cases, we even opted to select a schema name from the solution domain, but a display name from the problem domain so that both developers and end users are perfectly clear about what a particular field means in the new application. 
 
-I'm looking forward to applying these principles to the rest of the project and continuing my learning journey with the Learn & Code Curriculum.
+I'm excited for the extra thought that is taking place by my other team members that are part of this Learn and Code cohort.
