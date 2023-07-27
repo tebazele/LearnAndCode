@@ -1,4 +1,4 @@
-# **Jane Doe - Week 2: Meaningful Names**
+# **Quinnton Perri - Week 2: Meaningful Names**
 
 ## **Table of Contents**
 
