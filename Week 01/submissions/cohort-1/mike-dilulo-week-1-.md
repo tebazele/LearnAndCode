@@ -1,0 +1,9 @@
+# Week 1 **- Mike DiLulo**
+
+### **Project Selection: IRIS**
+
+For the Learn & Code course, I have chosen the IRIS project I am currently working on. Although it is a low code no code environment, there are topics mentioned or that will be mentioned over time that can apply to no code environments. I will be starting to write plugins in C#, so I am hoping to have examples of code in the future.
+
+### **Reflection**
+
+Clean code is important in software development because when code is more readable, maintainable and understandable for developers, it keeps the technical debt down and a smoother process for working on tickets. This also saves time on new hires getting up to speed with the project. Having clean code throughout your project can also reduce bugs and errors in the code, to the point where you demand a redesign for the project. In the book there was an example mentioned of this, there was unclean code written on top of unclean code, and productivity went down as more time was spent trying to fix bugs. Eventually it led to the collapse of the the project, and it's this vicious cycle that ultimately leads in the team being removed from the project. While clean code may focus on the coding aspect, concepts in this book are beneficial for writing documentation as well. I've personally had to write documentation for people who work at the Tax Commission building and had to put it in a way that they understood what was happening at each step. If the client has all they need and can understand the documentation they might not have as many questions. Clean code is important in all aspects of Software Development, and I am excited to dive into the book and learn more. 
