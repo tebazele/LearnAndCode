@@ -75,8 +75,6 @@ private async Task<List<ProcessingWorksetCharge>> GetUpdatedProcessingWorksetCha
 
     List<ProcessingWorksetCharge> processingWorksetCharges = await _billingRepository.GetList(include, predicate: predicate);
 
-    List<int> lotIds = processingWorksetCharges.Where(charge => charge.LotId.HasValue).Select(charge => charge.LotId.Value).ToList();
-
     List<ProcessingWorksetCharge> updatedProcessingWorksetCharges = CalculateUpdatedProcessingWorksetCharges(processingWorksetCharges, newMedicalItemVersion.MedicalItemVersionId);
 
     return processingWorksetCharges;
