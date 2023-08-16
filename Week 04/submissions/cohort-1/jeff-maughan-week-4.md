@@ -11,10 +11,12 @@ This README showcases an example of a code review process with a focus on improv
 
 ## **Before Code Review**
 
+```bash
 ├── Plugins
 │   ├── ClaimAdminTable
 │   └── ClaimAdminXmlApi
 └── .gitignore
+```
 
 ## **Feedback from Code Review**
 
@@ -22,11 +24,13 @@ This README showcases an example of a code review process with a focus on improv
 
 ## **After Implementing Feedback**
 
+```bash
 ├── Plugins
 │   ├── DataContracts
 │   │   ├── ClaimAdminTable
 │   └── ClaimAdminXmlApi
 └── .gitignore
+```
 
 ## **Code Review Impact**
 
