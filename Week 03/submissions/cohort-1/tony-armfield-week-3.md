@@ -69,7 +69,7 @@ function clean_input($type, $index, $format, $default="") { //Further clean SQL 
 ## **After Refactoring**
 
 ```cs
-function getInputValue($type, $index, $default) {
+function getInputValueBasedOnType($type, $index, $default) {
    switch ($type) {
        case 'POST':
            return $_POST[$index] ?? $default;
@@ -80,29 +80,34 @@ function getInputValue($type, $index, $default) {
    }
 }
 
-function isValidInteger($value, $default) {
-   return $value == strval(intval($value)) || $value == $default;
+function isValidInteger($value) {
+   return $value === strval(intval($value));
 }
 
 function isValidText($value) {
-   return $value == preg_replace("/[^A-Za-z0-9 % _ & : -]/", '', $value);
+   return $value === preg_replace("/[^A-Za-z0-9 % _ & : -]/", '', $value);
 }
 
-function logError($type, $attemptedValue, $index, $format, $default, $code) {
+function logError($type, $value, $index, $format, $default, $code) {
    error_log(
-       "Error: '{$type}' value of '{$attemptedValue}' for index '{$index}' with format of '{$format}' is not acceptable for URL '{$_SERVER['REQUEST_URI']}'.  Redirect to default of '{$default}'. (code {$code})"
+       "Error: '{$type}' value of '{$value}' for index '{$index}' with format of '{$format}' is not acceptable for URL '{$_SERVER['REQUEST_URI']}'.  Redirect to default of '{$default}'. (code {$code})"
    );
 }
 
 function cleanInput($type, $index, $format, $default="") {
-   $value = getInputValue($type, $index, $default);
+    
+    if ($format == 'int' && $default == ''){
+        $default = null;
+    }
+
+   $value = getInputValueBasedOnType($type, $index, $default);
    $error = false;
    $code = 0;
 
    if ($format == 'int' && empty($value)) {
        $error = true;
        $code = ($type == 'POST') ? 1 : 4;
-   } elseif ($format == 'int' && !isValidInteger($value, $default)) {
+   } elseif ($format == 'int' && !isValidInteger($value)) {
        $error = true;
        $code = ($type == 'POST') ? 2 : 5;
    } elseif ($format == 'text' && !isValidText($value)) {
@@ -129,3 +134,10 @@ In this refactoring, I did multiple things. To start off with, I split it into m
 3. In addition to that, I noticed it was checking if there are any invalid text characters multiple times. I split this out into it's own function as well. I created **`isValidText`** for this purpose.
 4. As the book talked about error handling, and the fact the error handling was done in a very strange way, I decided it was better to take it out into it's own function as well. I created **`logError`** for this purpose, but I'm also wondering if there might be another place in the code that has this already. For now, I will utilize separating this function out.
 5. I reorganized the main part of the function so there are ternary operators to make the code much cleaner and easier to read. This also eliminates the need for strange variables like **`$attempted_value`** that clutter and confuse things a little more.
+
+After discussing the changes with my mentor, I made some additional changes:
+1. I added an assignment for **`NULL`** for **`$default`** if the format is **`int`** so there isn't a database error.
+2. I refactored the name of **`getInputValue`** to be more clear on what it is accomplishing by renaming it to **`getInputValueBasedOnType`**.
+3. I removed the **`$default`** from the **`isValueInteger`** function because it could cause issues where **`$default`** is a non-numeric string, it could still be considered a valid integer.
+
+We discussed at length whether or not this refactored code will execute with the same result. Because the code is changed so much, we would need to do testing on it to make sure my changes don't break something. What we found in exploring this is that it's possible my methods of extracting functions out of the main function caused too much complication and therefore confusion. He was impressed with the use of the ternary operators and how simplified that makes the code.
