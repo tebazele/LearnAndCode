@@ -26,7 +26,7 @@ By the end of this week, you should be able to:
 
 ## **Resources**
 
-- **[System Design in Sofwate Development](https://medium.com/the-andela-way/system-design-in-software-development-f360ce6fcbb9)**
+- **[System Design in Software Development](https://medium.com/the-andela-way/system-design-in-software-development-f360ce6fcbb9)**
 - **[Clean Code: Chapter 10 Classes](https://medium.com/the-command-line/clean-code-chapter-10-classes-98be694f1fa2)**
 
 ## **Weekly Assignment**
