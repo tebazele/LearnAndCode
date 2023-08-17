@@ -1,111 +1,79 @@
 # **Week 05: Classes & Systems - Jeff Maughan**
 
-This README provides examples related to organizing classes and systems with a focus on modularity and maintainability. These examples demonstrate how applying principles learned from Clean Code and other resources can result in improvements to your codebase.
-
 ## **Table of Contents**
 
-- **[Example 1: Improving Class Organization](#example-1-improving-class-organization)**
-- **[Example 2: Separation of Concerns in System Design](#example-2-separation-of-concerns-in-system-design)**
-- **[Example 3: Dependency Management](#example-3-dependency-management)**
+- **[Example: Improving Class Organization](#example-1-improving-class-organization)**
 
-## **Example 1: Improving Class Organization**
+## **Example: Improving Class Organization**
 
 Before:
 
 ```cs
-public class UserManager
+public partial class Account : IEmployerSearchResult, IEqualityComparer<Account>
 {
-    public void CreateUser(string name, string email)
+    private const int EmployerNameScore = 20;
+    private const int FeinScore = 20;
+    private const int UiNumberScore = 20;
+    private const int LegalStatusCodeScore = 15;
+    private const int StreetAddressScore = 10;
+    private const int CityScore = 5;
+    private const int PhoneNumberScore = 5;
+    private const int ZipScore = 5;
+
+    public int GetMatchScore(IEmployerSearchParams searchParams, string modifiedName = null)
     {
-        // User creation logic
+        int score = 0;
+
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.EmployerName, Name, score, EmployerNameScore, modifiedName);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.FEIN, IrisFEIN, score, FeinScore);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.UINumber, IrisUINumber, score, UiNumberScore);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.LegalStatus, IrisLegalStatusCode, score, LegalStatusCodeScore);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.StreetAddress, Address1Line1, score, StreetAddressScore);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.City, Address1City, score, CityScore);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.PhoneNumber, Telephone1, score, PhoneNumberScore);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.ZipCode, Address1PostalCode, score, ZipScore);
+
+        return score;
     }
 
-    public User GetUserByEmail(string email)
+    public bool Equals(Account x, Account y)
     {
-        // Retrieving user by email logic
-    }
-
-    public void SendEmail(string email, string subject, string body)
-    {
-        // Sending email logic
-    }
-}
-
-```
-
-After refactoring:
-
-```cs
-public class UserCreator
-{
-    public void CreateUser(string name, string email)
-    {
-        // User creation logic
-    }
-}
-
-public class UserRepository
-{
-    public User GetUserByEmail(string email)
-    {
-        // Retrieving user by email logic
-    }
-}
-
-public class EmailSender
-{
-    public void SendEmail(string email, string subject, string body)
-    {
-        // Sending email logic
-    }
-}
-
-```
-
-**Explanation:**
-
-In the initial example, the **`UserManager`** class has multiple responsibilities: creating users, retrieving users, and sending emails. After refactoring, the responsibilities are separated into three classes: **`UserCreator`**, **`UserRepository`**, and **`EmailSender`**. This separation adheres to the Single Responsibility Principle and results in more maintainable code.
-
-## **Example 2: Separation of Concerns in System Design**
-
-Before:
-
-```lua
-|---------------------|
-|    Web Application  |
-|---------------------|
-
-```
-
-After refactoring:
-
-```lua
-|------------------|    |--------------------|    |---------------------|
-|  Web Application |<-->|  Business Services |<-->|  Data Access Layer  |
-|------------------|    |--------------------|    |---------------------|
-
-```
-
-**Explanation:**
-
-In the initial example, the web application handles all aspects of the system, including presentation, business logic, and data access. After refactoring, the system is divided into three separate layers: the web application (presentation layer), the business services (business logic layer), and the data access layer. This separation of concerns leads to better modularity, making it easier to maintain and evolve the system.
-
-## **Example 3: Dependency Management**
-
-Before:
-
-```cs
-public class OrderProcessor
-{
-    private OrderValidator _orderValidator = new OrderValidator();
-    private OrderRepository _orderRepository = new OrderRepository();
-
-    public void ProcessOrder(Order order)
-    {
-        if (_orderValidator.IsValid(order))
+        // If both accounts are referencing the same object return true
+        if (object.ReferenceEquals(x, y))
         {
-            _orderRepository.Save(order);
+            return true;
         }
+
+        // If either object is null, return false
+        if (object.ReferenceEquals(x, null) || object.ReferenceEquals(y, null))
+        {
+            return false;
+        }
+
+        return x.Id == y.Id;
+    }
+
+    public int GetHashCode(Account employer)
+    {
+        // Check whether employer is null
+        if (object.ReferenceEquals(employer, null))
+        {
+            return 0;
+        }
+
+        // Get hash code for each field if they are not null
+        int hashEmployerId = employer.Id == null ? 0 : employer.Id.GetHashCode();
+        int hashEmployerName = employer.Name == null ? 0 : employer.Name.GetHashCode();
+        int hashEmployerFEIN = employer.IrisFEIN == null ? 0 : employer.IrisFEIN.GetHashCode();
+        int hashEmployerUINumber = employer.IrisUINumber == null ? 0 : employer.IrisUINumber.GetHashCode();
+        int hashEmployerLegalStatus = employer.IrisLegalStatusCode == null ? 0 : employer.IrisLegalStatusCode.GetHashCode();
+        int hashEmployerAddress1Line1 = employer.Address1Line1 == null ? 0 : employer.Address1Line1.GetHashCode();
+        int hashEmployerAddress1City = employer.Address1City == null ? 0 : employer.Address1City.GetHashCode();
+        int hashEmployerTelephone1 = employer.Telephone1 == null ? 0 : employer.Telephone1.GetHashCode();
+        int hashEmployerZip = employer.Address1PostalCode == null ? 0 : employer.Address1PostalCode.GetHashCode();
+
+        // Calculate the hash code for the employer
+        return hashEmployerId ^ hashEmployerName ^ hashEmployerFEIN ^ hashEmployerUINumber ^ hashEmployerLegalStatus ^ hashEmployerAddress1Line1 ^ hashEmployerAddress1City ^ hashEmployerTelephone1 ^ hashEmployerZip;
     }
 }
 
@@ -114,23 +82,74 @@ public class OrderProcessor
 After refactoring:
 
 ```cs
-public class OrderProcessor
+public partial class Account : IEmployerSearchResult
 {
-    private readonly IOrderValidator _orderValidator;
-    private readonly IOrderRepository _orderRepository;
+    private const int EmployerNameScore = 20;
+    private const int FeinScore = 20;
+    private const int UiNumberScore = 20;
+    private const int LegalStatusCodeScore = 15;
+    private const int StreetAddressScore = 10;
+    private const int CityScore = 5;
+    private const int PhoneNumberScore = 5;
+    private const int ZipScore = 5;
 
-    public OrderProcessor(IOrderValidator orderValidator, IOrderRepository orderRepository)
+    public int GetMatchScore(IEmployerSearchParams searchParams, string modifiedName = null)
     {
-        _orderValidator = orderValidator;
-        _orderRepository = orderRepository;
+        int score = 0;
+
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.EmployerName, Name, score, EmployerNameScore, modifiedName);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.FEIN, IrisFEIN, score, FeinScore);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.UINumber, IrisUINumber, score, UiNumberScore);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.LegalStatus, IrisLegalStatusCode, score, LegalStatusCodeScore);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.StreetAddress, Address1Line1, score, StreetAddressScore);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.City, Address1City, score, CityScore);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.PhoneNumber, Telephone1, score, PhoneNumberScore);
+        score = MatchScoring.IncrementScoreIfMatched(searchParams.ZipCode, Address1PostalCode, score, ZipScore);
+
+        return score;
+    }
+}
+
+public static class AccountEqualityComparer : IEqualityComparer<Account>
+{
+    public bool Equals(Account x, Account y)
+    {
+        // If both accounts are referencing the same object return true
+        if (object.ReferenceEquals(x, y))
+        {
+            return true;
+        }
+
+        // If either object is null, return false
+        if (object.ReferenceEquals(x, null) || object.ReferenceEquals(y, null))
+        {
+            return false;
+        }
+
+        return x.Id == y.Id;
     }
 
-    public void ProcessOrder(Order order)
+    public int GetHashCode(Account employer)
     {
-        if (_orderValidator.IsValid(order))
+        // Check whether employer is null
+        if (object.ReferenceEquals(employer, null))
         {
-            _orderRepository.Save(order);
+            return 0;
         }
+
+        // Get hash code for each field if they are not null
+        int hashEmployerId = employer.Id == null ? 0 : employer.Id.GetHashCode();
+        int hashEmployerName = employer.Name == null ? 0 : employer.Name.GetHashCode();
+        int hashEmployerFEIN = employer.IrisFEIN == null ? 0 : employer.IrisFEIN.GetHashCode();
+        int hashEmployerUINumber = employer.IrisUINumber == null ? 0 : employer.IrisUINumber.GetHashCode();
+        int hashEmployerLegalStatus = employer.IrisLegalStatusCode == null ? 0 : employer.IrisLegalStatusCode.GetHashCode();
+        int hashEmployerAddress1Line1 = employer.Address1Line1 == null ? 0 : employer.Address1Line1.GetHashCode();
+        int hashEmployerAddress1City = employer.Address1City == null ? 0 : employer.Address1City.GetHashCode();
+        int hashEmployerTelephone1 = employer.Telephone1 == null ? 0 : employer.Telephone1.GetHashCode();
+        int hashEmployerZip = employer.Address1PostalCode == null ? 0 : employer.Address1PostalCode.GetHashCode();
+
+        // Calculate the hash code for the employer
+        return hashEmployerId ^ hashEmployerName ^ hashEmployerFEIN ^ hashEmployerUINumber ^ hashEmployerLegalStatus ^ hashEmployerAddress1Line1 ^ hashEmployerAddress1City ^ hashEmployerTelephone1 ^ hashEmployerZip;
     }
 }
 
@@ -138,8 +157,5 @@ public class OrderProcessor
 
 **Explanation:**
 
-In the initial example, the **`OrderProcessor`** class directly creates instances of **`OrderValidator`** and **`OrderRepository`**, creating tight coupling between the classes. This makes it difficult to test and maintain the code, as any changes to the validator or repository classes would require modifications to the **`OrderProcessor`** class.
+In the initial example, the **`Account`** adapter/partial class adds multiple responsibilities to the Account class, including an object equality comparer. After refactoring, the responsibilities for comparing whether an object is equal to another object of that type are split out into a separate class with a single responsibility.
 
-To address this issue, the code is refactored to use dependency injection. Instead of directly creating instances of the **`OrderValidator`** and **`OrderRepository`** classes, the **`OrderProcessor`** class takes in instances of **`IOrderValidator`** and **`IOrderRepository`** interfaces through the constructor. This allows the dependencies to be injected into the class, making it easier to test and maintain.
-
-By using interfaces, the **`OrderProcessor`** class is decoupled from specific implementations of the **`OrderValidator`** and **`OrderRepository`** classes, and can work with any class that implements the required interfaces. This makes the code more flexible and extensible, and better aligns with In Time Tec's focus on modular, maintainable code and the Quality Manifesto's emphasis on technical excellence.
