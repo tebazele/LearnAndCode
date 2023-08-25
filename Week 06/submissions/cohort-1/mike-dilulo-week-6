@@ -1,0 +1,77 @@
+*** Week 06: Data Structures and Objects ***
+
+**Previous Code** With Dynamics: Reference notes on code below
+namespace Shared.Proxies
+{
+    using IRIS.EDPFramework.Plugins.Helpers;
+    using IRIS.EDPFramework.Plugins.Interfaces;
+
+    public partial class Contact : IContactSearchResult
+    {
+        private const int SSNScore = 60;
+        private const int LastNameScore = 20;
+        private const int FirstNameScore = 20;
+
+        public int GetMatchScore(IContactSearchParams searchParams)
+        {
+            int score = 0;
+
+            if (searchParams.ContactClass == GlobalEnums.eIrisContactclass.Claimant)
+            {
+                score = MatchScoring.IncrementScoreIfMatched(searchParams.SSN, IrisEmployeeSecurityID, score, SSNScore);
+            }
+            else
+            {
+                score = MatchScoring.IncrementScoreIfMatched(searchParams.SSN, IrisSocialSecurityNumber, score, SSNScore);
+            }
+
+            score = MatchScoring.IncrementScoreIfMatched(searchParams.LastName, LastName, score, LastNameScore);
+            score = MatchScoring.IncrementScoreIfMatched(searchParams.FirstName, FirstName, score, FirstNameScore);
+
+            return score;
+        }
+    }
+}
+
+** Refactored Code** Trying to see a better visualization, so going with Java
+
+
+namespace Shared.Proxies
+{
+    using IRIS.EDPFramework.Plugins.Helpers;
+    using IRIS.EDPFramework.Plugins.Interfaces;
+
+    public class Employee Implements MatchingSearchResult
+      {
+         private int ssnScore;
+         private int employeeSecurityIdScore;
+         private int score;
+
+         public int getMatchingScore()
+            {
+                return ssnScore * employeeSecurityIdScore;
+            }
+      }
+
+    public class Claimant Implements MatchingSearchResult
+      {
+         private int firstNameScore;
+         private int claimantIdScore;
+         private int score;
+
+         public int getMatchingScore()
+            {
+                return firstNameScore * claimantIdScore;
+            }
+      }
+}
+
+
+
+** Notes and Key Takeaways**
+1. It's tough to visualize in Dynamics 365 what improvements can be made so I took a shot at it this week
+2. This is a take away from Listing 6-6 and making the matching score polymorphic, instead of running an 'if / else' check for the type (Claimaint, Employee, Account, etc.)
+3. So in our Dynamics project code we have matching scores for multiple entities: Accounts, Claimants, Coverages etc. This example is showing that if there was a check for Accounts, Claimants, etc.. you could break it up and make the matching score method polymorphic based off the logic and criteria. We do have it broken up, but there could be restructure improvements because it looks really messy.
+4. This also keeps you from changing the function every time an entity is added (example could be: Administrators)
+5. This is simplified, and I just wanted to show that making a mental note of these things can be an improvement within the codebase as you work on the project over time.
+6. With the exception of some variable changes, we have the same method of 'Get Matching Score' throughout the Adapters folder in one of our solution layers, definitely worth sitting down and taking a look at on how to improve
