@@ -19,10 +19,6 @@ By the end of this week, you should be able to:
 - Apply the SOLID principles to refactor your project code
 - Discuss the relationship between the SOLID principles and the Quality Manifesto's focus on technical excellence
 
-## **Reading Assignment**
-
-- Read Chapter 5 of Clean Code by Robert C. Martin.
-
 ## **Resources**
 
 - **[The SOLID Principles of Object-Oriented Programming Explained in Plain English](https://www.freecodecamp.org/news/solid-principles-explained-in-plain-english/)**
