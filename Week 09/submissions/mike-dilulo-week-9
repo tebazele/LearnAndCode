@@ -1,0 +1,277 @@
+SOLID PRINCIPALS:
+
+***Single Responsibility Principal***:
+
+namespace IRIS.Fiscal.Plugins
+{
+
+    using CCLLC.CDS.Sdk;
+    using CCLLC.Telemetry.Implementation;
+    using Microsoft.Xrm.Sdk;
+    using Microsoft.Xrm.Sdk.Query;
+    using Shared.Proxies;
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Threading;
+    using System.Windows.Documents;
+    using System.Windows.Navigation;
+
+    public class AutomaticallySetSuretyCode : PluginBase
+    {
+        public AutomaticallySetSuretyCode(string unsecureConfig, string secureConfig) : base(unsecureConfig, secureConfig) 
+        {
+            RegisterCreateHandler<Account>(ePluginStage.PreOperation, BeforeCreateSetSuretyCodeWhenCarrierClassIsAdded);
+            RegisterUpdateHandler<Account>(ePluginStage.PreOperation, BeforeUpdateSetSuretyCodeWhenCarrierClassIsAdded);
+        }
+
+        public static void BeforeCreateSetSuretyCodeWhenCarrierClassIsAdded(ICDSPluginExecutionContext executionContext, Account target, EntityReference createdId)
+        {
+            _ = executionContext ?? throw new ArgumentNullException(nameof(executionContext));
+
+            var processName = $"{nameof(AutomaticallySetSuretyCode)}.{nameof(BeforeCreateSetSuretyCodeWhenCarrierClassIsAdded)}";
+            executionContext.Trace($"Entered {processName}");
+
+            _ = target ?? throw new ArgumentNullException(nameof(target));
+            
+            if(ShouldGenerateNewSuretyCode(target))
+            {
+                AddNextSuretyCodeToTarget(executionContext, target);
+            }
+
+            executionContext.Trace($"Exiting {processName} - Completed.");
+        }
+
+        public static void BeforeUpdateSetSuretyCodeWhenCarrierClassIsAdded(ICDSPluginExecutionContext executionContext, Account target)
+        {
+            _ = executionContext ?? throw new ArgumentNullException(nameof(executionContext));
+
+            var processName = $"{nameof(AutomaticallySetSuretyCode)}.{nameof(BeforeUpdateSetSuretyCodeWhenCarrierClassIsAdded)}";
+            executionContext.Trace($"Entered {processName}");
+
+            _ = target ?? throw new ArgumentNullException(nameof(target));
+
+            Account preMergedTarget = executionContext.PreMergedTarget.ToEntity<Account>();
+
+            if (ShouldGenerateNewSuretyCode(preMergedTarget))
+            {
+                AddNextSuretyCodeToTarget(executionContext, target);
+            }
+
+            executionContext.Trace($"Exiting {processName} - Completed.");
+        }
+
+        private static bool ShouldGenerateNewSuretyCode(Account target)
+        {
+            if (!string.IsNullOrWhiteSpace(target.IrisSuretyCode))
+            {
+                return false;
+            }
+
+            if (!target.IrisAccountClass.Contains(new OptionSetValue((int)GlobalEnums.eIrisAccountclasstypes.Carrier)))
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        private static void AddNextSuretyCodeToTarget(ICDSPluginExecutionContext executionContext, Account target)
+        {
+            IList<Account> suretyCodes = FetchAllSuretyCodes(executionContext);
+
+            int newSuretyCode = CreateSuretyCode(suretyCodes);
+
+            target.IrisSuretyCode = newSuretyCode.ToString();
+        }
+
+        private static IList<Account> FetchAllSuretyCodes(ICDSPluginExecutionContext executionContext)
+        {
+            IList<Account> listOfAccounts = executionContext.OrganizationService.Query<Account>()
+                .Select(fields => new { fields.IrisSuretyCode })
+                .WhereAll(attributes => attributes
+                    .Attribute(Account.Fields.IrisSuretyCode).IsNotNull())
+                .RetrieveAll();
+
+            return listOfAccounts;
+        }
+
+        private static int CreateSuretyCode(IList<Account> listOfAccounts) 
+        {
+            int result = 0;
+
+            foreach (var surety in listOfAccounts) 
+            {
+                string suretyCodeAsString = surety.IrisSuretyCode;
+                int suretyCodeAsInteger = int.Parse(suretyCodeAsString);
+                
+                if(result < suretyCodeAsInteger)
+                {
+                    result = suretyCodeAsInteger;
+                }
+            }
+            return result + 1;
+        }
+    }
+}
+
+
+***Open Closed Principle***
+
+namespace IRIS.EDPFramework.Plugins.Validation
+{
+    using System.Collections.Generic;
+    using System.Linq;
+    using Microsoft.Xrm.Sdk;
+    using Shared.Proxies;
+
+    public class RecordValidationResult : IRecordValidationResult
+    {
+        private List<IValidationError> _validationErrors = new List<IValidationError>();
+
+        public RecordValidationResult(
+            IrisIAIABCTransaction transactionRecord,
+            string status,
+            params IValidationError[] errors)
+        {
+            TransactionRecordId = transactionRecord;
+            BatchId = transactionRecord.IrisIAIABCBatchId;
+            Status = status;
+            ErrorText = errors?.LastOrDefault()?.ErrorText;
+            _validationErrors.AddRange(errors);
+        }
+
+        public RecordValidationResult(
+            IrisIAIABCTransaction transactionRecord,
+            string status,
+            IEnumerable<IValidationError> errors)
+        {
+            TransactionRecordId = transactionRecord;
+            BatchId = transactionRecord.IrisIAIABCBatchId;
+            Status = status;
+            ErrorText = errors?.LastOrDefault()?.ErrorText;
+            _validationErrors.AddRange(errors);
+        }
+
+        public RecordValidationResult(
+            IrisIAIABCTransaction transactionRecord,
+            string status,
+            string errorText,
+            params IValidationError[] errors)
+        {
+            TransactionRecordId = transactionRecord;
+            BatchId = transactionRecord.IrisIAIABCBatchId;
+            Status = status;
+            _validationErrors.AddRange(errors);
+            ErrorText = errorText;
+        }
+
+        public EntityReference TransactionRecordId { get; }
+
+        public string Status { get; set; }
+
+        public IReadOnlyList<IValidationError> ValidationErrors => _validationErrors;
+
+        public string ErrorText { get; set; }
+
+        public EntityReference BatchId { get; }
+
+        public void Merge(IRecordValidationResult result)
+        {
+            // status update should not improve the overall results therefore only copy
+            // status from the result if it will maintain or degrade status.
+            if (Status is null || Status == Constants.ValidationConstants.AcknowledgementCodeIfAccepted)
+            {
+                Status = result.Status;
+            }
+            else if (Status == Constants.ValidationConstants.AcknowledgementCodeIfAcceptedWithErrors
+                && result.Status != Constants.ValidationConstants.AcknowledgementCodeIfAccepted)
+            {
+                Status = result.Status;
+            }
+
+            // Error text will always be from the last found error
+            if (result.ErrorText != null)
+            {
+                ErrorText = result.ErrorText;
+            }
+
+            // merge in specific error descriptions
+            _validationErrors.AddRange(result.ValidationErrors);
+        }
+    }
+}
+
+
+***Liskov Substitution Principle***:
+
+namespace IRIS.EDPFramework.Plugins.Validation.FieldTests
+{
+    using CCLLC.CDS.Sdk;
+    using IRIS.EDPFramework.Plugins.Validation.Tests;
+    using Shared.Proxies;
+
+    public class ExpectedFieldTest : FieldTestBase
+    {
+        public ExpectedFieldTest()
+            : base(GlobalEnums.eIrisNccifielderrorcodes._108ExpectedField, "108", "Expected field.")
+        { }
+
+        public override ValidationError Test(ICDSExecutionContext executionContext, IrisIAIABCTransaction transaction, string fieldName)
+        {
+            string processName = $"{nameof(FieldTests)}.{nameof(ExpectedFieldTest)}";
+            executionContext.Trace($"Executing {processName} for field {fieldName}");
+
+            string fieldValue = transaction.GetPropertyValue<string>(fieldName);
+
+            if (string.IsNullOrEmpty(fieldValue))
+            {
+                ValidationError errorRecord = CreateAcknowledgementErrorRecord(executionContext, fieldName);
+                return errorRecord;
+            }
+
+            return null;
+        }
+    }
+}
+
+***Interface Segregation Principle***
+See explanation below
+
+- Admin Role: Can do everything
+- IBR editor: Can only Edit IBRs
+- Coverage Editor: Doesn't edit IBRs, they only edit coverages
+-- Depending on what roles and responsibilities you have, you are limited in scope of what you are doing
+
+
+***Dependency Inversion Principle***
+Classes are not concrete but depend on interfaces
+- See explanation below (Might not be correct on this)
+
+
+
+
+Explanation of examples:
+S:
+- This plugin is doing one thing: Automatically setting the surety code and that is the only thing it is responsible for doing
+
+O:
+- Open for extension, closed for modification
+- Don't want to change the class, and you should extend functionality through an interface or abstract class
+
+L:
+- If you have a super class and a sub class, the child class should not limit the functionality of the sub or super class.
+- Field test base being inherited on class. If you have a parent class, any child class or subclass should extend funcitonality but not limit it
+- Whatever the Field Test Base can do, the class that is inheriting it should be able to do it also
+- Child can inherit from parent if need be, so you don't run into any issues
+
+I:
+- Don't make one big interface, go ahead and break it up
+- Another way that we handle this is with security roles
+- Split out permissions based on the roles that they have, instead of everybody being an admin and trying to modify that. We are not subtracting roles, we give them specifically designed roles of what they are doing
+
+D:
+* Pretty good example if I am understanding it correctly. We don't want a concrete class with all functionality that is being inherited but we want to break it up as seen below. The code isn't here because it's quite a bit 
+- public class AutomaticallySetSuretyCode : PluginBase
+- public abstract class PluginBase : InstrumentedCDSPlugin
+- public abstract class InstrumentedCDSPlugin : CDSPlugin, IInstrumenetedCDSPlugin
