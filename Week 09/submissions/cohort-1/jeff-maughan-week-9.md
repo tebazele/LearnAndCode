@@ -1,6 +1,6 @@
 # **Week 9: SOLID Principles - Jeff Maughan**
 
-This README showcases examples of applying each of the SOLID principles to a sample codebase with a focus on improving code maintainability, extensibility, and testability. The purpose of this example is to demonstrate the positive impact of following the SOLID principles on software quality and technical excellence.
+This README showcases examples of applying each of the SOLID principles to the IRIS codebase with a focus on improving code maintainability, extensibility, and testability. 
 
 ## **Table of Contents**
 
@@ -13,47 +13,105 @@ This README showcases examples of applying each of the SOLID principles to a sam
 
 ## **Single Responsibility Principle**
 
-**Before:**
+**Example:**
 
 ```cs
-public class Employee
+public class SuretyApprovalPeriodDateCheck : PluginBase
 {
-    public string Name { get; set; }
-
-    public void Save()
+    public SuretyApprovalPeriodDateCheck(string unsecureConfig, string secureConfig) : base(unsecureConfig, secureConfig)
     {
-        // Save employee data to database
+        RegisterCreateHandler<IrisSuretyApprovalPeriod>(ePluginStage.PreOperation, OnSuretyApprovalPeriodCreation);
+        RegisterUpdateHandler<IrisSuretyApprovalPeriod>(ePluginStage.PreOperation, OnSuretyApprovalPeriodUpdate);
     }
 
-    public void CalculateSalary()
+    private void OnSuretyApprovalPeriodCreation(ICDSPluginExecutionContext executionContext, IrisSuretyApprovalPeriod target, EntityReference createdId)
     {
-        // Calculate employee salary
+        DateTime? startDate = target.IrisAuthorizationStartDate;
+
+        if (startDate == null)
+        {
+            return;
+        }
+
+        if (HasOverlappingApprovalPeriods(executionContext, target))
+        {
+            throw new InvalidPluginExecutionException(ExceptionConstants.OverlappingSuretyApprovalPeriods);
+        }
     }
-}
 
-```
-
-**After:**
-
-```cs
-public class Employee
-{
-    public string Name { get; set; }
-}
-
-public class EmployeeRepository
-{
-    public void Save(Employee employee)
+    private void OnSuretyApprovalPeriodUpdate(ICDSPluginExecutionContext executionContext, IrisSuretyApprovalPeriod target)
     {
-        // Save employee data to database
+        IrisSuretyApprovalPeriod preMergedTarget = executionContext.PreMergedTarget.ToEntity<IrisSuretyApprovalPeriod>();
+
+        DateTime? startDate = preMergedTarget.IrisAuthorizationStartDate;
+
+        if (startDate == null)
+        {
+            return;
+        }
+
+        if (HasOverlappingApprovalPeriods(executionContext, preMergedTarget))
+        {   
+            throw new InvalidPluginExecutionException(ExceptionConstants.OverlappingSuretyApprovalPeriods);
+        }
     }
-}
 
-public class SalaryCalculator
-{
-    public void CalculateSalary(Employee employee)
+    private bool HasOverlappingApprovalPeriods(ICDSPluginExecutionContext executionContext, IrisSuretyApprovalPeriod target)
     {
-        // Calculate employee salary
+        IList<IrisSuretyApprovalPeriod> approvalPeriodsForSurety = DataHelpers.GetOtherSuretyApprovalPeriodsWithStartDates(executionContext, target.IrisSuretyCompanyId);
+
+        foreach (IrisSuretyApprovalPeriod period in approvalPeriodsForSurety)
+        {
+            if (IsOverlappingExistingPeriod(period, target))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool IsOverlappingExistingPeriod(IrisSuretyApprovalPeriod period, IrisSuretyApprovalPeriod target)
+    {
+        if (period.IrisSuretyApprovalPeriodId != target.IrisSuretyApprovalPeriodId)
+        {
+            DateTime? periodStartDate = period.IrisAuthorizationStartDate;
+            DateTime? periodEndDate = period.IrisAuthorizationEndDate;
+            DateTime? targetStartDate = target.IrisAuthorizationStartDate;
+            DateTime? targetEndDate = target.IrisAuthorizationEndDate;
+
+            if (periodEndDate == null && targetEndDate == null)
+            {
+                return true;
+            }
+
+            if (periodEndDate == null && periodStartDate < targetEndDate)
+            {
+                return true;
+            }
+
+            if (targetEndDate == null && targetStartDate < periodEndDate)
+            {
+                return true;
+            }
+
+            if (periodStartDate > targetStartDate)
+            {
+                if (targetEndDate > periodStartDate)
+                {
+                    return true;
+                }
+            }
+            else
+            {
+                if (periodEndDate > targetStartDate)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 }
 
@@ -349,9 +407,7 @@ Below is an explanation of each example in the context of the corresponding SOLI
 
 ### **Single Responsibility Principle (SRP)**
 
-- **Before**: In the initial example, the **`Employee`** class handles both data storage and salary calculation. This violates the SRP because the class has more than one responsibility.
-
-- **After**: The **`Employee`** class is refactored to focus only on employee data. Two new classes, **`EmployeeRepository`** and **`SalaryCalculator`**, handle data storage and salary calculation, respectively. This separation of concerns ensures that each class has only one responsibility, adhering to the SRP.
+- **Example**: SRP is being followed throughout our project. Was not able to find an opportunity to refactor any code. This example demonstrates that the **`SuretyApprovalPeriodDateCheck`** class has a single responsibility of validating that an approval period record that is being added or updated does not overlap with another approval period linked to the same surety.
 
 ### **Open/Closed Principle (OCP)**
 
