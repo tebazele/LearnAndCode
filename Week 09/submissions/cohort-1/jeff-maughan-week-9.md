@@ -218,48 +218,108 @@ public class ExpectedFieldTest : FieldTestBase
 
 ## **Liskov Substitution Principle**
 
-**Before:**
+**Example:**
 
 ```cs
-public class Bird
+public abstract class FieldTestBase : IFieldValidationTest
 {
-    public virtual void Fly()
+    private string ErrorNumber { get; }
+
+    private string DefaultErrorText { get; }
+
+    private int TargetErrorCode { get; }
+
+    private string[] TargetDNFields { get; }
+
+    public FieldTestBase(GlobalEnums.eIrisNccifielderrorcodes targetCode, string errorNumber, string defaultErrorText, params string[] targetDNFields)
     {
-        // Fly behavior for birds
+        TargetErrorCode = (int)targetCode;
+        ErrorNumber = errorNumber;
+        DefaultErrorText = defaultErrorText;
+        TargetDNFields = targetDNFields;
+    }
+
+    public FieldTestBase(GlobalEnums.eIrisNccifielderrorcodes targetCode, string errorNumber, params string[] targetDNFields)
+        : this(targetCode, errorNumber, null, targetDNFields)
+    {
+    }
+
+    public bool IsApplicableTest(OptionSetValue errorCode, string fieldDN)
+    {
+        return errorCode?.Value == TargetErrorCode
+            && (TargetDNFields.Length == 0
+                || TargetDNFields.Contains(fieldDN));
+    }
+
+    public bool IsSpecificForDNField(string fieldDN)
+    {
+        return TargetDNFields?.Contains(fieldDN) == true;
+    }
+
+    public abstract ValidationError Test(IrisIAIABCTransaction transaction, string fieldName);
+
+    protected ValidationError CreateAcknowledgementErrorRecord(string fieldName, IrisDNFieldValue dnFieldValue)
+    {
+        var errorText = dnFieldValue?.IrisErrorText
+            ?? DefaultErrorText
+            ?? "Invalid value.";
+
+        return CreateAcknowledgementErrorRecord(fieldName, errorText);
+    }
+
+    protected ValidationError CreateAcknowledgementErrorRecord(string fieldName, string errorText = null)
+    {
+        string dnnumberOfTheField = fieldName?.Substring(2, 4);
+        errorText = errorText
+            ?? DefaultErrorText
+            ?? "Invalid value";
+
+        ValidationError errorRecord = new ValidationError
+        {
+            ElementNumber = dnnumberOfTheField,
+            ErrorNumber = ErrorNumber,
+            ErrorText = errorText
+        };
+        return errorRecord;
     }
 }
 
-public class Penguin : Bird
+public class DifferingDigitsTest : FieldTestBase
 {
-    public override void Fly()
+    public DifferingDigitsTest()
+        : base(GlobalEnums.eIrisNccifielderrorcodes._040DifferingDigits, "040", "Must have differing digits.")
     {
-        // Penguins can't fly
-        throw new NotSupportedException("Penguins can't fly.");
+    }
+
+    public override ValidationError Test(IrisIAIABCTransaction transaction, string fieldName)
+    {
+        string fieldValue = transaction.GetPropertyValue<string>(fieldName);
+
+        if (IsMonoDigit(fieldValue))
+        {
+            ValidationError errorRecord = CreateAcknowledgementErrorRecord(fieldName);
+            return errorRecord;
+        }
+
+        return null;
+    }
+
+    private static bool IsMonoDigit(string fieldValue)
+    {
+        if (fieldValue != null)
+        {
+            Regex regexItem = new Regex("^([0-9])\\1*$");
+            if (regexItem.IsMatch(fieldValue))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        return false;
     }
 }
-
-```
-
-**After:**
-
-```cs
-public abstract class Bird
-{
-}
-
-public class FlyingBird : Bird
-{
-    public void Fly()
-    {
-        // Fly behavior for birds that can fly
-    }
-}
-
-public class Penguin : Bird
-{
-    // Penguins can't fly, so no Fly() method is present
-}
-
 ```
 
 ## **Interface Segregation Principle**
@@ -441,9 +501,7 @@ Below is an explanation of each example in the context of the corresponding SOLI
 
 ### **Liskov Substitution Principle (LSP)**
 
-- **Before**: The **`Penguin`** class inherits from the **`Bird`** class and overrides the **`Fly`** method to throw a **`NotSupportedException`**. This design violates the LSP because a **`Penguin`** cannot be substituted for a **`Bird`** without altering the correctness of the program.
-
-- **After**: The **`Bird`** class is made abstract, and a new **`FlyingBird`** class is introduced. The **`Penguin`** class now directly inherits from the **`Bird`** class, and the **`Fly`** method is moved to the **`FlyingBird`** class. This design adheres to the LSP, as **`Penguin`** is no longer required to provide a **`Fly`** method that it cannot support.
+- **Example**: An example of LSP in the IRIS project is also demonstrated in our EDP Framework field validation tests. Using a different sub-class of the **`FieldTestBase`** class from the previous example, the **`DifferingDigitsTest`** class inherits from the **`FieldTestBase`** class and overrides the **`Test`** method to perform the necessary field validation specific to that test, and to create an appropriate acknowledgment error if required. This adheres to LSP because any of the child field tests can be substituted for the parent **`FieldTestBase`** class.
 
 ### **Interface Segregation Principle (ISP)**
 
