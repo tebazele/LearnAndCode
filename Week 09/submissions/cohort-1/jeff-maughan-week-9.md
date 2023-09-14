@@ -387,64 +387,77 @@ public interface IValidationError
 
 ## **Dependency Inversion Principle**
 
-**Before:**
+**Example:**
 
 ```cs
-public class FileLogger
+public class RefreshSuretyBondAmount : PluginBase
 {
-    public void Log(string message)
+    public RefreshSuretyBondAmount(string unsecureConfig, string secureConfig) : base(unsecureConfig, secureConfig)
     {
-        // Log message to a file
-    }
-}
-
-public class OrderProcessor
-{
-    private readonly FileLogger _logger;
-
-    public OrderProcessor()
-    {
-        _logger = new FileLogger();
+        RegisterCreateHandler<IrisSuretyBond>(ePluginStage.PostOperation, RefreshSuretyBondAmountWhenBondIsCreated);
+        RegisterUpdateHandler<IrisSuretyBond>(ePluginStage.PostOperation, RefreshSuretyBondAmountWhenBondIsUpdated);
+        RegisterDeleteHandler<IrisSuretyBond>(ePluginStage.PostOperation, RefreshSuretyBondAmountWhenBondIsDeleted);
     }
 
-    public void ProcessOrder(Order order)
+    private void RefreshSuretyBondAmountWhenBondIsCreated(ICDSPluginExecutionContext executionContext, IrisSuretyBond suretyBond, EntityReference target)
     {
-        // Process order logic
-        _logger.Log("Order processed.");
-    }
-}
+        _ = executionContext ?? throw new ArgumentNullException(nameof(executionContext));
 
-```
+        var processName = $"{nameof(RefreshSuretyBondAmount)}.{nameof(RefreshSuretyBondAmountWhenBondIsCreated)}";
+        executionContext.Trace($"Entered {processName}");
 
-**After:**
+        IrisSuretyBond postImage = executionContext.PostImage?.ToEntity<IrisSuretyBond>() ?? throw new Exception("Missing required Post image");
 
-```cs
-public interface ILogger
-{
-    void Log(string message);
-}
+        if (postImage.IrisSuretyCompanyId != null)
+        {
+            RefreshRollupField(executionContext, postImage.IrisSuretyCompanyId, Constants.FieldLogicalNames.SuretyBondAmount);
+        }
 
-public class FileLogger : ILogger
-{
-    public void Log(string message)
-    {
-        // Log message to a file
-    }
-}
-
-public class OrderProcessor
-{
-    private readonly ILogger _logger;
-
-    public OrderProcessor(ILogger logger)
-    {
-        _logger = logger;
+        executionContext.Trace($"Exited {processName}");
     }
 
-    public void ProcessOrder(Order order)
+    private void RefreshSuretyBondAmountWhenBondIsUpdated(ICDSPluginExecutionContext executionContext, IrisSuretyBond target)
     {
-        // Process order logic
-        _logger.Log("Order processed.");
+        _ = executionContext ?? throw new ArgumentNullException(nameof(executionContext));
+
+        var processName = $"{nameof(RefreshSuretyBondAmount)}.{nameof(RefreshSuretyBondAmountWhenBondIsUpdated)}";
+        executionContext.Trace($"Entered {processName}");
+
+        IrisSuretyBond postImage = executionContext.PostImage?.ToEntity<IrisSuretyBond>() ?? throw new Exception("Missing required Post image");
+
+        if (postImage.IrisSuretyCompanyId != null)
+        {
+            RefreshRollupField(executionContext, postImage.IrisSuretyCompanyId, Constants.FieldLogicalNames.SuretyBondAmount);
+        }
+
+        executionContext.Trace($"Exited {processName}");
+    }
+
+    private void RefreshSuretyBondAmountWhenBondIsDeleted(ICDSPluginExecutionContext executionContext, EntityReference target)
+    {
+        _ = executionContext ?? throw new ArgumentNullException(nameof(executionContext));
+
+        var processName = $"{nameof(RefreshSuretyBondAmount)}.{nameof(RefreshSuretyBondAmountWhenBondIsDeleted)}";
+        executionContext.Trace($"Entered {processName}");
+
+        IrisSuretyBond preImage = executionContext.PreImage?.ToEntity<IrisSuretyBond>() ?? throw new Exception("Missing required Pre image");
+
+        if (preImage.IrisSuretyCompanyId != null)
+        {
+            RefreshRollupField(executionContext, preImage.IrisSuretyCompanyId, Constants.FieldLogicalNames.SuretyBondAmount);
+        }
+
+        executionContext.Trace($"Exited {processName}");
+    }
+
+    private void RefreshRollupField(ICDSPluginExecutionContext context, EntityReference target, string fieldName)
+    {
+        Microsoft.Crm.Sdk.Messages.CalculateRollupFieldRequest request = new Microsoft.Crm.Sdk.Messages.CalculateRollupFieldRequest
+        {
+            Target = target,
+            FieldName = fieldName
+        };
+        context.ElevatedOrganizationService.Execute(request);
     }
 }
 
@@ -472,6 +485,4 @@ Below is an explanation of each example in the context of the corresponding SOLI
 
 ### **Dependency Inversion Principle (DIP)**
 
-- **Before**: The **`OrderProcessor`** class has a direct dependency on the **`FileLogger`** class for logging messages. This design violates the DIP because the **`OrderProcessor`** class is tightly coupled to the specific implementation of the **`FileLogger`**.
-
-- **After**: The **`ILogger`** interface is introduced, and the **`FileLogger`** class implements the interface. The **`OrderProcessor`** class is refactored to depend on the **`ILogger`** interface rather than the **`FileLogger`** class directly. This design adheres to the DIP, as it allows for greater flexibility and easier substitution of logging mechanisms without modifying the **`OrderProcessor`** class.
+- **Example**: The code shared of the **`RefreshSuretyBondAmount`** class demonstrates DIP by passing in the config and executionContext as opposed to accessing or retrieving those dependencies throughout the plugin code. I had removed the executionContext from previous examples to make them simpler to follow, and left them in do demonstrate adherence to the Dependency Inversion Principle.
