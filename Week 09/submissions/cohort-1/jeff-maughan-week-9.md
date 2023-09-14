@@ -324,100 +324,63 @@ public class DifferingDigitsTest : FieldTestBase
 
 ## **Interface Segregation Principle**
 
-**Before:**
+**Example:**
 
 ```cs
-public interface IWorker
+public interface IFieldValidationTest
 {
-    void Work();
-    void Eat();
-    void Sleep();
+    bool IsApplicableTest(OptionSetValue errorCode, string fieldDN);
+
+    bool IsSpecificForDNField(string fieldDN);
+
+    ValidationError Test(ICDSExecutionContext executionContext, IrisIAIABCTransaction transaction, string fieldName);
 }
 
-public class HumanWorker : IWorker
+public interface ITestResult
 {
-    public void Work()
-    {
-        // Human work behavior
-    }
+    bool TestPassed { get; }
 
-    public void Eat()
-    {
-        // Human eat behavior
-    }
+    bool StopTesting { get; }
 
-    public void Sleep()
-    {
-        // Human sleep behavior
-    }
+    IReadOnlyList<IRecordValidationResult> RecordResults { get; }
+
+    /// <summary>
+    /// Merge a test result into this Test Result. Updates any passing records that
+    /// have failed and merges in additional record validations and errors.
+    /// </summary>
+    /// <param name="additionalResult"></param>
+    void Merge(ITestResult additionalResult);
 }
 
-public class RobotWorker : IWorker
+public interface IRecordValidationResult
 {
-    public void Work()
-    {
-        // Robot work behavior
-    }
+    EntityReference TransactionRecordId { get; }
 
-    public void Eat()
-    {
-        // Robots don't eat
-        throw new NotSupportedException("Robots don't eat.");
-    }
+    EntityReference BatchId { get; }
 
-    public void Sleep()
-    {
-        // Robots don't sleep
-        throw new NotSupportedException("Robots don't sleep.");
-    }
+    string Status { get; set; }
+
+    IReadOnlyList<IValidationError> ValidationErrors { get; }
+
+    string ErrorText { get; set; }
+
+    void Merge(IRecordValidationResult result);
 }
 
-```
-
-**After:**
-
-```cs
-public interface IWorker
+public interface IValidationTest
 {
-    void Work();
+    bool StopOnFailure { get; set; }
+
+    ITestResult Execute(ICDSExecutionContext executionContext, NCCITransactionSet transactionSet);
 }
 
-public interface IEater
+public interface IValidationError
 {
-    void Eat();
-}
+    string ElementNumber { get; }
 
-public interface ISleeper
-{
-    void Sleep();
-}
+    string ErrorNumber { get; }
 
-public class HumanWorker : IWorker, IEater, ISleeper
-{
-    public void Work()
-    {
-        // Human work behavior
-    }
-
-    public void Eat()
-    {
-        // Human eat behavior
-    }
-
-    public void Sleep()
-    {
-        // Human sleep behavior
-    }
-}
-
-public class RobotWorker : IWorker
-{
-    public void Work()
-    {
-        // Robot work behavior
-    }
-
-    // No Eat() and Sleep() methods since robots don't eat or sleep
+    string ErrorText { get; }
 }
 
 ```
@@ -505,9 +468,7 @@ Below is an explanation of each example in the context of the corresponding SOLI
 
 ### **Interface Segregation Principle (ISP)**
 
-- **Before**: The **`IWorker`** interface contains methods for working, eating, and sleeping. This design forces the **`RobotWorker`** class to implement methods that it doesn't support (eating and sleeping), violating the ISP.
-
-- **After**: The **`IWorker`** interface is refactored to include only the **`Work`** method. Two new interfaces, **`IEater`** and **`ISleeper`**, are introduced for handling eating and sleeping behavior. The **`HumanWorker`** class implements all three interfaces, while the **`RobotWorker`** class implements only the **`IWorker`** interface. This design adheres to the ISP, as classes are no longer forced to implement methods they don't support.
+- **Example**: The listed interfaces all deal with different parts of our data validation processes, and they each define the attributes and methods required for specific parts of that process rather than including them all in a single interface for validation/tests, thus adhering to ISP.
 
 ### **Dependency Inversion Principle (DIP)**
 
