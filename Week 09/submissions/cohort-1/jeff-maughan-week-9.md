@@ -119,72 +119,98 @@ public class SuretyApprovalPeriodDateCheck : PluginBase
 
 ## **Open Closed Principle**
 
-**Before:**
+**Example:**
 
 ```cs
-public class AreaCalculator
+public interface IFieldValidationTest
 {
-    public double CalculateArea(object[] shapes)
+    bool IsApplicableTest(OptionSetValue errorCode, string fieldDN);
+
+    bool IsSpecificForDNField(string fieldDN);
+
+    ValidationError Test(ICDSExecutionContext executionContext, IrisIAIABCTransaction transaction, string fieldName);
+}
+
+public abstract class FieldTestBase : IFieldValidationTest
+{
+    private string ErrorNumber { get; }
+
+    private string DefaultErrorText { get; }
+
+    private int TargetErrorCode { get; }
+
+    private string[] TargetDNFields { get; }
+
+    public FieldTestBase(GlobalEnums.eIrisNccifielderrorcodes targetCode, string errorNumber, string defaultErrorText, params string[] targetDNFields)
     {
-        double area = 0;
-        foreach (var shape in shapes)
+        TargetErrorCode = (int)targetCode;
+        ErrorNumber = errorNumber;
+        DefaultErrorText = defaultErrorText;
+        TargetDNFields = targetDNFields;
+    }
+
+    public FieldTestBase(GlobalEnums.eIrisNccifielderrorcodes targetCode, string errorNumber, params string[] targetDNFields)
+        : this(targetCode, errorNumber, null, targetDNFields)
+    {
+    }
+
+    public bool IsApplicableTest(OptionSetValue errorCode, string fieldDN)
+    {
+        return errorCode?.Value == TargetErrorCode
+            && (TargetDNFields.Length == 0
+                || TargetDNFields.Contains(fieldDN));
+    }
+
+    public bool IsSpecificForDNField(string fieldDN)
+    {
+        return TargetDNFields?.Contains(fieldDN) == true;
+    }
+
+    public abstract ValidationError Test(IrisIAIABCTransaction transaction, string fieldName);
+
+    protected ValidationError CreateAcknowledgementErrorRecord(string fieldName, IrisDNFieldValue dnFieldValue)
+    {
+        var errorText = dnFieldValue?.IrisErrorText
+            ?? DefaultErrorText
+            ?? "Invalid value.";
+
+        return CreateAcknowledgementErrorRecord(fieldName, errorText);
+    }
+
+    protected ValidationError CreateAcknowledgementErrorRecord(string fieldName, string errorText = null)
+    {
+        string dnnumberOfTheField = fieldName?.Substring(2, 4);
+        errorText = errorText
+            ?? DefaultErrorText
+            ?? "Invalid value";
+
+        ValidationError errorRecord = new ValidationError
         {
-            if (shape is Rectangle)
-            {
-                Rectangle rectangle = (Rectangle)shape;
-                area += rectangle.Width * rectangle.Height;
-            }
-            else if (shape is Circle)
-            {
-                Circle circle = (Circle)shape;
-                area += Math.PI * Math.Pow(circle.Radius, 2);
-            }
-        }
-        return area;
+            ElementNumber = dnnumberOfTheField,
+            ErrorNumber = ErrorNumber,
+            ErrorText = errorText
+        };
+        return errorRecord;
     }
 }
 
-```
-
-**After:**
-
-```cs
-public interface IShape
+public class ExpectedFieldTest : FieldTestBase
 {
-    double CalculateArea();
-}
+    public ExpectedFieldTest()
+        : base(GlobalEnums.eIrisNccifielderrorcodes._108ExpectedField, "108", "Expected field.")
+    { }
 
-public class Rectangle : IShape
-{
-    public double Width { get; set; }
-    public double Height { get; set; }
-
-    public double CalculateArea()
+    public override ValidationError Test(IrisIAIABCTransaction transaction, string fieldName)
     {
-        return Width * Height;
-    }
-}
+        string fieldValue = transaction.GetPropertyValue<string>(fieldName);
 
-public class Circle : IShape
-{
-    public double Radius { get; set; }
-
-    public double CalculateArea()
-    {
-        return Math.PI * Math.Pow(Radius, 2);
-    }
-}
-
-public class AreaCalculator
-{
-    public double CalculateArea(IShape[] shapes)
-    {
-        double area = 0;
-        foreach (var shape in shapes)
+        if (string.IsNullOrEmpty(fieldValue))
         {
-            area += shape.CalculateArea();
+            ValidationError errorRecord = CreateAcknowledgementErrorRecord(fieldName);
+            return errorRecord;
         }
-        return area;
+
+        return null;
     }
 }
 
@@ -411,9 +437,7 @@ Below is an explanation of each example in the context of the corresponding SOLI
 
 ### **Open/Closed Principle (OCP)**
 
-- **Before**: The **`AreaCalculator`** class calculates the area of different shapes using conditional statements. This approach requires modifying the **`AreaCalculator`** class to support new shapes, violating the OCP.
-
-- **After**: The **`IShape`** interface is introduced, along with two implementing classes, **`Rectangle`** and **`Circle`**. The **`AreaCalculator`** class is refactored to calculate the area of any shape that implements the **`IShape`** interface. This design allows for the addition of new shapes without modifying the **`AreaCalculator`** class, adhering to the OCP.
+- **Example**: Also was unable to identify a violation of OCP in our project, so including an example of adherence to it instead. The **`IFieldValidationTest`** interface outlines the required attributes and methods for a field validation test in IRIS. It is closed for modification, but open for extension as shown in the **`FieldTestBase`** and the **`ExpectedFieldTest`** classes. The  **`FieldTestBase`** class implements the more generic supporting methods for individual field tests, and leaves the specific implementation for each individual test to the sub-classes, as seen in the **`ExpectedFieldTest`**.
 
 ### **Liskov Substitution Principle (LSP)**
 
