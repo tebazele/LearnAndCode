@@ -29,6 +29,7 @@ By the end of this week, you should be able to:
 - **[Objects vs Data Structures](https://medium.com/hackernoon/objects-vs-data-structures-e380b962c1d2)**
 - **[Data Structures: A Practical Guide](https://www.freecodecamp.org/news/the-top-data-structures-you-should-know-for-your-next-coding-interview-36af0831f5e3/)**
 - **[Stackoverflow: Whats the difference between objects and data structures?](https://stackoverflow.com/questions/23406307/whats-the-difference-between-objects-and-data-structures)**
+- **[Visualgo: Visualizing data structures and algorithms](https://visualgo.net/en)**
 
 ## **Weekly Assignment**
 
