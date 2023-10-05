@@ -34,14 +34,14 @@ By the end of this week, you should be able to:
 
 ## **Weekly Assignment**
 
-1. Identify areas in your project where design patterns can be applied to improve code quality and maintainability.
-2. Implement the chosen design patterns in your project.
-3. Document the design patterns you applied, the reasons for choosing them, and the changes you made in a brief report.
-4. Be prepared to share your experiences with implementing design patterns with your peers during your weekly meeting.
+1. Go through the resources above and choose at least 3 design patterns that peak your interest.
+2. Write about your thoughts about those patterns and where they might be used. 
+3. Document the design patterns you liked and disliked, the reasons for choosing them, and the thoughts your wrote down in a brief report.
+4. Be prepared to share your experiences with the design patterns you choose in the meeting for this week.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with an explanation of the design patterns you applied, the reasons for choosing them, and the changes you made. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-10
+- Submit a README file to the submissions folder for your cohort. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-10
 
 ## **Discussion Topics**
 
