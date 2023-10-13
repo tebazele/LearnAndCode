@@ -1,0 +1,3 @@
+# **Week 10: Unit Tests & Test-Driven Development**
+
+I must apologize for the late submission. Unfortunately, I was unable to find enough time to focus on finding tests we have in our current code. Due to personal/family reasons as well as a project shakeup, I was not able to find more time than to get the chapter read and additional resources consumed (One of those was actually a Medium article that I couldn't get to without subscribing), so I am submitting this week without an example. I do feel like I have a good grasp of the concepts and am excited to explain my point of view on the material as it landed on me, during our session.
