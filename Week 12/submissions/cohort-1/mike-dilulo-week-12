@@ -1,0 +1,62 @@
+Code Before Applying Emergent Design:
+
+        private static IrisISIFLossReport FetchLossReportValues(ICDSPluginExecutionContext executionContext, IrisISIFAssessment assessment)
+        {
+            IrisISIFLossReport lossReport = executionContext.OrganizationService.Query<IrisISIFLossReport>()
+                .Select(field => new { field.IrisTotalIndemnityPaymentAmount })
+                .WhereAll(report => report
+                    .Attribute(IrisISIFLossReport.Fields.IrisISIFReportingPeriodId).IsEqualTo(assessment.IrisISIFReportingPeriodId.Id))
+                .OrderByDesc(IrisISIFLossReport.Fields.IrisEventDate)
+                .FirstOrDefault();
+
+            return lossReport;
+        }
+
+        private static string GetLatestBillNumber(ICDSPluginExecutionContext executionContext, IrisISIFAssessment assessment, IrisBulkGenerationFirstBillsApiRequest request)
+        {
+            Account billNumber = executionContext.OrganizationService.Query<Account>()
+                .Select(field => new { field.IrisSuretyCode })
+                .WhereAll(surety => surety
+                    .Attribute(Account.Fields.Id).IsEqualTo(assessment.IrisSuretyCompanyId.Id))
+                .FirstOrDefault();
+
+            string newBillNumber = request.EndDateYear.ToString() + billNumber.IrisSuretyCode + "1";
+
+            return newBillNumber;
+        }
+
+
+Code After Applying Emergent Design:
+
+        private static IrisISIFLossReport FetchLossReportValues(ICDSPluginExecutionContext executionContext, IrisISIFAssessment assessment)
+        {
+            IrisISIFLossReport lossReport = executionContext.OrganizationService.Query<IrisISIFLossReport>()
+                .Select(field => new { field.IrisTotalIndemnityPaymentAmount })
+                .WhereAll(report => report
+                    .Attribute(IrisISIFLossReport.Fields.IrisISIFReportingPeriodId).IsEqualTo(assessment.IrisISIFReportingPeriodId.Id))
+                .InnerJoin<Account>(IrisISIFLossReport.Fields.IrisSuretyCompanyId, Account.Fields.Id, account => account
+                    .Select(field => new { field.IrisSuretyCode })
+                    .WhereAll(surety => surety
+                        .Attribute(Account.Fields.Id).IsEqualTo(assessment.IrisSuretyCompanyId.Id)))
+                .OrderByDesc(IrisISIFLossReport.Fields.IrisEventDate)
+                .FirstOrDefault();
+
+            return lossReport;
+        }
+
+        private static string GetLatestBillNumber(string suretyCode, int endDateYear)
+        {
+            string newBillNumber = endDateYear.ToString() + suretyCode + "1";
+
+            return newBillNumber;
+        }
+
+
+Emergent Design:
+1. In this example, the 'before' code is making two calls to the API, in my 'after' example I have managed to refactor it down into one query call to the database
+2. In this particular example, we are able to retrieve the surety code from the surety attached to the Loss Report. The next step was to figure out a way using an inner join (retrieves the same fields from both the account and the loss report) to retrieve the surety code
+3. This keeps the 'Get Latest Bill Number' method small and only doing one thing. Before it was doing two things, creating a query and then changing some logic. Breaking SRP.
+4. Continuous improvement in our project is something that we strive for every time we push up a PR. We have great code reviews, which can allow us to tweak or fine tune anything that can make us better as developers in the long run.
+5. Agile development, is us taking on a piece of functionality and applying best practices to it, and ensuring all the tests run, refactoring has been conducted (whether before code review or after), there isn't any duplication in the code, and it has 'expressiveness'
+6. Expressiveness can ultimately come choosing good variable names, creating small functions and having well written tests, and documentation for that piece of code if need be. The book says to take a little pride in our workmanship.
+7. This example also takes two functions that are somewhat good size with lines of code, and while one function is bigger, it only focuses on the query while the other function's sole responsibility is to focus on the logic.
