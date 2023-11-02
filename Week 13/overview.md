@@ -30,6 +30,8 @@ By the end of this week, you should be able to:
 - **[MIT: Concurrency](https://web.mit.edu/6.005/www/fa14/classes/17-concurrency/)**
 - **[Introduction to Concurrent Programming: A Beginner's Guide](https://www.toptal.com/software/introduction-to-concurrent-programming)**
 - **[Concurrency in JavaScript](https://www.honeybadger.io/blog/javascript-concurrency/#:~:text=JavaScript's%20concurrency%20model%20is%20based,promises%2C%20or%20async%2Fawait.)**
+- **[Concurrency Part 1(https://www.youtube.com/watch?v=f99zSz5D5RE&list=PL-uROEx3vAxg-yricXrDaOK9xzHGGQk1u&index=13)]**
+- **[Concurrency Part 2(https://www.youtube.com/watch?v=199dVfVnpMo&list=PL-uROEx3vAxg-yricXrDaOK9xzHGGQk1u&index=14)]**
 
 ## **Weekly Assignment**
 
