@@ -40,15 +40,5 @@ By the end of this week, you should be able to:
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with a description of the code smells you identified and the refactoring techniques you applied.
-- Include details of the individual code presentations, focusing on the examples from the refactoring challenge.
-- Open a PR with your name and week number, and your instructor will review the PR and provide comments. Feel free to engage with other students' PRs and generate a discussion. Example: jdoe-week-15.
+- No submission required, prepare a 3-5 minute presentation on the code smells you identified or refactored and be ready to present them. 
 
-## **Discussion Topics**
-
-During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
-
-- Share the code smells you identified in your project and the refactoring techniques you applied.
-- Discuss the benefits of addressing code smells in terms of continuous improvement and technical excellence.
-- Share challenges you faced while identifying code smells and refactoring your code, and how you overcame them.
-- Discuss the relationship between code smells, refactoring, and the Quality Manifesto's emphasis on technical excellence.
