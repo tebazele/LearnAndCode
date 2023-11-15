@@ -33,5 +33,4 @@ By the end of this week, you should be able to:
 
 ## **Weekly Assignment**
 
-Identify code smells in your project that you would like to present on and be prepared to talk for 3-5 minutes about what you would do to change it, why you might not want to change it but it is still a code smell, or anything else you would like to share about it. The goal here is to work on identifying code smells in our projects and then sharing those findings with each other as a group. 
-
+Identify code smells in your project that you would like to present on and be prepared to talk for 3-5 minutes about what type of code smell it is that you identified, what you would do to change it, why you might not want to change it but it is still a code smell, or anything else you would like to share about it. The goal here is to work on identifying code smells in our projects and then sharing those findings with each other as a group.
