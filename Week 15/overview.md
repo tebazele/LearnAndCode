@@ -33,12 +33,5 @@ By the end of this week, you should be able to:
 
 ## **Weekly Assignment**
 
-1. Analyze your project for code smells.
-2. Refactor your code to address identified code smells.
-3. Prepare individual code presentations for the code smells you refactored.
-4. Review your progress with your mentor during your weekly meeting.
-
-## **Submission Guidelines**
-
-- No submission required, prepare a 3-5 minute presentation on the code smells you identified or refactored and be ready to present them. 
+Identify code smells in your project that you would like to present on and be prepared to talk for 3-5 minutes about what you would do to change it, why you might not want to change it but it is still a code smell, or anything else you would like to share about it. The goal here is to work on identifying code smells in our projects and then sharing those findings with each other as a group. 
 
