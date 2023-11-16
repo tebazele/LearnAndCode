@@ -3,204 +3,259 @@
 This README showcases examples of common code smells and how to refactor them, demonstrating the importance of addressing these issues to maintain code quality and adhere to In Time Tec's commitment to continuous improvement and technical excellence.
 
 ## **Table of Contents**
+1. **[Long Method & Incorrect Behavior at the Boundaries](#long-method-and-incorrect-behavior-at-the-boundaries)**
+2. **[Commented Out Code](#commented-out-code)**
+3. **[Encapsulate Boundary Conditions](#duplicated-code)**
 
-1. **[Long Method](#long-method)**
-2. **[Large Class](#large-class)**
-3. **[Duplicated Code](#duplicated-code)**
+## **Long Method and Incorrect Behavior at the Boundaries**
 
-## **Long Method**
+### **Code Smells**  
+
+This method is too long and includes too many levels of conditionals to easily follow or maintain. Also, because of the way it was implemented, there are edge cases that don't function as intended, which has impacted how the email/correspondence framework can be used. For example, if we need to insert data from more than one record of the same type, we are unable to do so in emails. 
+
+Additionally, there is a lot of obscured intent due to the naming conventions of the parameters and variables throughout the method.
+
+While this code "works" it is incredibly hard for new engineers to understand and troubleshoot when issues arise.
+
+Refactoring this is a bigger task than I had time to take on this week, and I have it targeted as a high value refactor when we get additional funding for our project.
+
+```cs
+/// <summary>
+/// Replace Dynamic values
+/// </summary>
+/// <param name="tEntity"></param>
+/// <returns></returns>
+public static List<KeyValuePair<string, string>> ApplyDynamicValues(IGrouping<string, KeyValuePair<string, string>> keyGrp, 
+    List<KeyValuePair<string, string>> eGrp, string sourceRecordId, string sourceRecordLogicalName, ICDSExecutionContext context)
+{
+    if (string.IsNullOrEmpty(sourceRecordLogicalName))
+        return eGrp;
+
+    var entityMetadata = context.GetEntityMetadata(sourceRecordLogicalName, EntityFilters.Attributes, MetaDataCacheTimeout);
+    List<AttributeMetadata> listMetadata = entityMetadata.Attributes.ToList();
+    List<string> eFields = new List<string>();
+
+    foreach (var keyValue in keyGrp)
+    {
+        var attribute = listMetadata.Where(r => r.LogicalName == keyValue.Value).SingleOrDefault();
+        if (attribute != null)
+        {
+            eFields.Add(keyValue.Value);
+        }
+    }
+    if (eFields.Count <= 0) return eGrp;
+
+    var queryExp = new QueryExpression()
+    {
+        ColumnSet = new ColumnSet(eFields.ToArray()),
+        EntityName = sourceRecordLogicalName,
+        Criteria = { }
+    };
+    var con = new ConditionExpression
+    {
+        AttributeName = entityMetadata.PrimaryIdAttribute,
+        Operator = ConditionOperator.Equal,
+        Values = { new Guid(sourceRecordId) }
+    };
+    queryExp.Criteria.Conditions.Add(con);
+
+    var results = context.OrganizationService.RetrieveMultiple(queryExp);
+    if (results != null && results.Entities.Count > 0)
+    {
+        foreach (var keyValue in keyGrp)
+        {
+            foreach (var record in results.Entities)
+            {
+                if (record.Attributes.Contains(keyValue.Value))
+                {
+                    int removeCount = eGrp.RemoveAll(x => x.Key == keyValue.Key + ":" + keyValue.Value);
+                    AttributeMetadata attributeResponse = listMetadata.Where(a => a.LogicalName == keyValue.Value).SingleOrDefault();
+                    if (removeCount > 0)
+                    {
+                        switch (attributeResponse.AttributeType)
+                        {
+                            case AttributeTypeCode.String:
+                                eGrp.Add(new KeyValuePair<string, string>(keyValue.Key + ":" + keyValue.Value, record.GetAttributeValue<string>(keyValue.Value)));
+                                break;
+                            case AttributeTypeCode.Memo:
+                                eGrp.Add(new KeyValuePair<string, string>(keyValue.Key + ":" + keyValue.Value, record.Attributes[keyValue.Value].ToString()));
+                                break;
+                            case AttributeTypeCode.Lookup:
+                                eGrp.Add(new KeyValuePair<string, string>(keyValue.Key + ":" + keyValue.Value, record.GetAttributeValue<EntityReference>(keyValue.Value).Name));
+                                break;
+                            case AttributeTypeCode.Boolean:
+                                eGrp.Add(new KeyValuePair<string, string>(keyValue.Key + ":" + keyValue.Value, record.GetAttributeValue<bool>(keyValue.Value).ToString()));
+                                break;
+                            case AttributeTypeCode.Picklist:
+                                eGrp.Add(new KeyValuePair<string, string>(keyValue.Key + ":" + keyValue.Value, record.FormattedValues[keyValue.Value]));
+                                break;
+                            case AttributeTypeCode.Money:
+                                string fieldValue = Math.Round(record.GetAttributeValue<Money>(keyValue.Value).Value, 2).ToString();
+                                string concatValue = $"${fieldValue}";
+                                eGrp.Add(new KeyValuePair<string, string>(keyValue.Key + ":" + keyValue.Value, concatValue));
+                                break;
+                            case AttributeTypeCode.DateTime:
+                                DateTime dateTimeValue = record.GetAttributeValue<DateTime>(keyValue.Value);
+                                var value = (((DateTimeAttributeMetadata)attributeResponse).Format == DateTimeFormat.DateOnly) ? dateTimeValue.ToShortDateString() : dateTimeValue.ToString();
+                                eGrp.Add(new KeyValuePair<string, string>(keyValue.Key + ":" + keyValue.Value, value));
+                                break;
+                            case AttributeTypeCode.Decimal:
+                                eGrp.Add(new KeyValuePair<string, string>(keyValue.Key + ":" + keyValue.Value, record.FormattedValues[keyValue.Value].ToString()));
+                                break;
+                            case AttributeTypeCode.Integer:
+                                eGrp.Add(new KeyValuePair<string, string>(keyValue.Key + ":" + keyValue.Value, record.GetAttributeValue<int>(keyValue.Value).ToString()));
+                                break;
+                            case AttributeTypeCode.Uniqueidentifier:
+                                eGrp.Add(new KeyValuePair<string, string>(keyValue.Key + ":" + keyValue.Value, record.GetAttributeValue<Guid>(keyValue.Value).ToString()));
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return eGrp;
+}
+
+```
+
+## **Commented Out Code**
 
 ### **Code Smell**
 
-A method is too long, making it difficult to understand, maintain, and modify.
+This is a simple one, but we not only commented out some code, but added another comment about why it was commented out rather than relying on the version control.  
 
 ```cs
-public void ProcessOrder(Order order)
+private static void UpdateCoverage(ICDSPluginExecutionContext executionContext, Account surety, IrisSuretyApprovalPeriod approvalPeriod, bool isSubsidiary)
 {
-    // Validate order
-    if (order == null || order.Items.Count == 0)
+    IrisCoverage coverage = DataHelpers.GetCoverage(executionContext, surety.Id, fields => new
+        {
+            fields.IrisExpirationDate,
+            fields.IrisCancellationDate
+        });
+
+    if (isSubsidiary)
     {
-        throw new ArgumentException("Invalid order");
+        coverage.IrisExpirationDate = approvalPeriod.IrisAuthorizationEndDate;
+        executionContext.Trace($"Coverage expiration date updated to {coverage.IrisExpirationDate}");
+    }
+    else
+    {
+        coverage.IrisCancellationDate = approvalPeriod.IrisAuthorizationEndDate;
+
+        // Leaving in for now in case we need to re-add this functionality
+        //IList<IrisSuretyApprovalPeriod> subsidiaryApprovalPeriods = GetSubsidiaryApprovalPeriods(executionContext, surety);
+        
+        //foreach (IrisSuretyApprovalPeriod subsidiaryApprovalPeriod in subsidiaryApprovalPeriods)
+        //{
+        //    executionContext.Trace($"Surety {surety.Id} - Updating Subsidiary Approval Period {subsidiaryApprovalPeriod.Id}");
+        //    subsidiaryApprovalPeriod.IrisAuthorizationEndDate = approvalPeriod.IrisAuthorizationEndDate;
+        //    subsidiaryApprovalPeriod.Statecode = approvalPeriod.Statecode ?? IrisSuretyApprovalPeriod.eStatecode.Inactive;
+        //    subsidiaryApprovalPeriod.Statuscode = approvalPeriod.Statuscode;
+
+        //    subsidiaryApprovalPeriod.Update(executionContext.ElevatedOrganizationService);
+        //}
     }
 
-    // Calculate total price
-    decimal totalPrice = 0;
-    foreach (var item in order.Items)
-    {
-        totalPrice += item.Price * item.Quantity;
-    }
-
-    // Apply discount
-    if (order.Customer.IsPreferred)
-    {
-        totalPrice *= 0.9m;
-    }
-
-    // Create invoice
-    var invoice = new Invoice(order.Customer, totalPrice);
-
-    // Save invoice to database
-    _invoiceRepository.Save(invoice);
-
-    // Send invoice by email
-    _emailService.SendInvoice(invoice);
+    coverage.Update(executionContext.ElevatedOrganizationService);
 }
 
 ```
 
 ### **Refactored Code**
 
-Break the long method into smaller, more focused methods.
+Removed the commented out code and additional comment documenting why it was left in.
 
 ```cs
-public void ProcessOrder(Order order)
+private static void UpdateCoverage(ICDSPluginExecutionContext executionContext, Account surety, IrisSuretyApprovalPeriod approvalPeriod, bool isSubsidiary)
 {
-    ValidateOrder(order);
-    decimal totalPrice = CalculateTotalPrice(order);
-    totalPrice = ApplyDiscount(order, totalPrice);
-    var invoice = CreateInvoice(order, totalPrice);
-    SaveInvoice(invoice);
-    SendInvoiceByEmail(invoice);
-}
+    IrisCoverage coverage = DataHelpers.GetCoverage(executionContext, surety.Id, fields => new
+        {
+            fields.IrisExpirationDate,
+            fields.IrisCancellationDate
+        });
 
-private void ValidateOrder(Order order)
-{
-    if (order == null || order.Items.Count == 0)
+    if (isSubsidiary)
     {
-        throw new ArgumentException("Invalid order");
+        coverage.IrisExpirationDate = approvalPeriod.IrisAuthorizationEndDate;
+        executionContext.Trace($"Coverage expiration date updated to {coverage.IrisExpirationDate}");
     }
-}
-
-private decimal CalculateTotalPrice(Order order)
-{
-    decimal totalPrice = 0;
-    foreach (var item in order.Items)
+    else
     {
-        totalPrice += item.Price * item.Quantity;
+        coverage.IrisCancellationDate = approvalPeriod.IrisAuthorizationEndDate;
     }
-    return totalPrice;
-}
 
-private decimal ApplyDiscount(Order order, decimal totalPrice)
-{
-    if (order.Customer.IsPreferred)
-    {
-        totalPrice *= 0.9m;
-    }
-    return totalPrice;
-}
-
-private Invoice CreateInvoice(Order order, decimal totalPrice)
-{
-    return new Invoice(order.Customer, totalPrice);
-}
-
-private void SaveInvoice(Invoice invoice)
-{
-    _invoiceRepository.Save(invoice);
-}
-
-private void SendInvoiceByEmail(Invoice invoice)
-{
-    _emailService.SendInvoice(invoice);
+    coverage.Update(executionContext.ElevatedOrganizationService);
 }
 
 ```
 
-## **Large Class**
+## **Encapsulate Boundary Conditions**
 
 ### **Code Smell**
 
-A class tries to do too much, making it difficult to understand, maintain, and modify.
+The CreateSubsidiaryCoverage method had a condition for setting the IrisJurisdictionEffectiveDate value that was hard to follow because of the length of it. 
 
 ```cs
-public class OrderProcessor
+private static IrisCoverage CreateSubsidiaryCoverage(IrisCoverage parentCoverage, Account subsidiary, IrisSuretyApprovalPeriod approvalPeriod)
 {
-    public void ProcessOrder(Order order) { /* ... */ }
-    public decimal CalculateTotalPrice(Order order) { /* ... */ }
-    public decimal ApplyDiscount(Order order, decimal totalPrice) { /* ... */ }
-    public Invoice CreateInvoice(Order order, decimal totalPrice) { /* ... */ }
-    public void SaveInvoice(Invoice invoice) { /* ... */ }
-    public void SendInvoiceByEmail(Invoice invoice) { /* ... */ }
-    public void ValidateCustomer(Customer customer) { /* ... */ }
-    public void NotifyCustomer(Customer customer) { /* ... */ }
-    public void UpdateCustomerStatus(Customer customer) { /* ... */ }
+    IrisCoverage coverage = new IrisCoverage()
+    {
+        IrisInsuredType = GlobalEnums.eIrisInsuredtype.AdditionalInsured,
+        IrisEffectiveDate = parentCoverage.IrisEffectiveDate,
+        IrisJurisdictionEffectiveDate = subsidiaryAuthStart.Value.CompareTo(parentCoverageEffective.Value) > 0 ? approvalPeriod.IrisAuthorizationStartDate : parentCoverage.IrisEffectiveDate,
+        IrisExpirationDate = new DateTime(DateTime.Now.AddYears(1).Year, 1, 1),
+        IrisPolicyNumber = parentCoverage.IrisPolicyNumber,
+        IrisInsuredName = subsidiary.Name,
+        IrisInsuredFein = subsidiary.IrisFEIN,
+        IrisInsuredLegalStatus = subsidiary.IrisLegalStatusCode,
+        IrisCoverageSource = GlobalEnums.eIrisCoveragesource.SelfInsured,
+        IrisInsuredId = subsidiary,
+        IrisParentCoverageId = parentCoverage
+    };
+
+    return coverage;
 }
 
 ```
 
 ### **Refactored Code**
 
-Split the large class into smaller, more focused classes.
+I encapsulated that logic in a new method called "GetJurisdictionEffectiveDate" along with another method returning a boolean for helping decide which date should be returned, making the intent of the function a lot more clear and easy to follow.
 
 ```cs
-public class OrderProcessor
-{
-    private readonly InvoiceService _invoiceService;
-    private readonly CustomerService _customerService;
+        private static IrisCoverage CreateSubsidiaryCoverage(IrisCoverage parentCoverage, Account subsidiary, IrisSuretyApprovalPeriod approvalPeriod)
+        {
+            IrisCoverage coverage = new IrisCoverage()
+            {
+                IrisInsuredType = GlobalEnums.eIrisInsuredtype.AdditionalInsured,
+                IrisEffectiveDate = parentCoverage.IrisEffectiveDate,
+                IrisJurisdictionEffectiveDate = GetJurisdictionEffectiveDate(approvalPeriod.IrisAuthorizationStartDate, parentCoverage.IrisEffectiveDate),
+                IrisExpirationDate = new DateTime(DateTime.Now.AddYears(1).Year, 1, 1),
+                IrisPolicyNumber = parentCoverage.IrisPolicyNumber,
+                IrisInsuredName = subsidiary.Name,
+                IrisInsuredFein = subsidiary.IrisFEIN,
+                IrisInsuredLegalStatus = subsidiary.IrisLegalStatusCode,
+                IrisCoverageSource = GlobalEnums.eIrisCoveragesource.SelfInsured,
+                IrisInsuredId = subsidiary,
+                IrisParentCoverageId = parentCoverage
+            };
 
-    public OrderProcessor(InvoiceService invoiceService, CustomerService customerService)
-    {
-        _invoiceService = invoiceService;
-        _customerService = customerService;
-    }
+            return coverage;
+        }
 
-    public void ProcessOrder(Order order)
-    {
-        _invoiceService.ProcessInvoice(order);
-        _customerService.HandleCustomer(order.Customer);
-    }
-}
+        private static DateTime? GetJurisdictionEffectiveDate(DateTime? subsidiaryAuthStart, DateTime? parentCoverageEffective)
+        {
+            DateTime? jurisdictionEffectiveDate = parentCoverageEffective;
+            if (IsSubsidiaryAuthStartAfterParentCoverageEffective(subsidiaryAuthStart, parentCoverageEffective))
+            {
+                jurisdictionEffectiveDate = subsidiaryAuthStart;
+            }
+            return jurisdictionEffectiveDate;
+        }
 
-public class InvoiceService
-{
-    public void ProcessInvoice(Order order) { /* ... */ }
-    public decimal CalculateTotalPrice(Order order) { /* ... */ }
-    public decimal ApplyDiscount(Order order, decimal totalPrice) { /* ... */ }
-    public Invoice CreateInvoice(Order order, decimal totalPrice) { /* ... */ }
-    public void SaveInvoice(Invoice invoice) { /* ... */ }
-    public void SendInvoiceByEmail(Invoice invoice) { /* ... */ }
-}
-
-public class CustomerService
-{
-    public void ValidateCustomer(Customer customer) { /* ... */ }
-    public void NotifyCustomer(Customer customer) { /* ... */ }
-    public void UpdateCustomerStatus(Customer customer) { /* ... */ }
-}
-
-```
-
-## **Duplicated Code**
-
-### **Code Smell**
-
-Code is duplicated in multiple places, making it difficult to maintain and modify.
-
-```cs
-public decimal CalculatePriceForProductA(int quantity)
-{
-    decimal basePrice = 100;
-    decimal discount = 0.1m;
-    return basePrice * quantity * (1 - discount);
-}
-
-public decimal CalculatePriceForProductB(int quantity)
-{
-    decimal basePrice = 200;
-    decimal discount = 0.1m;
-    return basePrice * quantity * (1 - discount);
-}
-
-```
-
-### **Refactored Code**
-
-Extract the duplicated code into a reusable method.
-
-```cs
-public decimal CalculatePrice(decimal basePrice, int quantity, decimal discount)
-{
-    return basePrice * quantity * (1 - discount);
-}
+        private static bool IsSubsidiaryAuthStartAfterParentCoverageEffective(DateTime? subsidiaryAuthStart, DateTime? parentCoverageEffective)
+        {
+            return subsidiaryAuthStart.Value.CompareTo(parentCoverageEffective.Value) > 0;
+        }
 ```
