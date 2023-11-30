@@ -5,7 +5,7 @@ This README showcases examples of common code smells and how to refactor them, d
 ## **Table of Contents**
 1. **[Long Method & Incorrect Behavior at the Boundaries](#long-method-and-incorrect-behavior-at-the-boundaries)**
 2. **[Commented Out Code](#commented-out-code)**
-3. **[Encapsulate Boundary Conditions](#duplicated-code)**
+3. **[Encapsulate Boundary Conditions](#encapsulate-boundary-conditions)**
 
 ## **Long Method and Incorrect Behavior at the Boundaries**
 
