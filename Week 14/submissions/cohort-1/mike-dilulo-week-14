@@ -1,0 +1,26 @@
+This week went over Git within our project. There was a lot of informative resources and I really enjoyed the interactive tool as I will take that with me everywhere I go, and share with other fellow developers.
+
+Git is used throughout our application, we use Azure Devops and Visual Studio 2022, so it's handled a little bit differently then traditionally doing things.
+1. Create a branch 
+2. Run an export (this brings down all the latest changes)
+3. Sift through changes to only include your own
+4. Ensure a solution file is added. This has the date and time of the export, and this is needed to track the latest PR that is pushed
+5. Go to Azure and finish your PR, adding details, ensuring you go through the checklist, and adding required reviewers as necessary.
+6. Push it up and send to the appropriate app channel for others to look at and review.
+
+* These are the main steps taken when a PR is pushed. Sometimes depending on what you are working with, whether that templates or plugins, there are a few things that need to be added with only specific tools. We rely heavily on the XRM Toolbox to assist with those tools. 
+* Upon creating the PR there is the review process and comments are added (if necessary) it goes back and forth until it's resolved then it's merged. 
+* At this point once it's merged it's merged into IIC-DEV. We will then have a UAT release at some point to push all of our changes to UAT before we 'Go-Live' with it. 
+* If there are changes that need to be made in UAT, we follow the same process and that can take a little bit. 
+* You also have to be mindful of changes in UAT and Dev and make sure you capture them appropriately, or else you can lose a lot of time. For example, if you mislabel a schema name on a field and that gets pushed all the way to dev, you need to create a PR removing the field, then go back into the app, create the field, then push it back up. It doesn't seem like a lot of time is wasted, but there is wasted time in the process for sure.
+
+* At the time of this submission, I was able to get the majority of the way through the Git tutorial. I think I am on section 4 out of 7. 
+* We do a great job with our branching strategy I feel. Working in Visual studio 2022 and IIC you can create a branch before or after you make changes and export. I just stick to creating a branch first, that way I don't for get.
+
+* Git is a very important tool and always good to know. I remember coming onto the Salesforce project, and my Git skills were not up to par, and it really showed. It just takes some extra time out of your day to refresh those skills and you can create a blank repo on your personal github and play around with it also. It's definitely intimidating and I have felt that way in the project, but over time it's not as bad. It's like the command line, if you don't get over your fear of the command line, you won't progress anywhere. 
+* It was nice to learn up on Git rebase and Cherry-pick. Those are two Git commands I haven't used often. It helped being a visual interactive tool as learning that way can be best for me at times.
+
+* When working on the same branch it's really important to inform team members of the changes you are making or there will be merges. 
+* Not necessarily git related but earlier this week three of us were working on one cloud flow and some work got deleted. 
+* With git you have merge conflicts you have to go in and resolve, and you're going to have to communicate with them at that point anyways. 
+* You might as well start the conversation off from the beginning and inform each other of what you are working on so you don't run into any issues in the future.
