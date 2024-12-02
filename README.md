@@ -4,6 +4,10 @@ Welcome to Learn & Code, a comprehensive internal course designed to help first-
 
 ## **Table of Contents**
 
+CHANGE EVERY WEEK TO INCLUDE SOME SORT OF PRACTICE WITH AI TOOLING
+
+GET EVERYONE ACCESS TO EITHER CURSOR OR GITHUB COPILOT
+
 - **[Learn & Code Curriculum for In Time Tec](#learn--code-curriculum-for-in-time-tec)**
     - **[Course Duration](#course-duration)**
     - **[Project Selection](#project-selection)**
@@ -13,19 +17,22 @@ Welcome to Learn & Code, a comprehensive internal course designed to help first-
         - **[Week 2: Meaningful Names](Week%2002/overview.md)**
         - **[Week 3: Functions](Week%2003/overview.md)**
         - **[Week 4: Code Review](Week%2004/overview.md)**
-        - **[Week 5: Classes & Systems](Week%2005/overview.md)**
-        - **[Week 6: Objects & Data Structures](Week%2006/overview.md)**
-        - **[Week 7: Error Handling](Week%2007/overview.md)**
+        - **[Week 5: Classes & Systems](Week%2005/overview.md)** (Change to be 2 weeks)
+        - **[Week 6: Objects & Data Structures](Week%2006/overview.md)** (Change to be 2 weeks)
+        - **[Week 7: Error Handling](Week%2007/overview.md)** (Change to be 2 weeks)
         - **[Week 8: Boundaries & Integrations](Week%2008/overview.md)**
-        - **[Week 9: SOLID Principles](Week%2009/overview.md)**
+        - **[Week 9: SOLID Principles](Week%2009/overview.md)** (Change to be 3 weeks)
         - **[Week 10: Unit Tests & Test-Driven Development](Week%2010/overview.md)**
-        - **[Week 11: Design Patterns](Week%2011/overview.md)**
-        - **[Week 12: Emergent Design](Week%2012/overview.md)**
+        - **[Week 11: Design Patterns](Week%2011/overview.md)** (Change to be 2 weeks)
+        - **[Week 12: Emergent Design](Week%2012/overview.md)** (Remove)
         - **[Week 13: Concurrency & Performance](Week%2013/overview.md)**
         - **[Week 14: GIT](Week%2014/overview.md)**
-        - **[Week 15: Refactoring & Code Smells](Week%2015/overview.md)**
-        - **[Week 16: Documentation & Communication](Week%2016/overview.md)**
+        - **[Week 15: Refactoring & Code Smells](Week%2015/overview.md)** 
+        - **[Week 16: Documentation & Communication](Week%2016/overview.md)** 
         - **[Week 17: Final Project Presentation & Course Wrap-Up](Week%2017/overview.md)**
+        - Placeholder for API Design & Integration
+        - Placeholder for Event-Driven Architecture
+        - Placeholder Foundational AI Development/Prompt Engineering
     - **[Peer Reviews](#peer-reviews)**
     - **[Progress Tracking](#progress-tracking)**
     - **[Learning Objectives](#learning-objectives)**
