@@ -8,6 +8,8 @@ CHANGE EVERY WEEK TO INCLUDE SOME SORT OF PRACTICE WITH AI TOOLING
 
 GET EVERYONE ACCESS TO EITHER CURSOR OR GITHUB COPILOT
 
+NO ONE CAN USE THE GIT UI, BASH INSTEAD :) 
+
 - **[Learn & Code Curriculum for In Time Tec](#learn--code-curriculum-for-in-time-tec)**
     - **[Course Duration](#course-duration)**
     - **[Project Selection](#project-selection)**
@@ -21,18 +23,18 @@ GET EVERYONE ACCESS TO EITHER CURSOR OR GITHUB COPILOT
         - **[Week 6: Objects & Data Structures](Week%2006/overview.md)** (Change to be 2 weeks)
         - **[Week 7: Error Handling](Week%2007/overview.md)** (Change to be 2 weeks)
         - **[Week 8: Boundaries & Integrations](Week%2008/overview.md)**
-        - **[Week 9: SOLID Principles](Week%2009/overview.md)** (Change to be 3 weeks)
+        - **[Week 9: SOLID Principles](Week%2009/overview.md)** (Change to be 4 weeks)
         - **[Week 10: Unit Tests & Test-Driven Development](Week%2010/overview.md)**
         - **[Week 11: Design Patterns](Week%2011/overview.md)** (Change to be 2 weeks)
         - **[Week 12: Emergent Design](Week%2012/overview.md)** (Remove)
         - **[Week 13: Concurrency & Performance](Week%2013/overview.md)**
-        - **[Week 14: GIT](Week%2014/overview.md)**
-        - **[Week 15: Refactoring & Code Smells](Week%2015/overview.md)** 
+        - **[Week 14: GIT](Week%2014/overview.md)** (Wish we could have gone more in depth, more practice, newer devs its a bit daunting, maybe 2 weeks, maybe one of the first topics) 
+        - **[Week 15: Refactoring & Code Smells](Week%2015/overview.md)** (Felt like a lot of reading, maybe spread it out, have a learning test so they can identify different code smells, discuss what people show and help them identify)
         - **[Week 16: Documentation & Communication](Week%2016/overview.md)** 
         - **[Week 17: Final Project Presentation & Course Wrap-Up](Week%2017/overview.md)**
-        - Placeholder for API Design & Integration
-        - Placeholder for Event-Driven Architecture
-        - Placeholder Foundational AI Development/Prompt Engineering
+        - Placeholder for API Design & Integration (Right after SOLID right before Unit tests )
+        - Placeholder for Event-Driven Architecture (Have this go after design patterns) 
+        - Placeholder Foundational AI Development/Prompt Engineering (Let's have this at the start of the course outline)
     - **[Peer Reviews](#peer-reviews)**
     - **[Progress Tracking](#progress-tracking)**
     - **[Learning Objectives](#learning-objectives)**
