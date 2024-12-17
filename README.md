@@ -4,8 +4,6 @@ Welcome to Learn & Code, a comprehensive internal course designed to help first-
 
 ## **Table of Contents**
 
-CHANGE EVERY WEEK TO INCLUDE SOME SORT OF PRACTICE WITH AI TOOLING
-
 GET EVERYONE ACCESS TO EITHER CURSOR OR GITHUB COPILOT
 
 NO ONE CAN USE THE GIT UI, BASH INSTEAD :) 
@@ -16,17 +14,17 @@ NO ONE CAN USE THE GIT UI, BASH INSTEAD :)
     - **[Mentorship](#mentorship)**
     - **Course Outline**
         - **[Week 1: Introduction to In Time Tec's Quality Manifesto & Clean Code Principles by Bob Martin](Week%2001/overview.md)**
-        - **[Week 2: Meaningful Names](Week%2002/overview.md)**
-        - **[Week 3: Functions](Week%2003/overview.md)**
-        - **[Week 4: Code Review](Week%2004/overview.md)**
-        - **[Week 5: Classes & Systems](Week%2005/overview.md)** (Change to be 2 weeks)
-        - **[Week 6: Objects & Data Structures](Week%2006/overview.md)** (Change to be 2 weeks)
-        - **[Week 7: Error Handling](Week%2007/overview.md)** (Change to be 2 weeks)
-        - **[Week 8: Boundaries & Integrations](Week%2008/overview.md)**
-        - **[Week 9: SOLID Principles](Week%2009/overview.md)** (Change to be 4 weeks)
-        - **[Week 10: Unit Tests & Test-Driven Development](Week%2010/overview.md)**
-        - **[Week 11: Design Patterns](Week%2011/overview.md)** (Change to be 2 weeks)
-        - **[Week 12: Emergent Design](Week%2012/overview.md)** (Remove)
+        - **[Week 2: Foundational AI Development/Prompt Engineering for Developers](Week%2002/overview.md)**
+        - **[Week 3: Meaningful Names](Week%2003/overview.md)**
+        - **[Week 4: Functions](Week%2004/overview.md)**
+        - **[Week 5: Code Review](Week%2005/overview.md)**
+        - **[Week 6: Classes & Systems](Week%2006/overview.md)** (Change to be 2 weeks)
+        - **[Week 7: Objects & Data Structures](Week%2007/overview.md)** (Change to be 2 weeks)
+        - **[Week 8: Error Handling](Week%2008/overview.md)** (Change to be 2 weeks)
+        - **[Week 9: Boundaries & Integrations](Week%2009/overview.md)**
+        - **[Week 10: SOLID Principles](Week%2010/overview.md)** (Change to be 4 weeks)
+        - **[Week 11: Unit Tests & Test-Driven Development](Week%2011/overview.md)**
+        - **[Week 12: Design Patterns](Week%2012/overview.md)** (Change to be 2 weeks)
         - **[Week 13: Concurrency & Performance](Week%2013/overview.md)**
         - **[Week 14: GIT](Week%2014/overview.md)** (Wish we could have gone more in depth, more practice, newer devs its a bit daunting, maybe 2 weeks, maybe one of the first topics) 
         - **[Week 15: Refactoring & Code Smells](Week%2015/overview.md)** (Felt like a lot of reading, maybe spread it out, have a learning test so they can identify different code smells, discuss what people show and help them identify)

@@ -1,145 +1,95 @@
-# **Week 05: Classes & Systems - Examples**
+# **Week 5: Code Review - Example**
 
-This README provides examples related to organizing classes and systems with a focus on modularity and maintainability. These examples demonstrate how applying principles learned from Clean Code and other resources can result in improvements to your codebase.
+This README showcases an example of a code review process with a focus on improving code quality and maintainability. The purpose of this example is to demonstrate the positive impact of code review and implementing feedback on software quality and technical excellence.
 
 ## **Table of Contents**
 
-- **[Example 1: Improving Class Organization](#example-1-improving-class-organization)**
-- **[Example 2: Separation of Concerns in System Design](#example-2-separation-of-concerns-in-system-design)**
-- **[Example 3: Dependency Management](#example-3-dependency-management)**
+- **[Before Code Review](#before-code-review)**
+- **[Feedback from Code Review](#feedback-from-code-review)**
+- **[After Implementing Feedback](#after-implementing-feedback)**
+- **[Code Review Impact](#code-review-impact)**
 
-## **Example 1: Improving Class Organization**
-
-Before:
-
-```cs
-public class UserManager
-{
-    public void CreateUser(string name, string email)
-    {
-        // User creation logic
-    }
-
-    public User GetUserByEmail(string email)
-    {
-        // Retrieving user by email logic
-    }
-
-    public void SendEmail(string email, string subject, string body)
-    {
-        // Sending email logic
-    }
-}
-
-```
-
-After refactoring:
+## **Before Code Review**
 
 ```cs
-public class UserCreator
+// Sample code before code review
+using System;
+using System.Collections.Generic;
+
+public class DataProcessor
 {
-    public void CreateUser(string name, string email)
+    public void ProcessData(List<int> input)
     {
-        // User creation logic
-    }
-}
+        List<int> p1 = new List<int>();
+        List<int> p2 = new List<int>();
 
-public class UserRepository
-{
-    public User GetUserByEmail(string email)
-    {
-        // Retrieving user by email logic
-    }
-}
-
-public class EmailSender
-{
-    public void SendEmail(string email, string subject, string body)
-    {
-        // Sending email logic
-    }
-}
-
-```
-
-**Explanation:**
-
-In the initial example, the **`UserManager`** class has multiple responsibilities: creating users, retrieving users, and sending emails. After refactoring, the responsibilities are separated into three classes: **`UserCreator`**, **`UserRepository`**, and **`EmailSender`**. This separation adheres to the Single Responsibility Principle and results in more maintainable code.
-
-## **Example 2: Separation of Concerns in System Design**
-
-Before:
-
-```lua
-|---------------------|
-|    Web Application  |
-|---------------------|
-
-```
-
-After refactoring:
-
-```lua
-|------------------|    |--------------------|    |---------------------|
-|  Web Application |<-->|  Business Services |<-->|  Data Access Layer  |
-|------------------|    |--------------------|    |---------------------|
-
-```
-
-**Explanation:**
-
-In the initial example, the web application handles all aspects of the system, including presentation, business logic, and data access. After refactoring, the system is divided into three separate layers: the web application (presentation layer), the business services (business logic layer), and the data access layer. This separation of concerns leads to better modularity, making it easier to maintain and evolve the system.
-
-## **Example 3: Dependency Management**
-
-Before:
-
-```cs
-public class OrderProcessor
-{
-    private OrderValidator _orderValidator = new OrderValidator();
-    private OrderRepository _orderRepository = new OrderRepository();
-
-    public void ProcessOrder(Order order)
-    {
-        if (_orderValidator.IsValid(order))
+        for (int i = 0; i < input.Count; i++)
         {
-            _orderRepository.Save(order);
+            if (input[i] % 2 == 0)
+            {
+                p1.Add(input[i]);
+            }
+            else
+            {
+                p2.Add(input[i]);
+            }
         }
     }
 }
 
 ```
 
-After refactoring:
+## **Feedback from Code Review**
+
+1. Rename **`ProcessData()`** to a more descriptive name.
+2. Rename variables **`p1`** and **`p2`** to provide more context.
+3. Consider separating the logic for filtering even and odd numbers into separate methods.
+4. Consider returning the results instead of modifying the data in place.
+
+## **After Implementing Feedback**
 
 ```cs
-public class OrderProcessor
-{
-    private readonly IOrderValidator _orderValidator;
-    private readonly IOrderRepository _orderRepository;
+// Sample code after implementing feedback from code review
+using System;
+using System.Collections.Generic;
 
-    public OrderProcessor(IOrderValidator orderValidator, IOrderRepository orderRepository)
+public class DataProcessor
+{
+    public (List<int>, List<int>) SeparateEvenAndOddNumbers(List<int> input)
     {
-        _orderValidator = orderValidator;
-        _orderRepository = orderRepository;
+        List<int> evenNumbers = new List<int>();
+        List<int> oddNumbers = new List<int>();
+
+        for (int i = 0; i < input.Count; i++)
+        {
+            if (IsEven(input[i]))
+            {
+                evenNumbers.Add(input[i]);
+            }
+            else
+            {
+                oddNumbers.Add(input[i]);
+            }
+        }
+
+        return (evenNumbers, oddNumbers);
     }
 
-    public void ProcessOrder(Order order)
+    private bool IsEven(int number)
     {
-        if (_orderValidator.IsValid(order))
-        {
-            _orderRepository.Save(order);
-        }
+        return number % 2 == 0;
     }
 }
 
 ```
 
-**Explanation:**
+## **Code Review Impact**
 
-In the initial example, the **`OrderProcessor`** class directly creates instances of **`OrderValidator`** and **`OrderRepository`**, creating tight coupling between the classes. This makes it difficult to test and maintain the code, as any changes to the validator or repository classes would require modifications to the **`OrderProcessor`** class.
+The code review process and the subsequent implementation of feedback have led to the following improvements in the code:
 
-To address this issue, the code is refactored to use dependency injection. Instead of directly creating instances of the **`OrderValidator`** and **`OrderRepository`** classes, the **`OrderProcessor`** class takes in instances of **`IOrderValidator`** and **`IOrderRepository`** interfaces through the constructor. This allows the dependencies to be injected into the class, making it easier to test and maintain.
+1. The **`ProcessData()`** method has been renamed to **`SeparateEvenAndOddNumbers()`** for better clarity on its purpose.
+2. Variables **`p1`** and **`p2`** have been renamed to **`evenNumbers`** and **`oddNumbers`** to provide more context.
+3. The logic for checking even numbers has been moved to a separate method named **`IsEven()`**, making the code more modular and easier to understand.
+4. The method **`SeparateEvenAndOddNumbers()`** now returns the separated even and odd numbers as a tuple, providing a clearer and more functional approach to handling data.
 
-By using interfaces, the **`OrderProcessor`** class is decoupled from specific implementations of the **`OrderValidator`** and **`OrderRepository`** classes, and can work with any class that implements the required interfaces. This makes the code more flexible and extensible, and better aligns with In Time Tec's focus on modular, maintainable code and the Quality Manifesto's emphasis on technical excellence.
+These changes have made the code more readable, maintainable, and adherent to best practices, showcasing the importance of code review in ensuring high-quality software.

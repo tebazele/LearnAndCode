@@ -1,6 +1,6 @@
-# **Week 12: Emergent Design**
+# **Week 12: Design Patterns**
 
-This week, we will explore the concept of emergent design and how it relates to In Time Tec's approach to agile development and continuous improvement.
+This week, we will explore various design patterns and their applications in software development, focusing on how these concepts align with In Time Tec's emphasis on technical excellence and the Quality Manifesto's focus on well-structured code.
 
 ## **Table of Contents**
 
@@ -15,33 +15,39 @@ This week, we will explore the concept of emergent design and how it relates to 
 
 By the end of this week, you should be able to:
 
-- Understand the concept of emergent design
-- Apply the principles of emergent design to your project
-- Identify opportunities for iterative improvements in your project
-- Discuss the relationship between emergent design, agile development, and continuous improvement
+- Understand the purpose and benefits of design patterns in software development
+- Identify and differentiate between various design patterns
+- Apply appropriate design patterns to your project to improve code quality and maintainability
+- Discuss the relationship between design patterns and the Quality Manifesto's emphasis on well-structured code
 
 ## **Reading Assignment**
 
-- Read Chapter 12 of "Clean Code" by Robert C. Martin
+- Go through the articles provided in the resources section below.
 
 ## **Resources**
 
-- **[Clean Code Chapter 12: Emergence](https://medium.com/the-command-line/clean-code-chapter-12-emergence-bc4a23105a26)**
-- **[Emergent Design with Clean Code](https://medium.com/codex/emergent-design-with-clean-code-2116cec8edf1)**
+- **[Patterns.dev](https://www.patterns.dev/posts)**
+- **[Refactoring Guru: Design Patterns](https://refactoring.guru/design-patterns)**
+- **[Sourcemaking: Design Patterns](https://sourcemaking.com/design_patterns)**
+- **[Tutorialspoint Design Patterns Overview](https://www.tutorialspoint.com/design_pattern/design_pattern_overview.htm)**
+- **[YouTube: 10 Design Patterns Explained in 10 Minutes](https://www.youtube.com/watch?v=tv-_1er1mWI)**
 
 ## **Weekly Assignment**
 
-1. Apply the principles of emergent design to your project, identifying opportunities for iterative improvements.
-2. Review your progress with your mentor during your weekly meeting.
+1. Go through the resources above and choose at least 3 design patterns that peak your interest.
+2. Write about your thoughts about those patterns and where they might be used. 
+3. Document the design patterns you liked and disliked, the reasons for choosing them, and the thoughts your wrote down in a brief report.
+4. Be prepared to share your experiences with the design patterns you choose in the meeting for this week.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with a description of the changes you made to your project's classes and system architecture, as well as the reasons for those changes. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-12
+- Submit a README file to the submissions folder for your cohort. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-10
 
 ## **Discussion Topics**
 
 During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Share examples of how you applied the principles of emergent design in your project.
-- Discuss the opportunities for iterative improvements you identified and the actions you took.
-- Talk about the relationship between emergent design, agile development, and continuous improvement in the context of your project.
+- Share the design patterns you applied in your project and the reasons for choosing them.
+- Discuss the impact of implementing design patterns on code quality and maintainability.
+- Share challenges you faced while implementing design patterns and how you overcame them.
+- Discuss the relationship between design patterns and the Quality Manifesto's emphasis on well-structured code.

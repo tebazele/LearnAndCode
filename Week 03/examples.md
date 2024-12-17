@@ -1,6 +1,6 @@
-# **Week 3: Functions - Refactoring Example**
+# **Week 3: Meaningful Names - Refactoring Example**
 
-This README showcases an example of refactoring code with a focus on improving function names and structure. The purpose of this example is to demonstrate the positive impact of well-named and well-structured functions on code readability and maintainability.
+This README showcases an example of refactoring code with a focus on improving meaningful names. The purpose of this example is to demonstrate the positive impact of clear and descriptive naming conventions on code readability and maintainability.
 
 ## **Table of Contents**
 
@@ -11,21 +11,23 @@ This README showcases an example of refactoring code with a focus on improving f
 ## **Before Refactoring**
 
 ```cs
-// Sample code with poor function names and structure
+// Sample code with poor naming conventions
 using System;
 
-public class Operations
+public class Calculator
 {
-    public static int Op(int a, int b, string c)
+    public static double Calc(double a, double b, string op)
     {
-        if (c == "add") return a + b;
-        if (c == "multiply") return a * b;
-        return -1;
+        if (op == "add") return a + b;
+        else if (op == "sub") return a - b;
+        else if (op == "mul") return a * b;
+        else if (op == "div") return a / b;
+        else return double.NaN;
     }
 
     public static void Main(string[] args)
     {
-        int result = Op(3, 5, "add");
+        double result = Calc(3, 5, "add");
         Console.WriteLine(result);
     }
 }
@@ -35,24 +37,23 @@ public class Operations
 ## **After Refactoring**
 
 ```cs
-// Refactored code with improved function names and structure
+// Refactored code with improved naming conventions
 using System;
 
-public class Operations
+public class Calculator
 {
-    public static int Add(int firstNumber, int secondNumber)
+    public static double PerformOperation(double firstNumber, double secondNumber, string operation)
     {
-        return firstNumber + secondNumber;
-    }
-
-    public static int Multiply(int firstNumber, int secondNumber)
-    {
-        return firstNumber * secondNumber;
+        if (operation == "add") return firstNumber + secondNumber;
+        else if (operation == "subtract") return firstNumber - secondNumber;
+        else if (operation == "multiply") return firstNumber * secondNumber;
+        else if (operation == "divide") return firstNumber / secondNumber;
+        else return double.NaN;
     }
 
     public static void Main(string[] args)
     {
-        int result = Add(3, 5);
+        double result = PerformOperation(3, 5, "add");
         Console.WriteLine(result);
     }
 }
@@ -61,9 +62,10 @@ public class Operations
 
 ## **Refactoring Explanation**
 
-In this refactoring example, we made the following changes to improve the function names and structure:
+In this refactoring example, we made the following changes to improve the meaningful names in the code:
 
-1. Renamed the function **`Op()`** to two separate functions, **`Add()`** and **`Multiply()`**. This change makes the code more readable and maintainable by providing clearer context and reducing ambiguity in the function's purpose.
-2. Removed the **`string c`** parameter from the original **`Op()`** function and split its functionality into the two new functions. This change simplifies the function signatures and makes the code more modular and easier to understand.
+1. Renamed the function **`Calc()`** to **`PerformOperation()`**. The new name provides a clearer description of the function's purpose.
+2. Renamed the parameters **`a`**, **`b`**, and **`op`** to **`firstNumber`**, **`secondNumber`**, and **`operation`**, respectively. This makes it easier to understand the purpose of each parameter without having to read the entire function.
+3. Changed the operation strings from abbreviated forms (e.g., "sub") to full words (e.g., "subtract"). This enhances readability and reduces the chance of confusion.
 
-These changes make the code more readable and maintainable by providing clearer context and reducing ambiguity in the function's purpose and structure.
+These changes make the code more readable and maintainable by providing clearer context and reducing ambiguity.

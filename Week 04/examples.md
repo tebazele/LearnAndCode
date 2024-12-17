@@ -1,95 +1,69 @@
-# **Week 4: Code Review - Example**
+# **Week 4: Functions - Refactoring Example**
 
-This README showcases an example of a code review process with a focus on improving code quality and maintainability. The purpose of this example is to demonstrate the positive impact of code review and implementing feedback on software quality and technical excellence.
+This README showcases an example of refactoring code with a focus on improving function names and structure. The purpose of this example is to demonstrate the positive impact of well-named and well-structured functions on code readability and maintainability.
 
 ## **Table of Contents**
 
-- **[Before Code Review](#before-code-review)**
-- **[Feedback from Code Review](#feedback-from-code-review)**
-- **[After Implementing Feedback](#after-implementing-feedback)**
-- **[Code Review Impact](#code-review-impact)**
+- **[Before Refactoring](#before-refactoring)**
+- **[After Refactoring](#after-refactoring)**
+- **[Refactoring Explanation](#refactoring-explanation)**
 
-## **Before Code Review**
+## **Before Refactoring**
 
 ```cs
-// Sample code before code review
+// Sample code with poor function names and structure
 using System;
-using System.Collections.Generic;
 
-public class DataProcessor
+public class Operations
 {
-    public void ProcessData(List<int> input)
+    public static int Op(int a, int b, string c)
     {
-        List<int> p1 = new List<int>();
-        List<int> p2 = new List<int>();
+        if (c == "add") return a + b;
+        if (c == "multiply") return a * b;
+        return -1;
+    }
 
-        for (int i = 0; i < input.Count; i++)
-        {
-            if (input[i] % 2 == 0)
-            {
-                p1.Add(input[i]);
-            }
-            else
-            {
-                p2.Add(input[i]);
-            }
-        }
+    public static void Main(string[] args)
+    {
+        int result = Op(3, 5, "add");
+        Console.WriteLine(result);
     }
 }
 
 ```
 
-## **Feedback from Code Review**
-
-1. Rename **`ProcessData()`** to a more descriptive name.
-2. Rename variables **`p1`** and **`p2`** to provide more context.
-3. Consider separating the logic for filtering even and odd numbers into separate methods.
-4. Consider returning the results instead of modifying the data in place.
-
-## **After Implementing Feedback**
+## **After Refactoring**
 
 ```cs
-// Sample code after implementing feedback from code review
+// Refactored code with improved function names and structure
 using System;
-using System.Collections.Generic;
 
-public class DataProcessor
+public class Operations
 {
-    public (List<int>, List<int>) SeparateEvenAndOddNumbers(List<int> input)
+    public static int Add(int firstNumber, int secondNumber)
     {
-        List<int> evenNumbers = new List<int>();
-        List<int> oddNumbers = new List<int>();
-
-        for (int i = 0; i < input.Count; i++)
-        {
-            if (IsEven(input[i]))
-            {
-                evenNumbers.Add(input[i]);
-            }
-            else
-            {
-                oddNumbers.Add(input[i]);
-            }
-        }
-
-        return (evenNumbers, oddNumbers);
+        return firstNumber + secondNumber;
     }
 
-    private bool IsEven(int number)
+    public static int Multiply(int firstNumber, int secondNumber)
     {
-        return number % 2 == 0;
+        return firstNumber * secondNumber;
+    }
+
+    public static void Main(string[] args)
+    {
+        int result = Add(3, 5);
+        Console.WriteLine(result);
     }
 }
 
 ```
 
-## **Code Review Impact**
+## **Refactoring Explanation**
 
-The code review process and the subsequent implementation of feedback have led to the following improvements in the code:
+In this refactoring example, we made the following changes to improve the function names and structure:
 
-1. The **`ProcessData()`** method has been renamed to **`SeparateEvenAndOddNumbers()`** for better clarity on its purpose.
-2. Variables **`p1`** and **`p2`** have been renamed to **`evenNumbers`** and **`oddNumbers`** to provide more context.
-3. The logic for checking even numbers has been moved to a separate method named **`IsEven()`**, making the code more modular and easier to understand.
-4. The method **`SeparateEvenAndOddNumbers()`** now returns the separated even and odd numbers as a tuple, providing a clearer and more functional approach to handling data.
+1. Renamed the function **`Op()`** to two separate functions, **`Add()`** and **`Multiply()`**. This change makes the code more readable and maintainable by providing clearer context and reducing ambiguity in the function's purpose.
+2. Removed the **`string c`** parameter from the original **`Op()`** function and split its functionality into the two new functions. This change simplifies the function signatures and makes the code more modular and easier to understand.
 
-These changes have made the code more readable, maintainable, and adherent to best practices, showcasing the importance of code review in ensuring high-quality software.
+These changes make the code more readable and maintainable by providing clearer context and reducing ambiguity in the function's purpose and structure.
