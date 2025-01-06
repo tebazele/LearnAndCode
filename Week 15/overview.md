@@ -1,6 +1,6 @@
-# **Week 15: Code Smells & Heuristics**
+# **Week 15: Unit Tests & Test-Driven Development**
 
-This week, we will focus on refactoring techniques and how to identify code smells, connecting these concepts to In Time Tec's commitment to continuous improvement and the Quality Manifesto's emphasis on technical excellence.
+This week, we will explore the importance of unit testing and test-driven development, relating these practices to In Time Tec's focus on automated testing and the test automation pyramid.
 
 ## **Table of Contents**
 
@@ -15,22 +15,38 @@ This week, we will focus on refactoring techniques and how to identify code smel
 
 By the end of this week, you should be able to:
 
-- Understand the concept of code smells and heuristics
-- Identify code smells in your project
-- Apply refactoring techniques to address code smells
-- Discuss the benefits of addressing code smells in the context of continuous improvement and technical excellence
+- Understand the importance of unit testing in ensuring high-quality software
+- Write unit tests for your project using a test framework
+- Apply the principles of test-driven development (TDD) to implement a new feature
+- Discuss the relationship between unit tests, TDD, and the test automation pyramid
 
 ## **Reading Assignment**
 
-- Read Chapter 17 of "Clean Code" by Robert C. Martin
+- Read Clean Code: Chapter 9, "Unit Tests" by Robert C. Martin.
 
 ## **Resources**
 
-- **[Clean Code Smells And Heuristics](https://medium.com/@mut_e/clean-code-smells-and-heuristics-9080d9ab67c1)**
-- **[Refactoring Guru: Code Smells](https://refactoring.guru/refactoring/smells)**
-- **[YouTube: Why Code with Code Smells is Harder to Understand](https://www.youtube.com/watch?v=gkjbWKp4VgM)**
-- **[YouTube: Code Refactoring: Learn Code Smells And Level Up Your Game!](https://www.youtube.com/watch?v=D4auWwMsEnY)**
+- **[The Art of Writing Beautiful Unit Tests](https://levelup.gitconnected.com/4-rules-for-clean-expressive-and-reliable-unit-tests-d88d5db82b7c)**
+- **[Clean Code Tip: F.I.R.S.T. acronym for better unit tests](https://code4it.dev/cleancodetips/f-i-r-s-t-unit-tests/)**
+- **[What is Test Driven Development (TDD)?](https://www.guru99.com/test-driven-development.html)**
+- **[YouTube: Test Driven Development | Crash Course](https://www.youtube.com/watch?v=z6gOPonp2t0)**
 
 ## **Weekly Assignment**
 
-Identify code smells in your project that you would like to present on and be prepared to talk for 3-5 minutes about what type of code smell it is that you identified, what you would do to change it, why you might not want to change it but it is still a code smell, or anything else you would like to share about it. The goal here is to work on identifying code smells in our projects and then sharing those findings with each other as a group.
+1. Write unit tests for your project, ensuring comprehensive coverage of the most critical components.
+2. Implement a new feature in your project using test-driven development (TDD).
+3. Document the unit tests you wrote and the TDD process you followed in a brief report.
+4. Be prepared to share your experiences with unit testing and TDD during your weekly meeting with your mentor and peers.
+
+## **Submission Guidelines**
+
+- Submit a README file to the submissions folder for your cohort with examples of the unit tests you wrote and a summary of the TDD process you followed. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - dallen-pyrah-week-9
+
+## **Discussion Topics**
+
+During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
+
+- Share your experiences with writing unit tests for your project.
+- Discuss the impact of unit testing on code quality and maintainability.
+- Share the TDD process you followed while implementing a new feature and the challenges you faced.
+- Discuss the relationship between unit tests, TDD, and the test automation pyramid.

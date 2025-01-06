@@ -1,8 +1,9 @@
 // Bad Example of Dependency Inversion
 
-/* Here, the Logger class directly depends on the concrete implementation ConsoleLogger
-   if you want to change the logging mechanism in the future, you'd have to modify the MessageLogger class, which violates the Open/Closed Principle (another SOLID principle)
+/* In this bad example, MessageLogger directly depends on ConsoleLogger.
+   This tightly couples MessageLogger to ConsoleLogger, making it hard to change the logging mechanism without modifying MessageLogger.
 */
+
 class ConsoleLogger {
     log(message: string): void {
         console.log(message);
@@ -21,19 +22,22 @@ class MessageLogger {
     }
 }
 
-// We'll define an interface for logging, and the MessageLogger class will depend on this abstraction rather than a concrete implementation.
+// Improved Example using Dependency Inversion Principle
+
+/* Here, we introduce an ILogger interface and make ImprovedMessageLogger depend on this abstraction.
+   This allows us to easily swap different logging implementations without modifying ImprovedMessageLogger.
+*/
+
 interface ILogger {
     log(message: string): void;
 }
 
-// Console logger implementation
-class ConsoleLogger1 implements ILogger {
+class ConsoleLogger implements ILogger {
     log(message: string): void {
         console.log(message);
     }
 }
 
-// API logger implementation
 class ApiLogger implements ILogger {
     log(message: string): void {
         // Simulating an API call
@@ -48,7 +52,7 @@ class KafkaLogger implements ILogger {
     }
 }
 
-class MessageLogger1 {
+class ImprovedMessageLogger {
     private logger: ILogger;
 
     constructor(logger: ILogger) {
@@ -60,9 +64,12 @@ class MessageLogger1 {
     }
 }
 
-// Now, when creating an instance of MessageLogger, you can decide which logging mechanism to use
-const consoleLogger = new MessageLogger(new ConsoleLogger());
-consoleLogger.logMessage("This logs to the console!");
+// Usage examples
+const consoleLoggerInstance = new ImprovedMessageLogger(new ConsoleLogger());
+consoleLoggerInstance.logMessage("This logs to the console!");
 
-const apiLogger = new MessageLogger(new ApiLogger());
-apiLogger.logMessage("This sends the message to an API!");
+const apiLoggerInstance = new ImprovedMessageLogger(new ApiLogger());
+apiLoggerInstance.logMessage("This sends the message to an API!");
+
+const kafkaLoggerInstance = new ImprovedMessageLogger(new KafkaLogger());
+kafkaLoggerInstance.logMessage("This sends the message to Kafka!");

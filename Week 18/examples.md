@@ -1,4 +1,4 @@
-# **Week 14: GIT - Examples**
+# **Week 18: GIT - Examples**
 
 In this section, we provide examples of common Git tasks that you will encounter while working on your project.
 

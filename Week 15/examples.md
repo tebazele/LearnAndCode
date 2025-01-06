@@ -1,206 +1,154 @@
-# **Week 15: Code Smells & Heuristics - Examples**
+# **Week 15: Unit Tests & Test-Driven Development - Example**
 
-This README showcases examples of common code smells and how to refactor them, demonstrating the importance of addressing these issues to maintain code quality and adhere to In Time Tec's commitment to continuous improvement and technical excellence.
+This README showcases examples of unit tests and test-driven development (TDD) to demonstrate the importance of these practices in creating high-quality, maintainable software.
 
 ## **Table of Contents**
 
-1. **[Long Method](#long-method)**
-2. **[Large Class](#large-class)**
-3. **[Duplicated Code](#duplicated-code)**
+- **[Before Unit Tests & TDD](#before-unit-tests--tdd)**
+- **[Writing Unit Tests](#writing-unit-tests)**
+- **[Test-Driven Development](#test-driven-development)**
+- **[After Unit Tests & TDD](#after-unit-tests--tdd)**
+- **[Impact of Unit Tests & TDD](#impact-of-unit-tests--tdd)**
 
-## **Long Method**
-
-### **Code Smell**
-
-A method is too long, making it difficult to understand, maintain, and modify.
+## **Before Unit Tests & TDD**
 
 ```cs
-public void ProcessOrder(Order order)
+public class Calculator
 {
-    // Validate order
-    if (order == null || order.Items.Count == 0)
+    public int Add(int a, int b)
     {
-        throw new ArgumentException("Invalid order");
+        return a + b;
     }
 
-    // Calculate total price
-    decimal totalPrice = 0;
-    foreach (var item in order.Items)
+    public int Subtract(int a, int b)
     {
-        totalPrice += item.Price * item.Quantity;
+        return a - b;
     }
 
-    // Apply discount
-    if (order.Customer.IsPreferred)
+    public int Multiply(int a, int b)
     {
-        totalPrice *= 0.9m;
+        return a * b;
     }
 
-    // Create invoice
-    var invoice = new Invoice(order.Customer, totalPrice);
-
-    // Save invoice to database
-    _invoiceRepository.Save(invoice);
-
-    // Send invoice by email
-    _emailService.SendInvoice(invoice);
+    public int Divide(int a, int b)
+    {
+        return a / b;
+    }
 }
 
 ```
 
-### **Refactored Code**
-
-Break the long method into smaller, more focused methods.
+## **Writing Unit Tests**
 
 ```cs
-public void ProcessOrder(Order order)
+[TestFixture]
+public class CalculatorTests
 {
-    ValidateOrder(order);
-    decimal totalPrice = CalculateTotalPrice(order);
-    totalPrice = ApplyDiscount(order, totalPrice);
-    var invoice = CreateInvoice(order, totalPrice);
-    SaveInvoice(invoice);
-    SendInvoiceByEmail(invoice);
-}
+    private Calculator calculator;
 
-private void ValidateOrder(Order order)
-{
-    if (order == null || order.Items.Count == 0)
+    [SetUp]
+    public void SetUp()
     {
-        throw new ArgumentException("Invalid order");
+        calculator = new Calculator();
+    }
+
+    [Test]
+    public void Add_WhenCalled_ReturnsSum()
+    {
+        int result = calculator.Add(1, 2);
+
+        Assert.AreEqual(3, result);
+    }
+
+    [Test]
+    public void Subtract_WhenCalled_ReturnsDifference()
+    {
+        int result = calculator.Subtract(5, 2);
+
+        Assert.AreEqual(3, result);
+    }
+
+    [Test]
+    public void Multiply_WhenCalled_ReturnsProduct()
+    {
+        int result = calculator.Multiply(3, 4);
+
+        Assert.AreEqual(12, result);
+    }
+
+    [Test]
+    public void Divide_WhenCalled_ReturnsQuotient()
+    {
+        int result = calculator.Divide(10, 2);
+
+        Assert.AreEqual(5, result);
     }
 }
-
-private decimal CalculateTotalPrice(Order order)
-{
-    decimal totalPrice = 0;
-    foreach (var item in order.Items)
-    {
-        totalPrice += item.Price * item.Quantity;
-    }
-    return totalPrice;
-}
-
-private decimal ApplyDiscount(Order order, decimal totalPrice)
-{
-    if (order.Customer.IsPreferred)
-    {
-        totalPrice *= 0.9m;
-    }
-    return totalPrice;
-}
-
-private Invoice CreateInvoice(Order order, decimal totalPrice)
-{
-    return new Invoice(order.Customer, totalPrice);
-}
-
-private void SaveInvoice(Invoice invoice)
-{
-    _invoiceRepository.Save(invoice);
-}
-
-private void SendInvoiceByEmail(Invoice invoice)
-{
-    _emailService.SendInvoice(invoice);
-}
-
 ```
 
-## **Large Class**
+## **Test-Driven Development**
 
-### **Code Smell**
-
-A class tries to do too much, making it difficult to understand, maintain, and modify.
+1. Write a failing test for the Square method:
 
 ```cs
-public class OrderProcessor
+[Test]
+public void Square_WhenCalled_ReturnsSquare()
 {
-    public void ProcessOrder(Order order) { /* ... */ }
-    public decimal CalculateTotalPrice(Order order) { /* ... */ }
-    public decimal ApplyDiscount(Order order, decimal totalPrice) { /* ... */ }
-    public Invoice CreateInvoice(Order order, decimal totalPrice) { /* ... */ }
-    public void SaveInvoice(Invoice invoice) { /* ... */ }
-    public void SendInvoiceByEmail(Invoice invoice) { /* ... */ }
-    public void ValidateCustomer(Customer customer) { /* ... */ }
-    public void NotifyCustomer(Customer customer) { /* ... */ }
-    public void UpdateCustomerStatus(Customer customer) { /* ... */ }
-}
+    int result = calculator.Square(4);
 
+    Assert.AreEqual(16, result);
+}
 ```
 
-### **Refactored Code**
-
-Split the large class into smaller, more focused classes.
+1. Implement the Square method in the Calculator class to make the test pass:
 
 ```cs
-public class OrderProcessor
+public int Square(int a)
 {
-    private readonly InvoiceService _invoiceService;
-    private readonly CustomerService _customerService;
+    return a * a;
+}
+```
 
-    public OrderProcessor(InvoiceService invoiceService, CustomerService customerService)
+## **After Unit Tests & TDD**
+
+```cs
+public class Calculator
+{
+    public int Add(int a, int b)
     {
-        _invoiceService = invoiceService;
-        _customerService = customerService;
+        return a + b;
     }
 
-    public void ProcessOrder(Order order)
+    public int Subtract(int a, int b)
     {
-        _invoiceService.ProcessInvoice(order);
-        _customerService.HandleCustomer(order.Customer);
+        return a - b;
+    }
+
+    public int Multiply(int a, int b)
+    {
+        return a * b;
+    }
+
+    public int Divide(int a, int b)
+    {
+        return a / b;
+    }
+
+    public int Square(int a)
+    {
+        return a * a;
     }
 }
-
-public class InvoiceService
-{
-    public void ProcessInvoice(Order order) { /* ... */ }
-    public decimal CalculateTotalPrice(Order order) { /* ... */ }
-    public decimal ApplyDiscount(Order order, decimal totalPrice) { /* ... */ }
-    public Invoice CreateInvoice(Order order, decimal totalPrice) { /* ... */ }
-    public void SaveInvoice(Invoice invoice) { /* ... */ }
-    public void SendInvoiceByEmail(Invoice invoice) { /* ... */ }
-}
-
-public class CustomerService
-{
-    public void ValidateCustomer(Customer customer) { /* ... */ }
-    public void NotifyCustomer(Customer customer) { /* ... */ }
-    public void UpdateCustomerStatus(Customer customer) { /* ... */ }
-}
-
 ```
 
-## **Duplicated Code**
+## **Impact of Unit Tests & TDD**
 
-### **Code Smell**
+The introduction of unit tests and the use of TDD have led to the following improvements in the code:
 
-Code is duplicated in multiple places, making it difficult to maintain and modify.
+- The unit tests ensure that the Calculator class's methods are working correctly, increasing confidence in the code's functionality.
+- The test suite makes it easier to identify and fix bugs, as any changes that introduce issues will cause the tests to fail.
+- Unit tests serve as documentation, providing examples of how to use the Calculator class's methods.
+- The test-driven development process ensures that the new Square method is implemented correctly from the start, as it was guided by a test case.
+- The presence of unit tests encourages a modular design that facilitates easier testing and maintenance of the code.
 
-```cs
-public decimal CalculatePriceForProductA(int quantity)
-{
-    decimal basePrice = 100;
-    decimal discount = 0.1m;
-    return basePrice * quantity * (1 - discount);
-}
-
-public decimal CalculatePriceForProductB(int quantity)
-{
-    decimal basePrice = 200;
-    decimal discount = 0.1m;
-    return basePrice * quantity * (1 - discount);
-}
-
-```
-
-### **Refactored Code**
-
-Extract the duplicated code into a reusable method.
-
-```cs
-public decimal CalculatePrice(decimal basePrice, int quantity, decimal discount)
-{
-    return basePrice * quantity * (1 - discount);
-}
-```
+These changes have made the code more reliable, maintainable, and robust, showcasing the importance of unit tests and test-driven development in ensuring high-quality software.

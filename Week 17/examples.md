@@ -1,4 +1,4 @@
-# **Week 13: Concurrency & Performance - Examples**
+# **Week 17: Concurrency & Performance - Examples**
 
 This README provides examples related to concurrent programming and performance optimization, demonstrating how applying the principles learned from Clean Code and other resources can result in improvements to your codebase.
 
