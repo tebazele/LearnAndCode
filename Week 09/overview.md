@@ -1,6 +1,6 @@
-# **Week 9: SOLID Principles & Technical Excellence**
+# **Week 09: Boundaries & Integrations**
 
-This week, we are focusing on the SOLID principles and how they contribute to writing maintainable, extensible, and testable code, aligning with In Time Tec's emphasis on technical excellence. We will also explore the relationship between the SOLID principles and the Quality Manifesto's focus on technical excellence.
+This week, we will focus on defining and managing boundaries in code, connecting this concept to In Time Tec's emphasis on continuous integration and deployment. We will learn how to create clean interfaces between components, ensuring that our applications are modular, maintainable, and easy to integrate.
 
 ## **Table of Contents**
 
@@ -15,33 +15,37 @@ This week, we are focusing on the SOLID principles and how they contribute to wr
 
 By the end of this week, you should be able to:
 
-- Understand the SOLID principles and their importance in creating maintainable, extensible, and testable code
-- Apply the SOLID principles to refactor your project code
-- Discuss the relationship between the SOLID principles and the Quality Manifesto's focus on technical excellence
+- Understand the importance of defining and managing boundaries in code
+- Apply best practices for creating clean interfaces between components
+- Identify boundaries in your project and refactor the code to improve integrations between components
+- Discuss the relationship between clean boundaries and In Time Tec's emphasis on continuous integration and deployment
+
+## **Reading Assignment**
+
+- Read Chapter 8 of Clean Code by Robert C. Martin.
 
 ## **Resources**
 
-- **[The SOLID Principles of Object-Oriented Programming Explained in Plain English](https://www.freecodecamp.org/news/solid-principles-explained-in-plain-english/)**
-- **[A Solid Guide to SOLID Principles](https://www.baeldung.com/solid-principles)**
-- **[SOLID Principles with Real-world Examples](https://medium.com/backticks-tildes/the-s-o-l-i-d-principles-in-pictures-b34ce2f1e898)**
-- **[Youtube: Learn SOLID Principles with CLEAN CODE Examples](https://www.youtube.com/watch?v=_jDNAf3CzeY)**
-- **[Why SOLID principles are still the foundation for modern software architecture](https://stackoverflow.blog/2021/11/01/why-solid-principles-are-still-the-foundation-for-modern-software-architecture/)**
+- **[Designing Software with Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)**
+- **[Reading Clean Code: Boundaries](https://medium.com/codex/reading-clean-code-week-5-boundaries-aba7fbefb861)**
+- **[Clean Architecture](https://github.com/serodriguez68/clean-architecture/blob/master/part-5-2-architecture.md)**
 
 ## **Weekly Assignment**
 
-1. Identify areas of your project where the SOLID principles can be applied and refactor the code accordingly.
-2. Discuss your changes with your mentor during your weekly meeting.
-3. Be prepared to share your progress with your peers during your weekly meeting.
+1. Review your project and identify boundaries between components.
+2. Refactor the code to improve integrations between components using best practices.
+3. Document the changes you made and their impact on your project in a brief report.
+4. Be prepared to share the changes you made and their impact on your project with your peers during your weekly meeting.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with examples of the SOLID principles you applied to your project and the changes you made. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - dallen-pyrah-week-5
+- Submit a README file to the submissions folder for your cohort with an example of the changes you made to your project and their impact. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-8
 
 ## **Discussion Topics**
 
 During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Share examples of the SOLID principles you applied to your project and the changes you made.
-- Discuss the impact of your changes on code maintainability, extensibility, and testability.
-- Share challenges you faced while implementing the SOLID principles and how you overcame them.
-- Discuss the relationship between the SOLID principles and the Quality Manifesto's emphasis on technical excellence.
+- Share examples of the boundary and integration improvements you made to your project.
+- Discuss the impact of your changes on the modularity, maintainability, and ease of integration of your application.
+- Share challenges you faced while refactoring boundaries and improving integrations and how you overcame them.
+- Discuss the relationship between clean boundaries and In Time Tec's emphasis on continuous integration and deployment.

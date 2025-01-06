@@ -1,6 +1,6 @@
-# **Week 11: Design Patterns**
+# **Week 11: Unit Tests & Test-Driven Development**
 
-This week, we will explore various design patterns and their applications in software development, focusing on how these concepts align with In Time Tec's emphasis on technical excellence and the Quality Manifesto's focus on well-structured code.
+This week, we will explore the importance of unit testing and test-driven development, relating these practices to In Time Tec's focus on automated testing and the test automation pyramid.
 
 ## **Table of Contents**
 
@@ -15,39 +15,38 @@ This week, we will explore various design patterns and their applications in sof
 
 By the end of this week, you should be able to:
 
-- Understand the purpose and benefits of design patterns in software development
-- Identify and differentiate between various design patterns
-- Apply appropriate design patterns to your project to improve code quality and maintainability
-- Discuss the relationship between design patterns and the Quality Manifesto's emphasis on well-structured code
+- Understand the importance of unit testing in ensuring high-quality software
+- Write unit tests for your project using a test framework
+- Apply the principles of test-driven development (TDD) to implement a new feature
+- Discuss the relationship between unit tests, TDD, and the test automation pyramid
 
 ## **Reading Assignment**
 
-- Go through the articles provided in the resources section below.
+- Read Clean Code: Chapter 9, "Unit Tests" by Robert C. Martin.
 
 ## **Resources**
 
-- **[Patterns.dev](https://www.patterns.dev/posts)**
-- **[Refactoring Guru: Design Patterns](https://refactoring.guru/design-patterns)**
-- **[Sourcemaking: Design Patterns](https://sourcemaking.com/design_patterns)**
-- **[Tutorialspoint Design Patterns Overview](https://www.tutorialspoint.com/design_pattern/design_pattern_overview.htm)**
-- **[YouTube: 10 Design Patterns Explained in 10 Minutes](https://www.youtube.com/watch?v=tv-_1er1mWI)**
+- **[The Art of Writing Beautiful Unit Tests](https://levelup.gitconnected.com/4-rules-for-clean-expressive-and-reliable-unit-tests-d88d5db82b7c)**
+- **[Clean Code Tip: F.I.R.S.T. acronym for better unit tests](https://code4it.dev/cleancodetips/f-i-r-s-t-unit-tests/)**
+- **[What is Test Driven Development (TDD)?](https://www.guru99.com/test-driven-development.html)**
+- **[YouTube: Test Driven Development | Crash Course](https://www.youtube.com/watch?v=z6gOPonp2t0)**
 
 ## **Weekly Assignment**
 
-1. Go through the resources above and choose at least 3 design patterns that peak your interest.
-2. Write about your thoughts about those patterns and where they might be used. 
-3. Document the design patterns you liked and disliked, the reasons for choosing them, and the thoughts your wrote down in a brief report.
-4. Be prepared to share your experiences with the design patterns you choose in the meeting for this week.
+1. Write unit tests for your project, ensuring comprehensive coverage of the most critical components.
+2. Implement a new feature in your project using test-driven development (TDD).
+3. Document the unit tests you wrote and the TDD process you followed in a brief report.
+4. Be prepared to share your experiences with unit testing and TDD during your weekly meeting with your mentor and peers.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-10
+- Submit a README file to the submissions folder for your cohort with examples of the unit tests you wrote and a summary of the TDD process you followed. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - dallen-pyrah-week-9
 
 ## **Discussion Topics**
 
 During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Share the design patterns you applied in your project and the reasons for choosing them.
-- Discuss the impact of implementing design patterns on code quality and maintainability.
-- Share challenges you faced while implementing design patterns and how you overcame them.
-- Discuss the relationship between design patterns and the Quality Manifesto's emphasis on well-structured code.
+- Share your experiences with writing unit tests for your project.
+- Discuss the impact of unit testing on code quality and maintainability.
+- Share the TDD process you followed while implementing a new feature and the challenges you faced.
+- Discuss the relationship between unit tests, TDD, and the test automation pyramid.

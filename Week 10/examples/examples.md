@@ -1,4 +1,4 @@
-# **Week 9: SOLID Principles - Example**
+# **Week 10: SOLID Principles - Example**
 
 This README showcases examples of applying each of the SOLID principles to a sample codebase with a focus on improving code maintainability, extensibility, and testability. The purpose of this example is to demonstrate the positive impact of following the SOLID principles on software quality and technical excellence.
 

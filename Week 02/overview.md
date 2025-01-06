@@ -1,6 +1,6 @@
-# **Week 2: Meaningful Names**
+# **Week 2: Foundational AI Development/Prompt Engineering for Developers**
 
-This week, we are focusing on the importance of meaningful names in code, and how they contribute to clean code principles. We will also discuss the role of clear technical documentation in the Quality Manifesto.
+This week, we are focusing on how developers can leverage AI tools and prompt engineering techniques to enhance their research and development processes. We will explore core concepts, best practices, and practical applications of AI in software development.
 
 ## **Table of Contents**
 
@@ -15,40 +15,64 @@ This week, we are focusing on the importance of meaningful names in code, and ho
 
 By the end of this week, you should be able to:
 
-- Understand the importance of meaningful names in code
-- Apply naming conventions that make your code more readable and maintainable
-- Identify areas for improvement in your chosen project's naming conventions
-- Discuss the role of clear technical documentation in the Quality Manifesto
+- Understand the basic principles of Large Language Models (LLMs) and their applications in software development
+- Apply effective prompt engineering techniques to enhance developer productivity
+- Identify and utilize AI-powered tools for code completion, debugging, and research
+- Discuss the ethical considerations and best practices in AI-assisted development
 
 ## **Reading Assignment**
 
-- Read Chapter 2 of "Clean Code" by Robert C. Martin
+- Read "The Prompt Engineering Guide" by Dario Amodei et al.
+- Review the "What are Large Language Models?" guide by Elastic
 
 ## **Resources**
 
-- **[Google Java Style Guide: Naming Conventions](https://google.github.io/styleguide/javaguide.html#s5-naming)**
-- **[PEP 8: Style Guide for Python Code - Naming Conventions](https://www.python.org/dev/peps/pep-0008/#naming-conventions)**
-- **[C# Coding Conventions: Naming Conventions](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/inside-a-program/coding-conventions#naming-conventions)**
-- **[Naming Things](https://deviq.com/practices/naming-things)**
-- **[Taming Names](https://www.simplethread.com/taming-names-in-software-development/)**
-- **[Naming Conventions 101](https://medium.com/swlh/naming-conventions-101-for-developers-8997bb96fd60)**
-- **[Youtube: Naming Things in Code](https://www.youtube.com/watch?v=-J3wNP6u5YU)**
+**Understanding LLMs:**
+- **[What are Large Language Models? | A Comprehensive LLMs Guide](https://www.elastic.co/what-is/large-language-models)**
+- **[How do large language models work?](https://aws.amazon.com/what-is/large-language-model/)**
+
+**AI Tools for Developers:**
+- **[Perplexity AI](https://www.perplexity.ai/)** - An AI-powered search engine for quick, accurate research
+- **[GitHub Copilot](https://github.com/features/copilot)** - AI pair programmer for code suggestions
+- **[Cursor](https://www.cursor.com/)** - AI IDE built on VS Code
+- **[Pieces for Developers](https://pieces.app/)** - AI-powered code snippet manager and collaborator
+- **[MarsCode](https://www.marscode.com/)** - AI IDE
+- **[PearAI](https://trypear.ai/)** - AI IDE
+
+**Prompt Engineering:**
+- **[Prompt Engineering Techniques](https://www.promptingguide.ai/)**
+- **[Google AI: Prompt Design Best Practices](https://ai.google/static/documents/prompt-design-best-practices.pdf)**
+- **[Anthropic's Prompt Engineering Tutorial](https://www.anthropic.com/index/a-guide-to-writing-prompts-for-text-generation-ai)**
+
+**AI Safety and Ethics:**
+- **[AI Safety Considerations](https://www.alignmentforum.org/posts/HdWKEWfifaEcXAj4j/ai-safety-fundamentals-curriculum)**
+
+**Video Resources:**
+- **[Introduction to Prompt Engineering](https://www.youtube.com/watch?v=dOxUroR57xs)**
 
 ## **Weekly Assignment**
 
-1. Refactor your chosen project by improving variable names. Identify areas where the naming conventions could be clearer and more descriptive.
-2. Document your changes and the reasons behind them in a brief report, highlighting the impact on code readability and maintainability.
-3. Discuss your changes with your mentor during your weekly meeting, and be prepared to share your progress with your peers.
+1. Experiment with at least three AI-powered developer tools (e.g., GitHub Copilot, Perplexity, Cursor) in your development workflow.
+2. Create a set of prompts for a specific development task (e.g., code refactoring, documentation generation, or bug fixing).
+3. Document your experience with the AI tools and your prompt design process, including iterations and improvements.
+4. Prepare a brief report on your findings, highlighting effective techniques, challenges encountered, and potential improvements to your development workflow.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with an example of some changes you made and the reasons why you made them. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students PRs and generate a discussion. Example - dallen-pyrah-week-1
+Submit a README file to the submissions folder for your cohort with:
+- Examples of your prompts and how you used them in development tasks
+- A comparison of the AI tools you experimented with
+- Explanations of your prompt design choices and their effectiveness
+- A summary of how AI tools impacted your development process
+
+Open a PR with your name and week number. Your instructor will review and comment on the PR. Feel free to review and discuss other students' PRs. Example filename: jane-smith-week-2.md
 
 ## **Discussion Topics**
 
-During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
+During your weekly meeting with your mentor and peers, be prepared to discuss:
 
-- Share examples of meaningful names you have implemented in your project.
-- Discuss the impact of your changes on code readability and maintainability.
-- Share challenges you faced while refactoring your project and how you overcame them.
-- Discuss the role of clear technical documentation in the Quality Manifesto and how it relates to meaningful names in code.
+- Share examples of how AI tools enhanced your development process and any unexpected challenges you faced.
+- Discuss the most effective prompts you created for development tasks and explain your reasoning.
+- Compare the performance and usefulness of different AI-powered developer tools you experimented with.
+- Explore the ethical considerations and potential biases in AI-assisted development.
+- Brainstorm innovative ways to integrate AI tools into your team's development workflow.

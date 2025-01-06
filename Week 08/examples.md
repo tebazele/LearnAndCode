@@ -1,88 +1,25 @@
-# **Week 8: Boundaries & Integrations - Example (3rd Party Software)**
+# **Week 08: Error Handling - Example**
 
-This README showcases examples of identifying and improving boundaries in a project when integrating with third-party software, focusing on creating clean interfaces between components and enhancing integrations. The purpose of this example is to demonstrate the positive impact of well-defined boundaries and integrations on software quality and continuous integration and deployment.
+This README showcases examples of improving error handling in a project, focusing on creating robust, reliable software that aligns with the Quality Manifesto's emphasis on domain knowledge.
 
 ## **Table of Contents**
 
-- **[Before Improving Boundaries and Integrations](#before-improving-boundaries-and-integrations)**
-- **[After Improving Boundaries and Integrations](#after-improving-boundaries-and-integrations)**
+- **[Before Error Handling Improvements](#before-error-handling-improvements)**
 - **[Changes Made](#changes-made)**
+- **[After Error Handling Improvements](#after-error-handling-improvements)**
 - **[Impact of Changes](#impact-of-changes)**
 
-## **Before Improving Boundaries and Integrations**
+## **Before Error Handling Improvements**
 
 ```cs
-public class WeatherService
+public class FileService
 {
-    private readonly HttpClient _httpClient;
-
-    public WeatherService(HttpClient httpClient)
+    public string ReadFile(string filePath)
     {
-        _httpClient = httpClient;
-    }
-
-    public async Task<WeatherInfo> GetWeatherInfoAsync(string city)
-    {
-        var response = await _httpClient.GetAsync($"https://api.openweathermap.org/data/2.5/weather?q={city}&appid=your_api_key");
-
-        if (!response.IsSuccessStatusCode)
+        using (var reader = new StreamReader(filePath))
         {
-            throw new HttpRequestException("Failed to fetch weather data.");
+            return reader.ReadToEnd();
         }
-
-        var json = await response.Content.ReadAsStringAsync();
-        var weatherData = JsonConvert.DeserializeObject<WeatherData>(json);
-
-        return new WeatherInfo(weatherData.Main.Temp, weatherData.Weather[0].Description);
-    }
-}
-
-```
-
-## **After Improving Boundaries and Integrations**
-
-```cs
-public interface IWeatherDataProvider
-{
-    Task<WeatherData> GetWeatherDataAsync(string city);
-}
-
-public class WeatherDataProvider : IWeatherDataProvider
-{
-    private readonly HttpClient _httpClient;
-
-    public WeatherDataProvider(HttpClient httpClient)
-    {
-        _httpClient = httpClient;
-    }
-
-    public async Task<WeatherData> GetWeatherDataAsync(string city)
-    {
-        var response = await _httpClient.GetAsync($"https://api.openweathermap.org/data/2.5/weather?q={city}&appid=your_api_key");
-
-        if (!response.IsSuccessStatusCode)
-        {
-            throw new HttpRequestException("Failed to fetch weather data.");
-        }
-
-        var json = await response.Content.ReadAsStringAsync();
-        return JsonConvert.DeserializeObject<WeatherData>(json);
-    }
-}
-
-public class WeatherService
-{
-    private readonly IWeatherDataProvider _weatherDataProvider;
-
-    public WeatherService(IWeatherDataProvider weatherDataProvider)
-    {
-        _weatherDataProvider = weatherDataProvider;
-    }
-
-    public async Task<WeatherInfo> GetWeatherInfoAsync(string city)
-    {
-        var weatherData = await _weatherDataProvider.GetWeatherDataAsync(city);
-        return new WeatherInfo(weatherData.Main.Temp, weatherData.Weather[0].Description);
     }
 }
 
@@ -90,17 +27,54 @@ public class WeatherService
 
 ## **Changes Made**
 
-- Identified boundaries between the components responsible for fetching weather data and processing it.
-- Created a **`WeatherDataProvider`** class to handle interactions with the third-party weather API.
-- Created an interface **`IWeatherDataProvider`** to decouple components and improve testability.
-- Injected **`IWeatherDataProvider`** into **`WeatherService`** using dependency injection.
+- Added proper exception handling using try-catch blocks.
+- Introduced custom exception classes for domain-specific errors.
+- Implemented logging for better troubleshooting and monitoring.
+
+## **After Error Handling Improvements**
+
+```cs
+public class FileService
+{
+    private readonly ILogger _logger;
+
+    public FileService(ILogger logger)
+    {
+        _logger = logger;
+    }
+
+    public string ReadFile(string filePath)
+    {
+        try
+        {
+            using (var reader = new StreamReader(filePath))
+            {
+                return reader.ReadToEnd();
+            }
+        }
+        catch (FileNotFoundException ex)
+        {
+            _logger.LogError($"File not found: {filePath}", ex);
+            throw new CustomFileNotFoundException($"The file '{filePath}' was not found.", ex);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"Error reading file: {filePath}", ex);
+            throw new CustomFileReadException($"An error occurred while reading the file '{filePath}'.", ex);
+        }
+    }
+}
+
+```
 
 ## **Impact of Changes**
 
-The changes made to the project have led to the following improvements in managing boundaries and integrations:
+The changes made to the project have led to the following improvements in error handling:
 
-- The **`WeatherService`** and **`WeatherDataProvider`** classes now have a clear separation of responsibilities, making the code more modular and maintainable.
-- The introduction of the **`IWeatherDataProvider`** interface has decoupled the components, allowing for easier testing and substitution of different weather data provider implementations.
-- Dependency injection has been used to improve the flexibility and maintainability of the code.
+- The **`ReadFile`** method now has proper exception handling, which makes the application more robust and reliable.
+- The introduction of custom exception classes improves the readability of the code and makes it easier to understand domain-specific errors.
+- Implementing logging allows for better troubleshooting and monitoring of potential issues.
 
-These changes have made the code more readable, maintainable, and adherent to best practices, showcasing
+These changes have made the code more resilient and adherent to best practices, showcasing the importance of error handling in ensuring high-quality software.
+
+By improving error handling, we have made our application more reliable and user-friendly. Additionally, these changes help developers better understand the application's domain and allow them to handle errors more effectively. This aligns with the Quality Manifesto's emphasis on domain knowledge and the importance of error handling in creating robust, reliable software.

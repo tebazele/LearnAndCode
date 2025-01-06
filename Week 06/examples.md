@@ -1,139 +1,145 @@
-# **Week 6: Organizing Objects and Data Structures - Example**
+# **Week 06: Classes & Systems - Examples**
 
-This README showcases examples of improving object and data structure organization within a project, with a focus on creating modular, maintainable code that aligns with the Quality Manifesto's emphasis on technical excellence.
+This README provides examples related to organizing classes and systems with a focus on modularity and maintainability. These examples demonstrate how applying principles learned from Clean Code and other resources can result in improvements to your codebase.
 
 ## **Table of Contents**
 
-- **[Before Refactoring](#before-refactoring)**
-- **[After Refactoring](#after-refactoring)**
-- **[Changes Made](#changes-made)**
-- **[Impact of Changes](#impact-of-changes)**
+- **[Example 1: Improving Class Organization](#example-1-improving-class-organization)**
+- **[Example 2: Separation of Concerns in System Design](#example-2-separation-of-concerns-in-system-design)**
+- **[Example 3: Dependency Management](#example-3-dependency-management)**
 
-## **Before Refactoring**
+## **Example 1: Improving Class Organization**
+
+Before:
 
 ```cs
-public class Customer
+public class UserManager
 {
-    public int Id { get; set; }
-    public string Name { get; set; }
-    public string Email { get; set; }
-    public string Address { get; set; }
-
-    public void Save()
+    public void CreateUser(string name, string email)
     {
-        // Save customer to the database
+        // User creation logic
     }
 
-    public void SendEmail(string message)
+    public User GetUserByEmail(string email)
     {
-        // Send an email to the customer
+        // Retrieving user by email logic
     }
-}
 
-public class Order
-{
-    public int Id { get; set; }
-    public int CustomerId { get; set; }
-    public DateTime OrderDate { get; set; }
-    public List<OrderItem> Items { get; set; }
-
-    public void Save()
+    public void SendEmail(string email, string subject, string body)
     {
-        // Save order to the database
+        // Sending email logic
     }
 }
 
 ```
 
-## **After Refactoring**
+After refactoring:
 
 ```cs
-public class Customer
+public class UserCreator
 {
-    public int Id { get; set; }
-    public string Name { get; set; }
-    public string Email { get; set; }
-    public string Address { get; set; }
-}
-
-public interface ICustomerRepository
-{
-    void Save(Customer customer);
-}
-
-public interface IEmailService
-{
-    void SendEmail(string emailAddress, string message);
-}
-
-public class CustomerService
-{
-    private readonly ICustomerRepository _customerRepository;
-    private readonly IEmailService _emailService;
-
-    public CustomerService(ICustomerRepository customerRepository, IEmailService emailService)
+    public void CreateUser(string name, string email)
     {
-        _customerRepository = customerRepository;
-        _emailService = emailService;
-    }
-
-    public void SaveCustomer(Customer customer)
-    {
-        _customerRepository.Save(customer);
-    }
-
-    public void SendEmailToCustomer(Customer customer, string message)
-    {
-        _emailService.SendEmail(customer.Email, message);
+        // User creation logic
     }
 }
 
-public class Order
+public class UserRepository
 {
-    public int Id { get; set; }
-    public int CustomerId { get; set; }
-    public DateTime OrderDate { get; set; }
-    public List<OrderItem> Items { get; set; }
+    public User GetUserByEmail(string email)
+    {
+        // Retrieving user by email logic
+    }
 }
 
-public interface IOrderRepository
+public class EmailSender
 {
-    void Save(Order order);
+    public void SendEmail(string email, string subject, string body)
+    {
+        // Sending email logic
+    }
 }
 
-public class OrderService
+```
+
+**Explanation:**
+
+In the initial example, the **`UserManager`** class has multiple responsibilities: creating users, retrieving users, and sending emails. After refactoring, the responsibilities are separated into three classes: **`UserCreator`**, **`UserRepository`**, and **`EmailSender`**. This separation adheres to the Single Responsibility Principle and results in more maintainable code.
+
+## **Example 2: Separation of Concerns in System Design**
+
+Before:
+
+```lua
+|---------------------|
+|    Web Application  |
+|---------------------|
+
+```
+
+After refactoring:
+
+```lua
+|------------------|    |--------------------|    |---------------------|
+|  Web Application |<-->|  Business Services |<-->|  Data Access Layer  |
+|------------------|    |--------------------|    |---------------------|
+
+```
+
+**Explanation:**
+
+In the initial example, the web application handles all aspects of the system, including presentation, business logic, and data access. After refactoring, the system is divided into three separate layers: the web application (presentation layer), the business services (business logic layer), and the data access layer. This separation of concerns leads to better modularity, making it easier to maintain and evolve the system.
+
+## **Example 3: Dependency Management**
+
+Before:
+
+```cs
+public class OrderProcessor
 {
+    private OrderValidator _orderValidator = new OrderValidator();
+    private OrderRepository _orderRepository = new OrderRepository();
+
+    public void ProcessOrder(Order order)
+    {
+        if (_orderValidator.IsValid(order))
+        {
+            _orderRepository.Save(order);
+        }
+    }
+}
+
+```
+
+After refactoring:
+
+```cs
+public class OrderProcessor
+{
+    private readonly IOrderValidator _orderValidator;
     private readonly IOrderRepository _orderRepository;
 
-    public OrderService(IOrderRepository orderRepository)
+    public OrderProcessor(IOrderValidator orderValidator, IOrderRepository orderRepository)
     {
+        _orderValidator = orderValidator;
         _orderRepository = orderRepository;
     }
 
-    public void SaveOrder(Order order)
+    public void ProcessOrder(Order order)
     {
-        _orderRepository.Save(order);
+        if (_orderValidator.IsValid(order))
+        {
+            _orderRepository.Save(order);
+        }
     }
 }
 
 ```
 
-## **Changes Made**
+**Explanation:**
 
-- Separated data storage and business logic by introducing repository and service classes.
-- Introduced an **`ICustomerRepository`** interface to enable easier substitution of storage mechanisms.
-- Introduced an **`IEmailService`** interface to enable easier substitution of email providers.
+In the initial example, the **`OrderProcessor`** class directly creates instances of **`OrderValidator`** and **`OrderRepository`**, creating tight coupling between the classes. This makes it difficult to test and maintain the code, as any changes to the validator or repository classes would require modifications to the **`OrderProcessor`** class.
 
-## **Impact of Changes**
+To address this issue, the code is refactored to use dependency injection. Instead of directly creating instances of the **`OrderValidator`** and **`OrderRepository`** classes, the **`OrderProcessor`** class takes in instances of **`IOrderValidator`** and **`IOrderRepository`** interfaces through the constructor. This allows the dependencies to be injected into the class, making it easier to test and maintain.
 
-The changes made to the project have led to the following improvements:
-
-- The **`Customer`** and **`Order`** classes are now focused on their data representation, adhering to the Single Responsibility Principle.
-- The introduction of repository and service classes separates data storage and business logic, making the code more modular and maintainable.
-- By introducing interfaces for repositories and the email service, the project now adheres to the Dependency Inversion Principle, enabling easier substitution of storage mechanisms and email providers.
-
-These changes have made the code more readable, maintainable, and adherent to best practices, showcasing the importance of organizing objects and data structures in ensuring high-quality software.
-
-Following these improvements, future development tasks, such as adding new features or modifying existing ones, will be more straightforward. Additionally, these changes make the project more adaptable to potential updates in storage mechanisms, email providers, or other dependencies, as they can be easily replaced without impacting the core functionality of the application.
-
-By organizing objects and data structures effectively, we have ensured that our code is modular, maintainable, and efficient, aligning with the Quality Manifesto's emphasis on technical excellence. In summary, the changes made to the project showcase the positive impact of organizing objects and data structures in software development.
+By using interfaces, the **`OrderProcessor`** class is decoupled from specific implementations of the **`OrderValidator`** and **`OrderRepository`** classes, and can work with any class that implements the required interfaces. This makes the code more flexible and extensible, and better aligns with In Time Tec's focus on modular, maintainable code and the Quality Manifesto's emphasis on technical excellence.
