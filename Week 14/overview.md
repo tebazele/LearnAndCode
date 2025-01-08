@@ -18,38 +18,15 @@ By the end of this week, you should be able to:
 - Understand the Dependency Inversion Principle and its importance in creating maintainable, extensible, and testable code
 - Apply the Dependency Inversion Principle to refactor your project code
 - Discuss the relationship between the Dependency Inversion Principle and the Quality Manifesto's focus on technical excellence
+Here are authoritative resources on the Dependency Inversion Principle:
 
 ## **Resources**
 
-- **[The Dependency Inversion Principle Explained in Plain English](https://www.freecodecamp.org/news/dependency-inversion-principle-explained-in-plain-english/)**  
-  A beginner-friendly explanation of DIP with practical examples, published by FreeCodeCamp.
-
-- **[A Guide to the Dependency Inversion Principle](https://www.baeldung.com/dependency-inversion-principle)**  
-  A comprehensive guide to DIP, including its definition, benefits, and implementation tips, from Baeldung.
-
-- **[Dependency Inversion Principle with Real-world Examples](https://medium.com/backticks-tildes/the-dependency-inversion-principle-in-pictures-b34ce2f1e898)**  
-  Visual and real-world examples to help understand DIP in action, published on Medium.
-
-- **[Youtube: Learn Dependency Inversion Principle with CLEAN CODE Examples](https://www.youtube.com/watch?v=9oHY5TllWaU)**  
-  A video tutorial demonstrating DIP with clean code examples, hosted on YouTube.
-
-- **[Why the Dependency Inversion Principle is still the foundation for modern software architecture](https://stackoverflow.blog/2021/11/01/why-dependency-inversion-principle-is-still-the-foundation-for-modern-software-architecture/)**  
-  An article discussing DIP's relevance in modern software design, published by Stack Overflow.
-
-- **[Dependency Inversion Principle - Wikipedia](https://en.wikipedia.org/wiki/Dependency_inversion_principle)**  
-  A detailed explanation of DIP, including its history and examples, from Wikipedia.
-
-- **[The Dependency Inversion Principle (DIP) - Clean Code Blog](https://blog.cleancoder.com/uncle-bob/2014/05/12/TheDependencyInversionPrinciple.html)**  
-  A blog post by Robert C. Martin (Uncle Bob), explaining DIP's importance and application in clean code practices.
-
-- **[SOLID Principles: The Dependency Inversion Principle](https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design)**  
-  A detailed article on DIP as part of the SOLID principles, with examples and explanations, from DigitalOcean.
-
-- **[Dependency Inversion Principle in Java](https://www.journaldev.com/18368/dependency-inversion-principle-java)**  
-  A practical guide to implementing DIP in Java, with code examples, from JournalDev.
-
-- **[Dependency Inversion Principle in Python](https://realpython.com/solid-principles-python/)**  
-  A tutorial on applying DIP in Python, with examples and best practices, from Real Python.
+- **[Dependency Inversion Principle - Wikipedia](https://en.wikipedia.org/wiki/Dependency_inversion_principle)** - Original definition and comprehensive explanation of high-level and low-level module relationships
+- **[DIP in Practice - Principles.dev](https://principles.dev/p/dependency-inversion-principle/)** - Practical implementation guide with detailed architectural examples
+- **[Understanding DIP - Dev.to](https://dev.to/tamerlang/understanding-solid-principles-dependency-inversion-1b0f)** - Clear breakdown of concepts with modern implementation examples
+- **[DIP Design Patterns - OODesign](https://www.oodesign.com/dependency-inversion-principle)** - Advanced patterns and implementation strategies with code examples
+- **[DIP Implementation - Stackify](https://stackify.com/dependency-inversion-principle/)** - Practical applications and best practices for software design
 
 ## **Weekly Assignment**
 
