@@ -17,30 +17,30 @@ NO ONE CAN USE THE GIT UI, BASH INSTEAD :)
         - **[Week 2: Foundational AI Development/Prompt Engineering for Developers](Week%2002/overview.md)**
         - **[Week 3: Meaningful Names](Week%2003/overview.md)**
         - **[Week 4: Functions](Week%2004/overview.md)**
-        - **[Week 5: GIT 1](Week%2014/overview.md)**
-        - **[Week 6: GIT 2]()**
-        - **[Week 7: Code Review](Week%2005/overview.md)**
-        - **[Week 8: Classes & Systems](Week%2006/overview.md)**
-        - **[Week 9: Classes & Systems 2]()**
-        - **[Week 10: Objects & Data Structures](Week%2007/overview.md)**
-        - **[Week 11: Objects & Data Structures]()**
-        - **[Week 12: Error Handling](Week%2008/overview.md)**
-        - **[Week 13: Error Handling]()**
-        - **[Week 14: Boundaries & Integrations](Week%2009/overview.md)**
-        - **[Week 15: SOLID Principles - Single Responsibility](Week%2010/overview.md)**
-        - **[Week 16: SOLID Principles - Open/Closed]()**
-        - **[Week 17: SOLID Principles - Liskov Substitution]()**
-        - **[Week 18: SOLID Principles - Interface Segregation]()**
-        - **[Week 19: SOLID Principles - Dependency Inversion]()**
-        - **[Week 20: API Design & Integration]()**
-        - **[Week 21: Unit Tests & Test-Driven Development](Week%2011/overview.md)**
-        - **[Week 22: Design Patterns](Week%2012/overview.md)**
-        - **[Week 23: Design Patterns]()**
-        - **[Week 24: Event-Driven Architecture]()**
-        - **[Week 25: Concurrency & Performance](Week%2013/overview.md)**
-        - **[Week 26: Refactoring & Code Smells](Week%2015/overview.md)** (Felt like a lot of reading, maybe spread it out, have a learning test so they can identify different code smells, discuss what people show and help them identify)
-        - **[Week 27: Documentation & Communication](Week%2016/overview.md)** 
-        - **[Week 28: Final Project Presentation & Course Wrap-Up](Week%2017/overview.md)**
+        - **[Week 5: GIT 1](Week%2005/overview.md)**
+        - **[Week 6: GIT 2](Week%2006/overview.md)**
+        - **[Week 7: Code Review](Week%2007/overview.md)**
+        - **[Week 8: Classes & Systems](Week%2008/overview.md)**
+        - **[Week 9: Classes & Systems 2](Week%2009/overview.md)**
+        - **[Week 10: Objects & Data Structures](Week%2010/overview.md)**
+        - **[Week 11: Objects & Data Structures](Week%2011/overview.md)**
+        - **[Week 12: Error Handling](Week%2012/overview.md)**
+        - **[Week 13: Error Handling](Week%2013/overview.md)**
+        - **[Week 14: Boundaries & Integrations](Week%2014/overview.md)**
+        - **[Week 15: SOLID Principles - Single Responsibility](Week%2015/overview.md)**
+        - **[Week 16: SOLID Principles - Open/Closed](Week%2016/overview.md)**
+        - **[Week 17: SOLID Principles - Liskov Substitution](Week%2017/overview.md)**
+        - **[Week 18: SOLID Principles - Interface Segregation](Week%2018/overview.md)**
+        - **[Week 19: SOLID Principles - Dependency Inversion](Week%2019/overview.md)**
+        - **[Week 20: API Design & Integration](Week%2020/overview.md)**
+        - **[Week 21: Unit Tests & Test-Driven Development](Week%2021/overview.md)**
+        - **[Week 22: Design Patterns](Week%2022/overview.md)**
+        - **[Week 23: Design Patterns](Week%2023/overview.md)**
+        - **[Week 24: Event-Driven Architecture](Week%2024/overview.md)**
+        - **[Week 25: Concurrency & Performance](Week%2025/overview.md)**
+        - **[Week 26: Refactoring & Code Smells](Week%2026/overview.md)** (Felt like a lot of reading, maybe spread it out, have a learning test so they can identify different code smells, discuss what people show and help them identify)
+        - **[Week 27: Documentation & Communication](Week%2027/overview.md)** 
+        - **[Week 28: Final Project Presentation & Course Wrap-Up](Week%2028/overview.md)**
     - **[Peer Reviews](#peer-reviews)**
     - **[Progress Tracking](#progress-tracking)**
     - **[Learning Objectives](#learning-objectives)**
