@@ -1,6 +1,6 @@
-# **Week 12: Liskov Substitution Principle**
+# **Week 12: Error Handling**
 
-This week, we are focusing on the Liskov Substitution Principle (LSP) and how it contributes to writing maintainable, extensible, and testable code, aligning with In Time Tec's emphasis on technical excellence. We will also explore the relationship between the LSP and the Quality Manifesto's focus on technical excellence.
+This week, we will focus on the importance of error handling and how it contributes to the Quality Manifesto's focus on domain knowledge. We will learn best practices for handling exceptions and errors in software development, ensuring that our applications are robust, reliable, and user-friendly.
 
 ## **Table of Contents**
 
@@ -15,35 +15,39 @@ This week, we are focusing on the Liskov Substitution Principle (LSP) and how it
 
 By the end of this week, you should be able to:
 
-- Understand the Liskov Substitution Principle and its importance in creating maintainable, extensible, and testable code
-- Apply the Liskov Substitution Principle to refactor your project code
-- Discuss the relationship between the Liskov Substitution Principle and the Quality Manifesto's focus on technical excellence
+- Understand the importance of error handling in creating robust, reliable software
+- Apply best practices for handling exceptions and errors in your projects
+- Enhance your project by implementing appropriate error handling
+- Discuss the relationship between error handling and the Quality Manifesto's focus on domain knowledge
 
-Here are authoritative resources on the Liskov Substitution Principle:
+## **Reading Assignment**
+
+- Read Chapter 7 of Clean Code by Robert C. Martin.
 
 ## **Resources**
 
-- **[LSP by Barbara Liskov - Wikipedia](https://en.wikipedia.org/wiki/Liskov_substitution_principle)** - Original definition from Barbara Liskov's 1987 conference keynote
-- **[Understanding LSP - Dev.to](https://dev.to/extinctsion/solid-the-liskov-substitution-principle-lsp-in-c-1hl9)** - Modern practical implementation with code examples
-- **[LSP in Practice - ITU Online](https://www.ituonline.com/tech-definitions/what-is-the-liskov-substitution-principle-lsp/)** - Comprehensive guide with practical applications
-- **[LSP Implementation - Stackify](https://stackify.com/solid-design-liskov-substitution-principle/)** - Detailed examples and best practices
-- **[LSP Design Patterns - Dev.to](https://dev.to/martingaston/where-s-my-inheritance-understanding-the-liskov-substitution-principle-1911)** - Advanced patterns and implementation strategies
+- **[Exception Handling Best Practices in .NET](https://stackify.com/csharp-exception-handling-best-practices/)**
+- **[A Definitive Guide to Handling Errors in JavaScript](https://kinsta.com/blog/errors-in-javascript/)**
+- **[Error Handling in Large .NET Projects](https://www.codeproject.com/Articles/9538/Exception-Handling-Best-Practices-in-NET)**
+- **[Clean Code and the Art of Exception Handling](https://www.toptal.com/abap/clean-code-and-the-art-of-exception-handling)**
+- **[Art of Clean Code — Error Handling](https://blog.devgenius.io/art-of-clean-code-error-handling-7951587eac98)**
 
 ## **Weekly Assignment**
 
-1. Identify areas of your project where the Liskov Substitution Principle can be applied and refactor the code accordingly.
-2. Discuss your changes with your mentor during your weekly meeting.
-3. Be prepared to share your progress with your peers during your weekly meeting.
+1. Review your project and identify areas where error handling can be improved.
+2. Enhance your project by implementing appropriate error handling using best practices.
+3. Document the changes you made and their impact on your project in a brief report.
+4. Be prepared to share the changes you made and their impact on your project with your peers during your weekly meeting.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with examples of the Liskov Substitution Principle you applied to your project and the changes you made. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - dallen-pyrah-week-5
+- Submit a README file to the submissions folder for your cohort with an example of the changes you made to your project and their impact. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-7
 
 ## **Discussion Topics**
 
 During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Share examples of the Liskov Substitution Principle you applied to your project and the changes you made.
-- Discuss the impact of your changes on code maintainability, extensibility, and testability.
-- Share challenges you faced while implementing the Liskov Substitution Principle and how you overcame them.
-- Discuss the relationship between the Liskov Substitution Principle and the Quality Manifesto's emphasis on technical excellence.
+- Share examples of the error handling changes you made to your project.
+- Discuss the impact of your changes on the robustness, reliability, and user experience of your application.
+- Share challenges you faced while implementing error handling and how you overcame them.
+- Discuss the relationship between error handling and the Quality Manifesto's focus on domain knowledge.

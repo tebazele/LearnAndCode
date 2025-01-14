@@ -1,80 +1,145 @@
-# **Week 08: Error Handling - Example**
+# **Week 8: Classes & Systems - Examples**
 
-This README showcases examples of improving error handling in a project, focusing on creating robust, reliable software that aligns with the Quality Manifesto's emphasis on domain knowledge.
+This README provides examples related to organizing classes and systems with a focus on modularity and maintainability. These examples demonstrate how applying principles learned from Clean Code and other resources can result in improvements to your codebase.
 
 ## **Table of Contents**
 
-- **[Before Error Handling Improvements](#before-error-handling-improvements)**
-- **[Changes Made](#changes-made)**
-- **[After Error Handling Improvements](#after-error-handling-improvements)**
-- **[Impact of Changes](#impact-of-changes)**
+- **[Example 1: Improving Class Organization](#example-1-improving-class-organization)**
+- **[Example 2: Separation of Concerns in System Design](#example-2-separation-of-concerns-in-system-design)**
+- **[Example 3: Dependency Management](#example-3-dependency-management)**
 
-## **Before Error Handling Improvements**
+## **Example 1: Improving Class Organization**
+
+Before:
 
 ```cs
-public class FileService
+public class UserManager
 {
-    public string ReadFile(string filePath)
+    public void CreateUser(string name, string email)
     {
-        using (var reader = new StreamReader(filePath))
+        // User creation logic
+    }
+
+    public User GetUserByEmail(string email)
+    {
+        // Retrieving user by email logic
+    }
+
+    public void SendEmail(string email, string subject, string body)
+    {
+        // Sending email logic
+    }
+}
+
+```
+
+After refactoring:
+
+```cs
+public class UserCreator
+{
+    public void CreateUser(string name, string email)
+    {
+        // User creation logic
+    }
+}
+
+public class UserRepository
+{
+    public User GetUserByEmail(string email)
+    {
+        // Retrieving user by email logic
+    }
+}
+
+public class EmailSender
+{
+    public void SendEmail(string email, string subject, string body)
+    {
+        // Sending email logic
+    }
+}
+
+```
+
+**Explanation:**
+
+In the initial example, the **`UserManager`** class has multiple responsibilities: creating users, retrieving users, and sending emails. After refactoring, the responsibilities are separated into three classes: **`UserCreator`**, **`UserRepository`**, and **`EmailSender`**. This separation adheres to the Single Responsibility Principle and results in more maintainable code.
+
+## **Example 2: Separation of Concerns in System Design**
+
+Before:
+
+```lua
+|---------------------|
+|    Web Application  |
+|---------------------|
+
+```
+
+After refactoring:
+
+```lua
+|------------------|    |--------------------|    |---------------------|
+|  Web Application |<-->|  Business Services |<-->|  Data Access Layer  |
+|------------------|    |--------------------|    |---------------------|
+
+```
+
+**Explanation:**
+
+In the initial example, the web application handles all aspects of the system, including presentation, business logic, and data access. After refactoring, the system is divided into three separate layers: the web application (presentation layer), the business services (business logic layer), and the data access layer. This separation of concerns leads to better modularity, making it easier to maintain and evolve the system.
+
+## **Example 3: Dependency Management**
+
+Before:
+
+```cs
+public class OrderProcessor
+{
+    private OrderValidator _orderValidator = new OrderValidator();
+    private OrderRepository _orderRepository = new OrderRepository();
+
+    public void ProcessOrder(Order order)
+    {
+        if (_orderValidator.IsValid(order))
         {
-            return reader.ReadToEnd();
+            _orderRepository.Save(order);
         }
     }
 }
 
 ```
 
-## **Changes Made**
-
-- Added proper exception handling using try-catch blocks.
-- Introduced custom exception classes for domain-specific errors.
-- Implemented logging for better troubleshooting and monitoring.
-
-## **After Error Handling Improvements**
+After refactoring:
 
 ```cs
-public class FileService
+public class OrderProcessor
 {
-    private readonly ILogger _logger;
+    private readonly IOrderValidator _orderValidator;
+    private readonly IOrderRepository _orderRepository;
 
-    public FileService(ILogger logger)
+    public OrderProcessor(IOrderValidator orderValidator, IOrderRepository orderRepository)
     {
-        _logger = logger;
+        _orderValidator = orderValidator;
+        _orderRepository = orderRepository;
     }
 
-    public string ReadFile(string filePath)
+    public void ProcessOrder(Order order)
     {
-        try
+        if (_orderValidator.IsValid(order))
         {
-            using (var reader = new StreamReader(filePath))
-            {
-                return reader.ReadToEnd();
-            }
-        }
-        catch (FileNotFoundException ex)
-        {
-            _logger.LogError($"File not found: {filePath}", ex);
-            throw new CustomFileNotFoundException($"The file '{filePath}' was not found.", ex);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError($"Error reading file: {filePath}", ex);
-            throw new CustomFileReadException($"An error occurred while reading the file '{filePath}'.", ex);
+            _orderRepository.Save(order);
         }
     }
 }
 
 ```
 
-## **Impact of Changes**
+**Explanation:**
 
-The changes made to the project have led to the following improvements in error handling:
+In the initial example, the **`OrderProcessor`** class directly creates instances of **`OrderValidator`** and **`OrderRepository`**, creating tight coupling between the classes. This makes it difficult to test and maintain the code, as any changes to the validator or repository classes would require modifications to the **`OrderProcessor`** class.
 
-- The **`ReadFile`** method now has proper exception handling, which makes the application more robust and reliable.
-- The introduction of custom exception classes improves the readability of the code and makes it easier to understand domain-specific errors.
-- Implementing logging allows for better troubleshooting and monitoring of potential issues.
+To address this issue, the code is refactored to use dependency injection. Instead of directly creating instances of the **`OrderValidator`** and **`OrderRepository`** classes, the **`OrderProcessor`** class takes in instances of **`IOrderValidator`** and **`IOrderRepository`** interfaces through the constructor. This allows the dependencies to be injected into the class, making it easier to test and maintain.
 
-These changes have made the code more resilient and adherent to best practices, showcasing the importance of error handling in ensuring high-quality software.
-
-By improving error handling, we have made our application more reliable and user-friendly. Additionally, these changes help developers better understand the application's domain and allow them to handle errors more effectively. This aligns with the Quality Manifesto's emphasis on domain knowledge and the importance of error handling in creating robust, reliable software.
+By using interfaces, the **`OrderProcessor`** class is decoupled from specific implementations of the **`OrderValidator`** and **`OrderRepository`** classes, and can work with any class that implements the required interfaces. This makes the code more flexible and extensible, and better aligns with In Time Tec's focus on modular, maintainable code and the Quality Manifesto's emphasis on technical excellence.

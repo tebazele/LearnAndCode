@@ -1,11 +1,10 @@
-# **Week 06: Classes & Systems**
+# **Week 6: GIT - Advanced Techniques and Best Practices**
 
-This week, we will focus on the principles of organizing classes and systems, emphasizing how these concepts align with In Time Tec's commitment to modular, maintainable code and the Quality Manifesto's focus on technical excellence.
+This week, we will introduce version control using Git, aligning with In Time Tec's emphasis on collaboration, communication, and continuous integration and deployment.
 
 ## **Table of Contents**
 
 - **[Learning Objectives](#learning-objectives)**
-- **[Reading Assignment](#reading-assignment)**
 - **[Resources](#resources)**
 - **[Weekly Assignment](#weekly-assignment)**
 - **[Submission Guidelines](#submission-guidelines)**
@@ -15,36 +14,33 @@ This week, we will focus on the principles of organizing classes and systems, em
 
 By the end of this week, you should be able to:
 
-- Understand the principles of organizing classes and systems for modularity and maintainability
-- Apply best practices for organizing classes and systems in your project
-- Refactor your project's classes and system architecture to improve modularity and maintainability
-- Discuss the relationship between class and system organization and the Quality Manifesto's emphasis on technical excellence
-
-## **Reading Assignment**
-
-- Read Chapters 10 and 11 of Clean Code.
+- Deepen your understanding of Git’s advanced features and commands
+- Implement advanced branching strategies and workflows
+- Resolve complex merge conflicts and understand rebase vs. merge
+- Integrate Git with continuous integration and deployment pipelines
 
 ## **Resources**
 
-- **[System Design in Software Development](https://medium.com/the-andela-way/system-design-in-software-development-f360ce6fcbb9)**
-- **[Clean Code: Chapter 10 Classes](https://medium.com/the-command-line/clean-code-chapter-10-classes-98be694f1fa2)**
+- **[Pro Git Book](https://git-scm.com/book/en/v2)**
+- **[Git for Professionals by freeCodeCamp](https://www.freecodecamp.org/news/git-for-professionals/)**
 
 ## **Weekly Assignment**
 
-1. Analyze your project's classes and system architecture to identify areas for improvement in modularity and maintainability.
-2. Refactor your project's classes and system architecture based on the principles learned from the reading assignment and resources.
-3. Document the changes you made to your project's classes and system architecture in a brief report.
-4. Be prepared to share the changes you made with your mentor during your weekly meeting and discuss the impact on modularity and maintainability.
+1. Explore advanced Git commands and features (e.g., rebase, cherry-pick, stash).
+2. Complete the advanced portion of the Git tutorial: **[https://learngitbranching.js.org/?locale=en_US](https://learngitbranching.js.org/?locale=en_US)**
+3. Resolve a complex merge conflict scenario provided by the instructor?
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with a description of the changes you made to your project's classes and system architecture, as well as the reasons for those changes. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-11
+- Submit a README file to the submissions folder for your cohort with a description of your experiences with Git, and an overview of the branching strategy used in your project.
+- Discuss any challenges or insights you gained from completing the Git tutorial.
+- Open a PR with your name and week number, and your instructor will review the PR and provide comments. Feel free to engage with other students' PRs and generate a discussion. Example: jdoe-week-14.
 
 ## **Discussion Topics**
 
 During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Share the changes you made to your project's classes and system architecture, as well as the reasons for those changes.
-- Discuss the impact of the changes on modularity and maintainability.
-- Share challenges you faced while refactoring your project's classes and system architecture and how you overcame them.
-- Discuss the relationship between class and system organization and the Quality Manifesto's emphasis on technical excellence.
+- Share your experiences with advanced Git commands and features.
+- Discuss different branching strategies (e.g., Git Flow, GitHub Flow) and their pros and cons.
+- Share any complex merge conflicts you’ve encountered and how you resolved them.
+- Discuss how Git integrates with CI/CD pipelines and the benefits it brings to your project.

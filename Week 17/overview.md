@@ -1,6 +1,6 @@
-# **Week 17: Concurrency & Performance**
+# **Week 17: Liskov Substitution Principle**
 
-This week, we will focus on the principles of concurrent programming and performance optimization, emphasizing how these concepts align with In Time Tec's commitment to delivering high-quality, scalable solutions.
+This week, we are focusing on the Liskov Substitution Principle (LSP) and how it contributes to writing maintainable, extensible, and testable code, aligning with In Time Tec's emphasis on technical excellence. We will also explore the relationship between the LSP and the Quality Manifesto's focus on technical excellence.
 
 ## **Table of Contents**
 
@@ -15,40 +15,35 @@ This week, we will focus on the principles of concurrent programming and perform
 
 By the end of this week, you should be able to:
 
-- Understand the principles of concurrent programming and performance optimization
-- Apply best practices for concurrency and performance optimization in your project
-- Analyze your project for potential concurrency and performance improvements
-- Implement changes to improve concurrency and performance in your project
-- Discuss the relationship between concurrency, performance, and In Time Tec's commitment to delivering high-quality, scalable solutions
+- Understand the Liskov Substitution Principle and its importance in creating maintainable, extensible, and testable code
+- Apply the Liskov Substitution Principle to refactor your project code
+- Discuss the relationship between the Liskov Substitution Principle and the Quality Manifesto's focus on technical excellence
 
-## **Reading Assignment**
-
-- Read Chapter 13 of "Clean Code" by Robert C. Martin
+Here are authoritative resources on the Liskov Substitution Principle:
 
 ## **Resources**
 
-- **[MIT: Concurrency](https://web.mit.edu/6.005/www/fa14/classes/17-concurrency/)**
-- **[Introduction to Concurrent Programming: A Beginner's Guide](https://www.toptal.com/software/introduction-to-concurrent-programming)**
-- **[Concurrency in JavaScript](https://www.honeybadger.io/blog/javascript-concurrency/#:~:text=JavaScript's%20concurrency%20model%20is%20based,promises%2C%20or%20async%2Fawait.)**
-- **[Concurrency Part 1(https://www.youtube.com/watch?v=f99zSz5D5RE&list=PL-uROEx3vAxg-yricXrDaOK9xzHGGQk1u&index=13)]**
-- **[Concurrency Part 2(https://www.youtube.com/watch?v=199dVfVnpMo&list=PL-uROEx3vAxg-yricXrDaOK9xzHGGQk1u&index=14)]**
+- **[LSP by Barbara Liskov - Wikipedia](https://en.wikipedia.org/wiki/Liskov_substitution_principle)** - Original definition from Barbara Liskov's 1987 conference keynote
+- **[Understanding LSP - Dev.to](https://dev.to/extinctsion/solid-the-liskov-substitution-principle-lsp-in-c-1hl9)** - Modern practical implementation with code examples
+- **[LSP in Practice - ITU Online](https://www.ituonline.com/tech-definitions/what-is-the-liskov-substitution-principle-lsp/)** - Comprehensive guide with practical applications
+- **[LSP Implementation - Stackify](https://stackify.com/solid-design-liskov-substitution-principle/)** - Detailed examples and best practices
+- **[LSP Design Patterns - Dev.to](https://dev.to/martingaston/where-s-my-inheritance-understanding-the-liskov-substitution-principle-1911)** - Advanced patterns and implementation strategies
 
 ## **Weekly Assignment**
 
-1. Examine your project to identify areas where concurrency is currently used or could enhance performance.
-2. Prepare examples of concurrency from your project, or propose areas where concurrency could improve the performance.
-3. Discuss these examples or proposals with your mentor during your weekly meeting.
+1. Identify areas of your project where the Liskov Substitution Principle can be applied and refactor the code accordingly.
+2. Discuss your changes with your mentor during your weekly meeting.
+3. Be prepared to share your progress with your peers during your weekly meeting.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort, including a description of the examples of concurrency from your project, or the areas where you believe concurrency could enhance performance. Explain the reasons for your proposals, if applicable.
-- Open a PR with your name and week number, and your instructor will review the PR and provide comments. Feel free to engage with other students' PRs and generate a discussion. Example: jdoe-week-17.
+- Submit a README file to the submissions folder for your cohort with examples of the Liskov Substitution Principle you applied to your project and the changes you made. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - dallen-pyrah-week-5
 
 ## **Discussion Topics**
 
 During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Share the changes you made to your project's classes and system architecture, as well as the reasons for those changes.
-- Discuss the impact of the changes on concurrency and performance.
-- Share challenges you faced while analyzing and implementing concurrency and performance improvements and how you overcame them.
-- Discuss the relationship between concurrency, performance, and In Time Tec's commitment to delivering high-quality, scalable solutions.
+- Share examples of the Liskov Substitution Principle you applied to your project and the changes you made.
+- Discuss the impact of your changes on code maintainability, extensibility, and testability.
+- Share challenges you faced while implementing the Liskov Substitution Principle and how you overcame them.
+- Discuss the relationship between the Liskov Substitution Principle and the Quality Manifesto's emphasis on technical excellence.

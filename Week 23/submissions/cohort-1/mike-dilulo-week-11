@@ -1,0 +1,59 @@
+Singleton:
+Type of object that can only be instantiated once
+	• Ensures a class has only one instance and provides a global point of access to it
+Useful:
+	1. Allows for the lazy loading (lazy loading is initialize object creation only when you need it) 
+	2. Only really need one instance (Good example of this is a database connection, or restrict the number of connections through a class)
+Mechanics of how it works:
+	1. Three main things to create the singleton pattern
+		a. Single class: Needs to have private constructor (closing ability for other classes to create another instance)
+		b. Private static instance of the class
+		c. Have a factory method that is responsible for creating an instance (static method at the class level)
+	2. This can be difficult with multi-threading environments
+		a. Two threads trying to access the instance, if there are two threads trying to access the instance, the last one to access the instance will overwrite the new instance.
+
+What I like about the Singleton Pattern:
+	1. Ensures the class is a single instance (database connection for example). You'd only want one instance of the database connection present within the application. I'm not 100% sure where else you would use it, when spinning up a single C# project or React / Angular projects, would the method that runs the apps be considered part of the Singleton design pattern? Only one instance that runs the project on port 8080? Maybe there is some confusion there.
+	2. You have a settings manager (creating a game) where all the game settings are stored, you want to have a single reference to that object so it can be referenced and everything is in one place
+	3. Same with database connections, you really only want one instance of the database connection where you have one connection to the database at a given time
+
+What I don't like about the Singleton Pattern:
+	1. If you need multiple instances of a class, you cannot achieve this with the Singleton pattern
+	2. It can be tricky to perform Dependency injection because the injections are accessed globally
+	3. Using this pattern, objects are declared globally and that can make it really confusing to manage an application. 
+
+
+Prototype Pattern:
+	1. Fancy word for 'clone'
+	2. Class can be extended with a sub class
+	3. Alternative way to implement inheritance, instead of inheriting from a class, it's inherited from an object that is created
+Useful:
+	• You don't have to keep creating objects, you create a new one by copying an existing one already
+	• Allows you to create new objects with different configurations by altering the cloned object's properties. 
+	• Can reduce subclassing because it doesn't require the creation of subclasses for each type of object that you want to create
+There are some drawbacks to the Prototype design pattern:
+	1. Depending on implementation cloning a prototype may result in shallow copies rather than deep copies. You could run into some unexpected behavior because you might not clone the entire object hierarchy.
+	2. Introducing this may introduce unnecessary complexity. It's most beneficial when the cost of object creation is simple and inexpensive
+	3. I read that if you are not careful with the cloning process, it may lead to security risks, such as expositing sensitive data or resources unintentionally.
+Use of the Prototype Pattern:
+	1. Kind of silly, but game characters is the easiest way for me to think about it. You might have different characters with similar traits. Instead of creating warriors from scratch, you can use a prototype like a basic warrior and make copies of that warrior with different weapons and colors
+
+Where you might not want to use the Prototype Pattern:
+	1. If you have objects that are created and don't have much customization, this pattern might add unnecessary complexity
+	2. If objects are designed to be immutable (they cannot be changed) you wouldn't want to use the pattern because it relies on copies being made and customizing them (like game characters for example)
+	3. Could have resource leaks or unintentional data exposure if it's not handled carefully
+
+
+Factory:
+This design pattern is a creational type and is used in computer programming to create objects without specifying the exact class of object that will be created.
+
+Pros to using the factory design pattern:
+	1. Encapsulates the object creation process, making it easy to change or extend the class hierarchy without affecting the client code. 
+	2. Abstraction: Change the underlying implementation of a class without altering the client code that uses the factory
+	3. It follows the SRP as the object creation is separate from the responsibilities of created objects themselves
+	4. Used in testing: Becomes easier to substitute mock objects for testing purposes
+
+Downfalls of using the Factory Design Pattern:
+	1. If we are creating objects with very simple constructors that don't require much configuration, the factory method can introduce unnecessary complexity. Creating a simple data structure or a value might not benefit from a factory
+	2. If your program only creates one type of object, and you don’t anticipate the need for different implementations or variations of the object it might be a little much to bring in a factory.
+Using it instead of the Singleton pattern: This is where the different design patterns come into play. If you are wanting to use a singleton pattern to create only one instance, you wouldn't create a factory method because it can create multiple instances.

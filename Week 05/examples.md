@@ -1,95 +1,60 @@
-# **Week 5: Code Review - Example**
+# **Week 5: GIT - Examples**
 
-This README showcases an example of a code review process with a focus on improving code quality and maintainability. The purpose of this example is to demonstrate the positive impact of code review and implementing feedback on software quality and technical excellence.
+In this section, we provide examples of common Git tasks that you will encounter while working on your project.
 
 ## **Table of Contents**
 
-- **[Before Code Review](#before-code-review)**
-- **[Feedback from Code Review](#feedback-from-code-review)**
-- **[After Implementing Feedback](#after-implementing-feedback)**
-- **[Code Review Impact](#code-review-impact)**
+- **[Example 1: Interactive Rebase](#example-1-interactive-rebase)**
+- **[Example 2: Cherry-picking Commits](#example-2-cherry-picking-commits)**
+- **[Example 3: Squashing Commits](#example-3-squashing-commits)**
+- **[Example 4: Reverting a Commit](#example-4-reverting-a-commit)**
 
-## **Before Code Review**
+## **Example 1: Interactive Rebase**
 
-```cs
-// Sample code before code review
-using System;
-using System.Collections.Generic;
+Interactive rebasing allows you to modify your commit history by reordering, editing, squashing, or dropping commits. To perform an interactive rebase, use **`git rebase -i`** followed by the commit hash or branch reference:
 
-public class DataProcessor
-{
-    public void ProcessData(List<int> input)
-    {
-        List<int> p1 = new List<int>();
-        List<int> p2 = new List<int>();
+```bash
+git rebase -i HEAD~3
+```
 
-        for (int i = 0; i < input.Count; i++)
-        {
-            if (input[i] % 2 == 0)
-            {
-                p1.Add(input[i]);
-            }
-            else
-            {
-                p2.Add(input[i]);
-            }
-        }
-    }
-}
+This command will open an editor with a list of the last three commits. You can change the commands (e.g., **`pick`**, **`reword`**, **`edit`**, **`squash`**, **`fixup`**, **`exec`**, **`drop`**) in front of each commit to modify your commit history as needed.
+
+## **Example 2: Cherry-picking Commits**
+
+Cherry-picking allows you to apply specific commits from one branch to another. To cherry-pick a commit, first checkout the target branch:
+
+```bash
+git checkout target-branch
 
 ```
 
-## **Feedback from Code Review**
+Next, use the **`git cherry-pick`** command followed by the commit hash you want to apply:
 
-1. Rename **`ProcessData()`** to a more descriptive name.
-2. Rename variables **`p1`** and **`p2`** to provide more context.
-3. Consider separating the logic for filtering even and odd numbers into separate methods.
-4. Consider returning the results instead of modifying the data in place.
-
-## **After Implementing Feedback**
-
-```cs
-// Sample code after implementing feedback from code review
-using System;
-using System.Collections.Generic;
-
-public class DataProcessor
-{
-    public (List<int>, List<int>) SeparateEvenAndOddNumbers(List<int> input)
-    {
-        List<int> evenNumbers = new List<int>();
-        List<int> oddNumbers = new List<int>();
-
-        for (int i = 0; i < input.Count; i++)
-        {
-            if (IsEven(input[i]))
-            {
-                evenNumbers.Add(input[i]);
-            }
-            else
-            {
-                oddNumbers.Add(input[i]);
-            }
-        }
-
-        return (evenNumbers, oddNumbers);
-    }
-
-    private bool IsEven(int number)
-    {
-        return number % 2 == 0;
-    }
-}
+```bash
+git cherry-pick commit-hash
 
 ```
 
-## **Code Review Impact**
+This command applies the specified commit to the target branch.
 
-The code review process and the subsequent implementation of feedback have led to the following improvements in the code:
+## **Example 3: Squashing Commits**
 
-1. The **`ProcessData()`** method has been renamed to **`SeparateEvenAndOddNumbers()`** for better clarity on its purpose.
-2. Variables **`p1`** and **`p2`** have been renamed to **`evenNumbers`** and **`oddNumbers`** to provide more context.
-3. The logic for checking even numbers has been moved to a separate method named **`IsEven()`**, making the code more modular and easier to understand.
-4. The method **`SeparateEvenAndOddNumbers()`** now returns the separated even and odd numbers as a tuple, providing a clearer and more functional approach to handling data.
+Squashing commits is useful when you want to combine multiple commits into a single commit. You can squash commits using interactive rebase:
 
-These changes have made the code more readable, maintainable, and adherent to best practices, showcasing the importance of code review in ensuring high-quality software.
+```bash
+git rebase -i HEAD~3
+
+```
+
+In the editor, change the command for the commits you want to squash from **`pick`** to **`squash`** or **`fixup`**. Save and close the editor. Git will then squash the specified commits into a single commit.
+
+## **Example 4: Reverting a Commit**
+
+Reverting a commit creates a new commit that undoes the changes made in a specific commit. To revert a commit, use the **`git revert`** command followed by the commit hash:
+
+```bash
+git revert commit-hash
+
+```
+
+This command will create a new commit that undoes the changes made in the specified commit.

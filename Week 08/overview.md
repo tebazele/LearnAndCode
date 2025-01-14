@@ -1,6 +1,6 @@
-# **Week 08: Error Handling**
+# **Week 8: Classes & Systems**
 
-This week, we will focus on the importance of error handling and how it contributes to the Quality Manifesto's focus on domain knowledge. We will learn best practices for handling exceptions and errors in software development, ensuring that our applications are robust, reliable, and user-friendly.
+This week, we will focus on the principles of organizing classes and systems, emphasizing how these concepts align with In Time Tec's commitment to modular, maintainable code and the Quality Manifesto's focus on technical excellence.
 
 ## **Table of Contents**
 
@@ -15,39 +15,36 @@ This week, we will focus on the importance of error handling and how it contribu
 
 By the end of this week, you should be able to:
 
-- Understand the importance of error handling in creating robust, reliable software
-- Apply best practices for handling exceptions and errors in your projects
-- Enhance your project by implementing appropriate error handling
-- Discuss the relationship between error handling and the Quality Manifesto's focus on domain knowledge
+- Understand the principles of organizing classes and systems for modularity and maintainability
+- Apply best practices for organizing classes and systems in your project
+- Refactor your project's classes and system architecture to improve modularity and maintainability
+- Discuss the relationship between class and system organization and the Quality Manifesto's emphasis on technical excellence
 
 ## **Reading Assignment**
 
-- Read Chapter 7 of Clean Code by Robert C. Martin.
+- Read Chapters 10 and 11 of Clean Code.
 
 ## **Resources**
 
-- **[Exception Handling Best Practices in .NET](https://stackify.com/csharp-exception-handling-best-practices/)**
-- **[A Definitive Guide to Handling Errors in JavaScript](https://kinsta.com/blog/errors-in-javascript/)**
-- **[Error Handling in Large .NET Projects](https://www.codeproject.com/Articles/9538/Exception-Handling-Best-Practices-in-NET)**
-- **[Clean Code and the Art of Exception Handling](https://www.toptal.com/abap/clean-code-and-the-art-of-exception-handling)**
-- **[Art of Clean Code — Error Handling](https://blog.devgenius.io/art-of-clean-code-error-handling-7951587eac98)**
+- **[System Design in Software Development](https://medium.com/the-andela-way/system-design-in-software-development-f360ce6fcbb9)**
+- **[Clean Code: Chapter 10 Classes](https://medium.com/the-command-line/clean-code-chapter-10-classes-98be694f1fa2)**
 
 ## **Weekly Assignment**
 
-1. Review your project and identify areas where error handling can be improved.
-2. Enhance your project by implementing appropriate error handling using best practices.
-3. Document the changes you made and their impact on your project in a brief report.
-4. Be prepared to share the changes you made and their impact on your project with your peers during your weekly meeting.
+1. Analyze your project's classes and system architecture to identify areas for improvement in modularity and maintainability.
+2. Refactor your project's classes and system architecture based on the principles learned from the reading assignment and resources.
+3. Document the changes you made to your project's classes and system architecture in a brief report.
+4. Be prepared to share the changes you made with your mentor during your weekly meeting and discuss the impact on modularity and maintainability.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with an example of the changes you made to your project and their impact. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-7
+- Submit a README file to the submissions folder for your cohort with a description of the changes you made to your project's classes and system architecture, as well as the reasons for those changes. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-11
 
 ## **Discussion Topics**
 
 During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Share examples of the error handling changes you made to your project.
-- Discuss the impact of your changes on the robustness, reliability, and user experience of your application.
-- Share challenges you faced while implementing error handling and how you overcame them.
-- Discuss the relationship between error handling and the Quality Manifesto's focus on domain knowledge.
+- Share the changes you made to your project's classes and system architecture, as well as the reasons for those changes.
+- Discuss the impact of the changes on modularity and maintainability.
+- Share challenges you faced while refactoring your project's classes and system architecture and how you overcame them.
+- Discuss the relationship between class and system organization and the Quality Manifesto's emphasis on technical excellence.

@@ -1,12 +1,10 @@
+# **Week 5: GIT - Introduction to Version Control**
 
-# **Week 5: Code Review & Technical Excellence**
-
-This week, we are focusing on the importance of code review in creating high-quality software, and how it aligns with In Time Tec's emphasis on technical excellence. We will also explore the relationship between code review and the Quality Manifesto's emphasis on clear technical documentation.
+This week, we will introduce version control using Git, aligning with In Time Tec's emphasis on collaboration, communication, and continuous integration and deployment.
 
 ## **Table of Contents**
 
 - **[Learning Objectives](#learning-objectives)**
-- **[Reading Assignment](#reading-assignment)**
 - **[Resources](#resources)**
 - **[Weekly Assignment](#weekly-assignment)**
 - **[Submission Guidelines](#submission-guidelines)**
@@ -16,38 +14,34 @@ This week, we are focusing on the importance of code review in creating high-qua
 
 By the end of this week, you should be able to:
 
-- Understand the importance of code review in creating high-quality software
-- Apply best practices for code review and feedback implementation
-- Conduct a code review with your mentor and implement the feedback
-- Discuss the relationship between code review and the Quality Manifesto's emphasis on clear technical documentation
-
-## **Reading Assignment**
-
-- Go through the articles provided in the resources section below. 
+- Understand the fundamentals of version control using Git
+- Apply best practices for using Git in your project
+- Perform basic version control tasks, such as branching, merging, and conflict resolution
+- Discuss the relationship between Git, collaboration, communication, and In Time Tec's commitment to continuous integration and deployment
 
 ## **Resources**
 
-- **[Google Engineering Practices Documentation: How to Do a Code Review](https://google.github.io/eng-practices/review/)**
-- **[Code Review Best Practices](https://www.kevinlondon.com/2015/05/05/code-review-best-practices.html)**
-- **[Code Review Guidelines for C# Programmers](https://www.codeproject.com/Articles/524235/CodeplusreviewplusguidelinesplusforplusC-23pluspr)**
-- **[30 Proven Code Review Best Practices from Microsoft](https://www.michaelagreiler.com/code-review-best-practices/)**
-- **[Youtube: How to Do Code Reviews Like a Human](https://www.youtube.com/watch?v=0t4_MfHgb_A)**
+- **[Git Documentation](https://git-scm.com/doc)**
+- **[Atlassian Git Tutorials](https://www.atlassian.com/git/tutorials)**
+- **[YouTube: Tools & Concepts for Mastering Version Control with Git](https://www.youtube.com/watch?v=Uszj_k0DGsg)**
 
 ## **Weekly Assignment**
 
-1. Conduct a code review of your project with your mentor and implement the feedback.
-2. Document the feedback you received and the changes you made in a brief report.
-3. Be prepared to share the feedback you received and the changes you made with your peers during your weekly meeting.
+1. Analyze how Git is being used in your project, and perform basic version control tasks such as branching, merging, and conflict resolution.
+2. Complete the basic section of the following Git tutorial: **[https://learngitbranching.js.org/?locale=en_US](https://learngitbranching.js.org/?locale=en_US)**
+3. Review your project's branching strategy and your experiences with the Git tutorial during your weekly meeting with your mentor.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with an example of the feedback you received and the changes you made. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - dallen-pyrah-week-4
+- Submit a README file to the submissions folder for your cohort with a description of your experiences with Git, and an overview of the branching strategy used in your project.
+- Discuss any challenges or insights you gained from completing the Git tutorial.
+- Open a PR with your name and week number, and your instructor will review the PR and provide comments. Feel free to engage with other students' PRs and generate a discussion. Example: jdoe-week-14.
 
 ## **Discussion Topics**
 
 During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Share examples of the feedback you received during your code review and the changes you made to your project.
-- Discuss the impact of your changes on code quality and maintainability.
-- Share challenges you faced while implementing the feedback and how you overcame them.
-- Discuss the relationship between code review and the Quality Manifesto's emphasis on clear technical documentation.
+- Share your experiences with Git and the branching strategy used in your project.
+- Discuss the impact of using Git on collaboration, communication, and continuous integration and deployment.
+- Share challenges you faced while learning and using Git and how you overcame them.
+- Discuss the relationship between Git, collaboration, communication, and In Time Tec's commitment to continuous integration and deployment.

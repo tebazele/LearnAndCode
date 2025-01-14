@@ -1,139 +1,95 @@
-# **Week 07: Organizing Objects and Data Structures - Example**
+# **Week 7: Code Review - Example**
 
-This README showcases examples of improving object and data structure organization within a project, with a focus on creating modular, maintainable code that aligns with the Quality Manifesto's emphasis on technical excellence.
+This README showcases an example of a code review process with a focus on improving code quality and maintainability. The purpose of this example is to demonstrate the positive impact of code review and implementing feedback on software quality and technical excellence.
 
 ## **Table of Contents**
 
-- **[Before Refactoring](#before-refactoring)**
-- **[After Refactoring](#after-refactoring)**
-- **[Changes Made](#changes-made)**
-- **[Impact of Changes](#impact-of-changes)**
+- **[Before Code Review](#before-code-review)**
+- **[Feedback from Code Review](#feedback-from-code-review)**
+- **[After Implementing Feedback](#after-implementing-feedback)**
+- **[Code Review Impact](#code-review-impact)**
 
-## **Before Refactoring**
+## **Before Code Review**
 
 ```cs
-public class Customer
+// Sample code before code review
+using System;
+using System.Collections.Generic;
+
+public class DataProcessor
 {
-    public int Id { get; set; }
-    public string Name { get; set; }
-    public string Email { get; set; }
-    public string Address { get; set; }
-
-    public void Save()
+    public void ProcessData(List<int> input)
     {
-        // Save customer to the database
-    }
+        List<int> p1 = new List<int>();
+        List<int> p2 = new List<int>();
 
-    public void SendEmail(string message)
-    {
-        // Send an email to the customer
-    }
-}
-
-public class Order
-{
-    public int Id { get; set; }
-    public int CustomerId { get; set; }
-    public DateTime OrderDate { get; set; }
-    public List<OrderItem> Items { get; set; }
-
-    public void Save()
-    {
-        // Save order to the database
+        for (int i = 0; i < input.Count; i++)
+        {
+            if (input[i] % 2 == 0)
+            {
+                p1.Add(input[i]);
+            }
+            else
+            {
+                p2.Add(input[i]);
+            }
+        }
     }
 }
 
 ```
 
-## **After Refactoring**
+## **Feedback from Code Review**
+
+1. Rename **`ProcessData()`** to a more descriptive name.
+2. Rename variables **`p1`** and **`p2`** to provide more context.
+3. Consider separating the logic for filtering even and odd numbers into separate methods.
+4. Consider returning the results instead of modifying the data in place.
+
+## **After Implementing Feedback**
 
 ```cs
-public class Customer
-{
-    public int Id { get; set; }
-    public string Name { get; set; }
-    public string Email { get; set; }
-    public string Address { get; set; }
-}
+// Sample code after implementing feedback from code review
+using System;
+using System.Collections.Generic;
 
-public interface ICustomerRepository
+public class DataProcessor
 {
-    void Save(Customer customer);
-}
-
-public interface IEmailService
-{
-    void SendEmail(string emailAddress, string message);
-}
-
-public class CustomerService
-{
-    private readonly ICustomerRepository _customerRepository;
-    private readonly IEmailService _emailService;
-
-    public CustomerService(ICustomerRepository customerRepository, IEmailService emailService)
+    public (List<int>, List<int>) SeparateEvenAndOddNumbers(List<int> input)
     {
-        _customerRepository = customerRepository;
-        _emailService = emailService;
+        List<int> evenNumbers = new List<int>();
+        List<int> oddNumbers = new List<int>();
+
+        for (int i = 0; i < input.Count; i++)
+        {
+            if (IsEven(input[i]))
+            {
+                evenNumbers.Add(input[i]);
+            }
+            else
+            {
+                oddNumbers.Add(input[i]);
+            }
+        }
+
+        return (evenNumbers, oddNumbers);
     }
 
-    public void SaveCustomer(Customer customer)
+    private bool IsEven(int number)
     {
-        _customerRepository.Save(customer);
-    }
-
-    public void SendEmailToCustomer(Customer customer, string message)
-    {
-        _emailService.SendEmail(customer.Email, message);
-    }
-}
-
-public class Order
-{
-    public int Id { get; set; }
-    public int CustomerId { get; set; }
-    public DateTime OrderDate { get; set; }
-    public List<OrderItem> Items { get; set; }
-}
-
-public interface IOrderRepository
-{
-    void Save(Order order);
-}
-
-public class OrderService
-{
-    private readonly IOrderRepository _orderRepository;
-
-    public OrderService(IOrderRepository orderRepository)
-    {
-        _orderRepository = orderRepository;
-    }
-
-    public void SaveOrder(Order order)
-    {
-        _orderRepository.Save(order);
+        return number % 2 == 0;
     }
 }
 
 ```
 
-## **Changes Made**
+## **Code Review Impact**
 
-- Separated data storage and business logic by introducing repository and service classes.
-- Introduced an **`ICustomerRepository`** interface to enable easier substitution of storage mechanisms.
-- Introduced an **`IEmailService`** interface to enable easier substitution of email providers.
+The code review process and the subsequent implementation of feedback have led to the following improvements in the code:
 
-## **Impact of Changes**
+1. The **`ProcessData()`** method has been renamed to **`SeparateEvenAndOddNumbers()`** for better clarity on its purpose.
+2. Variables **`p1`** and **`p2`** have been renamed to **`evenNumbers`** and **`oddNumbers`** to provide more context.
+3. The logic for checking even numbers has been moved to a separate method named **`IsEven()`**, making the code more modular and easier to understand.
+4. The method **`SeparateEvenAndOddNumbers()`** now returns the separated even and odd numbers as a tuple, providing a clearer and more functional approach to handling data.
 
-The changes made to the project have led to the following improvements:
-
-- The **`Customer`** and **`Order`** classes are now focused on their data representation, adhering to the Single Responsibility Principle.
-- The introduction of repository and service classes separates data storage and business logic, making the code more modular and maintainable.
-- By introducing interfaces for repositories and the email service, the project now adheres to the Dependency Inversion Principle, enabling easier substitution of storage mechanisms and email providers.
-
-These changes have made the code more readable, maintainable, and adherent to best practices, showcasing the importance of organizing objects and data structures in ensuring high-quality software.
-
-Following these improvements, future development tasks, such as adding new features or modifying existing ones, will be more straightforward. Additionally, these changes make the project more adaptable to potential updates in storage mechanisms, email providers, or other dependencies, as they can be easily replaced without impacting the core functionality of the application.
-
-By organizing objects and data structures effectively, we have ensured that our code is modular, maintainable, and efficient, aligning with the Quality Manifesto's emphasis on technical excellence. In summary, the changes made to the project showcase the positive impact of organizing objects and data structures in software development.
+These changes have made the code more readable, maintainable, and adherent to best practices, showcasing the importance of code review in ensuring high-quality software.

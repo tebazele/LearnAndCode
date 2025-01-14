@@ -1,6 +1,6 @@
-# **Week 11: Open/Closed Principle**
+# **Week 11: Organizing Objects and Data Structures part 2**
 
-This week, we are focusing on the Open/Closed Principle (OCP) and how it contributes to writing maintainable, extensible, and testable code, aligning with In Time Tec's emphasis on technical excellence. We will also explore the relationship between the OCP and the Quality Manifesto's focus on technical excellence.
+This week, we will explore the principles of organizing objects and data structures, connecting these concepts to In Time Tec's focus on modular, maintainable code and the Quality Manifesto's emphasis on technical excellence. We will learn best practices for designing and managing objects and data structures, ensuring that our software is adaptable, efficient, and easy to understand.
 
 ## **Table of Contents**
 
@@ -15,34 +15,37 @@ This week, we are focusing on the Open/Closed Principle (OCP) and how it contrib
 
 By the end of this week, you should be able to:
 
-- Understand the Open/Closed Principle and its importance in creating maintainable, extensible, and testable code
-- Apply the Open/Closed Principle to refactor your project code
-- Discuss the relationship between the Open/Closed Principle and the Quality Manifesto's focus on technical excellence
-Here are authoritative resources on the Open-Closed Principle:
+- Understand the importance of organizing objects and data structures in creating modular, maintainable code
+- Apply best practices for designing and managing objects and data structures
+- Refactor your project to improve object and data structure design
+- Discuss the relationship between organizing objects and data structures and the Quality Manifesto's emphasis on technical excellence
+
+## **Reading Assignment**
+
+- Read Chapter 6 of Clean Code by Robert C. Martin.
 
 ## **Resources**
 
-- **[Understanding SOLID: Open-Closed Principle - Dev.to](https://dev.to/tkarropoulos/the-open-closed-principle-a-guide-to-writing-maintainable-code-15gm)** - Comprehensive guide with practical code examples
-- **[Open-Closed Principle - Wikipedia](https://en.wikipedia.org/wiki/Open-closed_principle)** - Original definition by Bertrand Meyer and evolution of the principle
-- **[Open-Closed Principle in Java - GeeksForGeeks](https://www.geeksforgeeks.org/open-closed-principle-in-java-with-examples/)** - Practical implementation examples in Java
-- **[Mastering SOLID: Open-Closed Principle - LinkedIn](https://www.linkedin.com/pulse/solid-principles-python-open-closed-principle-mahdi-jafari)** - Modern interpretation with Python examples
-- **[Open-Closed Principle in Practice - HowToDoInJava](https://howtodoinjava.com/best-practices/open-closed-principle/)** - Real-world applications and best practices
+- **[Objects vs Data Structures](https://medium.com/hackernoon/objects-vs-data-structures-e380b962c1d2)**
+- **[Data Structures: A Practical Guide](https://www.freecodecamp.org/news/the-top-data-structures-you-should-know-for-your-next-coding-interview-36af0831f5e3/)**
+- **[Stackoverflow: Whats the difference between objects and data structures?](https://stackoverflow.com/questions/23406307/whats-the-difference-between-objects-and-data-structures)**
 
 ## **Weekly Assignment**
 
-1. Identify areas of your project where the Open/Closed Principle can be applied and refactor the code accordingly.
-2. Discuss your changes with your mentor during your weekly meeting.
-3. Be prepared to share your progress with your peers during your weekly meeting.
+1. Review your project and identify areas where the organization of objects and data structures can be improved.
+2. Refactor your project by applying best practices for object and data structure design.
+3. Document the changes you made and their impact on your project in a brief report.
+4. Be prepared to share the changes you made and their impact on your project with your peers during your weekly meeting.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with examples of the Open/Closed Principle you applied to your project and the changes you made. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - dallen-pyrah-week-5
+- Submit a README file to the submissions folder for your cohort with an example of the changes you made to your project and their impact. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-6
 
 ## **Discussion Topics**
 
 During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Share examples of the Open/Closed Principle you applied to your project and the changes you made.
-- Discuss the impact of your changes on code maintainability, extensibility, and testability.
-- Share challenges you faced while implementing the Open/Closed Principle and how you overcame them.
-- Discuss the relationship between the Open/Closed Principle and the Quality Manifesto's emphasis on technical excellence.
+- Share examples of the changes you made to your project's object and data structure organization.
+- Discuss the impact of your changes on code quality, maintainability, and efficiency.
+- Share challenges you faced while implementing the changes and how you overcame them.
+- Discuss the relationship between organizing objects and data structures and the Quality Manifesto's emphasis on technical excellence.
