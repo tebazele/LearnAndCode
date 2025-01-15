@@ -1,6 +1,6 @@
-# **Week 15: Unit Tests & Test-Driven Development**
+# **Week 15: Single Responsibility Principle**
 
-This week, we will explore the importance of unit testing and test-driven development, relating these practices to In Time Tec's focus on automated testing and the test automation pyramid.
+This week, we are focusing on the Single Responsibility Principle (SRP) and how it contributes to writing maintainable, extensible, and testable code, aligning with In Time Tec's emphasis on technical excellence. We will also explore the relationship between the SRP and the Quality Manifesto's focus on technical excellence.
 
 ## **Table of Contents**
 
@@ -15,38 +15,39 @@ This week, we will explore the importance of unit testing and test-driven develo
 
 By the end of this week, you should be able to:
 
-- Understand the importance of unit testing in ensuring high-quality software
-- Write unit tests for your project using a test framework
-- Apply the principles of test-driven development (TDD) to implement a new feature
-- Discuss the relationship between unit tests, TDD, and the test automation pyramid
+- Understand the Single Responsibility Principle and its importance in creating maintainable, extensible, and testable code
+- Apply the Single Responsibility Principle to refactor your project code
+- Discuss the relationship between the Single Responsibility Principle and the Quality Manifesto's focus on technical excellence
 
-## **Reading Assignment**
+Got it! Here’s an updated list of **English-language resources** for the **Single Responsibility Principle (SRP)** section, ensuring clarity and accessibility for English-speaking learners:
 
-- Read Clean Code: Chapter 9, "Unit Tests" by Robert C. Martin.
+---
+
+Here are authoritative resources on the Single Responsibility Principle:
 
 ## **Resources**
 
-- **[The Art of Writing Beautiful Unit Tests](https://levelup.gitconnected.com/4-rules-for-clean-expressive-and-reliable-unit-tests-d88d5db82b7c)**
-- **[Clean Code Tip: F.I.R.S.T. acronym for better unit tests](https://code4it.dev/cleancodetips/f-i-r-s-t-unit-tests/)**
-- **[What is Test Driven Development (TDD)?](https://www.guru99.com/test-driven-development.html)**
-- **[YouTube: Test Driven Development | Crash Course](https://www.youtube.com/watch?v=z6gOPonp2t0)**
+- **[Single Responsibility Principle - Wikipedia](https://en.wikipedia.org/wiki/Single-responsibility_principle)** - Comprehensive overview of SRP with Robert C. Martin's original definition
+- **[Single Responsibility in SOLID Design - GeeksforGeeks](https://www.geeksforgeeks.org/single-responsibility-in-solid-design-principle/)** - Practical examples and implementation details
+- **[Making the SRP Practical - HackerNoon](https://hackernoon.com/making-the-single-responsibility-principle-practical)** - In-depth analysis of practical applications
+- **[Understanding SOLID: SRP - Dev.to](https://dev.to/ggorantala/solid-single-responsibility-principle-with-examples-h0f)** - Clear explanations with code examples
+- **[The Single Responsibility Principle Revisited](https://thevaluable.dev/single-responsibility-principle-revisited/)** - Advanced discussion of SRP implementation
 
 ## **Weekly Assignment**
 
-1. Write unit tests for your project, ensuring comprehensive coverage of the most critical components.
-2. Implement a new feature in your project using test-driven development (TDD).
-3. Document the unit tests you wrote and the TDD process you followed in a brief report.
-4. Be prepared to share your experiences with unit testing and TDD during your weekly meeting with your mentor and peers.
+1. Identify areas of your project where the Single Responsibility Principle can be applied and refactor the code accordingly.
+2. Discuss your changes with your mentor during your weekly meeting.
+3. Be prepared to share your progress with your peers during your weekly meeting.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with examples of the unit tests you wrote and a summary of the TDD process you followed. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - dallen-pyrah-week-9
+- Submit a README file to the submissions folder for your cohort with examples of the Single Responsibility Principle you applied to your project and the changes you made. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - dallen-pyrah-week-5
 
 ## **Discussion Topics**
 
 During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Share your experiences with writing unit tests for your project.
-- Discuss the impact of unit testing on code quality and maintainability.
-- Share the TDD process you followed while implementing a new feature and the challenges you faced.
-- Discuss the relationship between unit tests, TDD, and the test automation pyramid.
+- Share examples of the Single Responsibility Principle you applied to your project and the changes you made.
+- Discuss the impact of your changes on code maintainability, extensibility, and testability.
+- Share challenges you faced while implementing the Single Responsibility Principle and how you overcame them.
+- Discuss the relationship between the Single Responsibility Principle and the Quality Manifesto's emphasis on technical excellence.

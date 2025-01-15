@@ -1,6 +1,6 @@
-# **Week 22: Event-Driven Architecture**
+# **Week 22: Design Patterns**
 
-Event-Driven Architecture (EDA) is fundamental to modern software development, powering everything from real-time notifications to complex microservices. Understanding EDA is crucial as it solves many common challenges in distributed systems, including real-time updates, system scalability, and loose coupling between services. Whether you're building a simple chat application or a complex e-commerce platform, you'll encounter event-driven patterns as they're used extensively in message queues, webhooks, pub/sub systems, and reactive programming.
+This week, we will explore various design patterns and their applications in software development, focusing on how these concepts align with In Time Tec's emphasis on technical excellence and the Quality Manifesto's focus on well-structured code.
 
 ## **Table of Contents**
 
@@ -15,61 +15,39 @@ Event-Driven Architecture (EDA) is fundamental to modern software development, p
 
 By the end of this week, you should be able to:
 
-- Understand core concepts of event-driven architecture
-- Identify key components: publishers, subscribers, and event brokers
-- Recognize when to apply event-driven patterns
-- Understand the differences between events, commands, and messages
-- Grasp common EDA patterns and anti-patterns
-- Identify real-world use cases for event-driven systems
+- Understand the purpose and benefits of design patterns in software development
+- Identify and differentiate between various design patterns
+- Apply appropriate design patterns to your project to improve code quality and maintainability
+- Discuss the relationship between design patterns and the Quality Manifesto's emphasis on well-structured code
 
 ## **Reading Assignment**
 
-- **[What is Event-Driven Architecture?](https://aws.amazon.com/event-driven-architecture/)**
-- **[Event-Driven Architecture Fundamentals](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven)**
-- **[Event-Driven Architecture Pattern](https://microservices.io/patterns/data/event-driven-architecture.html)**
-- **[The Power of Events: An Introduction to Event-Driven Systems](https://martinfowler.com/articles/201701-event-driven.html)**
+- Go through the articles provided in the resources section below.
 
 ## **Resources**
 
-**Video Tutorials:**
-- **[Event-Driven Architecture Explained](https://www.youtube.com/watch?v=DtuVN5g_e3k)**
-- **[Event-Driven Architecture in the Real World](https://www.youtube.com/watch?v=ksRCq0BJef8)**
-- **[Event-Driven Microservices](https://www.youtube.com/watch?v=moCcKZ_eHHs)**
-
-**Technical Documentation:**
-- **[Apache Kafka Documentation](https://kafka.apache.org/documentation/)**
-- **[RabbitMQ Concepts](https://www.rabbitmq.com/tutorials/amqp-concepts.html)**
-- **[AWS Event Bridge Patterns](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html)**
+- **[Patterns.dev](https://www.patterns.dev/posts)**
+- **[Refactoring Guru: Design Patterns](https://refactoring.guru/design-patterns)**
+- **[Sourcemaking: Design Patterns](https://sourcemaking.com/design_patterns)**
+- **[Tutorialspoint Design Patterns Overview](https://www.tutorialspoint.com/design_pattern/design_pattern_overview.htm)**
+- **[YouTube: 10 Design Patterns Explained in 10 Minutes](https://www.youtube.com/watch?v=tv-_1er1mWI)**
 
 ## **Weekly Assignment**
 
-1. Analyze an existing system (can be your current project) and identify:
-   - Potential use cases for events
-   - Components that could benefit from loose coupling
-   - Current tight coupling that could be improved with events
-
-2. Document your findings, including:
-   - Event examples with their producers and consumers
-   - Benefits of implementing EDA in this context
-   - Potential challenges and considerations
-   - Real-world scenarios where EDA would improve system performance or maintainability
+1. Go through the resources above and choose at least 3 design patterns that peak your interest.
+2. Write about your thoughts about those patterns and where they might be used. 
+3. Document the design patterns you liked and disliked, the reasons for choosing them, and the thoughts your wrote down in a brief report.
+4. Be prepared to share your experiences with the design patterns you choose in the meeting for this week.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort
-- Include your analysis and diagrams (if any)
-- Open a PR with your name and week number (Example: dallen-pyrah-week-22)
-- Review and comment on other students' submissions
+- Submit a README file to the submissions folder for your cohort. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-10
 
 ## **Discussion Topics**
 
-During your weekly meeting, be prepared to discuss:
+During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Differences between synchronous and asynchronous communication
-- Trade-offs between traditional request-response and event-driven patterns
-- Real-world examples of event-driven systems (e.g., social media feeds, e-commerce order processing)
-- Common challenges in implementing EDA
-- Best practices for event design and naming
-- Error handling and reliability in event-driven systems
-- How popular platforms use EDA (Netflix, Uber, LinkedIn)
-- Integration patterns with existing systems
+- Share the design patterns you applied in your project and the reasons for choosing them.
+- Discuss the impact of implementing design patterns on code quality and maintainability.
+- Share challenges you faced while implementing design patterns and how you overcame them.
+- Discuss the relationship between design patterns and the Quality Manifesto's emphasis on well-structured code.

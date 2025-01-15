@@ -1,6 +1,6 @@
-# **Week 19: API Design & Integration**
+# **Week 21: Unit Tests & Test-Driven Development**
 
-This week focuses on helping junior developers understand REST API fundamentals and best practices, preparing them to work effectively with APIs in real projects.
+This week, we will explore the importance of unit testing and test-driven development, relating these practices to In Time Tec's focus on automated testing and the test automation pyramid.
 
 ## **Table of Contents**
 
@@ -15,52 +15,38 @@ This week focuses on helping junior developers understand REST API fundamentals 
 
 By the end of this week, you should be able to:
 
-- Understand fundamental REST API principles and conventions
-- Identify common HTTP methods and status codes
-- Read and understand API documentation
-- Recognize REST API best practices and common pitfalls
-- Work with existing APIs effectively
+- Understand the importance of unit testing in ensuring high-quality software
+- Write unit tests for your project using a test framework
+- Apply the principles of test-driven development (TDD) to implement a new feature
+- Discuss the relationship between unit tests, TDD, and the test automation pyramid
 
 ## **Reading Assignment**
 
-- **[RESTful Web API Design](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)**
-- **[REST API Tutorial](https://restfulapi.net/)**
-- **[Best Practices for REST API Design](https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/)**
+- Read Clean Code: Chapter 9, "Unit Tests" by Robert C. Martin.
 
 ## **Resources**
 
-**Video Tutorials:**
-- **[REST API Concepts and Examples](https://www.youtube.com/watch?v=7YcW25PHnAA)**
-- **[REST API Design Best Practices](https://www.youtube.com/watch?v=MF9qGE2oPnE)**
-- **[What is a REST API?](https://www.youtube.com/watch?v=lsMQRaeKNDk)**
-
-**Documentation Examples:**
-- **[GitHub REST API Documentation](https://docs.github.com/en/rest)**
-- **[Twitter API Documentation](https://developer.twitter.com/en/docs/api-reference-index)**
-- **[Stripe API Documentation](https://stripe.com/docs/api)**
+- **[The Art of Writing Beautiful Unit Tests](https://levelup.gitconnected.com/4-rules-for-clean-expressive-and-reliable-unit-tests-d88d5db82b7c)**
+- **[Clean Code Tip: F.I.R.S.T. acronym for better unit tests](https://code4it.dev/cleancodetips/f-i-r-s-t-unit-tests/)**
+- **[What is Test Driven Development (TDD)?](https://www.guru99.com/test-driven-development.html)**
+- **[YouTube: Test Driven Development | Crash Course](https://www.youtube.com/watch?v=z6gOPonp2t0)**
 
 ## **Weekly Assignment**
 
-1. Review an existing public API documentation (choose from GitHub, Twitter, or Stripe)
-2. Document the following in your submission:
-   - Three examples of well-designed endpoints
-   - Common patterns in the API's error handling
-   - How the API handles authentication
-   - One thing you found interesting about the API design
+1. Write unit tests for your project, ensuring comprehensive coverage of the most critical components.
+2. Implement a new feature in your project using test-driven development (TDD).
+3. Document the unit tests you wrote and the TDD process you followed in a brief report.
+4. Be prepared to share your experiences with unit testing and TDD during your weekly meeting with your mentor and peers.
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with your API analysis
-- Open a PR with your name and week number (Example: dallen-pyrah-week-19)
-- Your instructor will review the PR and add comments
-- Review other students' PRs to learn from their analyses
+- Submit a README file to the submissions folder for your cohort with examples of the unit tests you wrote and a summary of the TDD process you followed. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - dallen-pyrah-week-9
 
 ## **Discussion Topics**
 
-During your weekly meeting, be prepared to discuss:
+During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Common REST API naming conventions you observed
-- Different authentication methods used in APIs
-- How APIs handle versioning
-- Best practices for error handling
-- The importance of clear API documentation
+- Share your experiences with writing unit tests for your project.
+- Discuss the impact of unit testing on code quality and maintainability.
+- Share the TDD process you followed while implementing a new feature and the challenges you faced.
+- Discuss the relationship between unit tests, TDD, and the test automation pyramid.
