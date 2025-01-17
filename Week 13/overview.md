@@ -1,6 +1,6 @@
-# **Week 13: Error Handling part 2**
+# **Week 13: Advanced Error Handling and Introduction to Error Reporting/Monitoring Services**
 
-This week, we will focus on the importance of error handling and how it contributes to the Quality Manifesto's focus on domain knowledge. We will learn best practices for handling exceptions and errors in software development, ensuring that our applications are robust, reliable, and user-friendly.
+This week, we will focus on Implementing and refining error handling techniques, and introduce error reporting/monitoring services thta you may encounter in your projects.
 
 ## **Table of Contents**
 
@@ -15,14 +15,14 @@ This week, we will focus on the importance of error handling and how it contribu
 
 By the end of this week, you should be able to:
 
-- Understand the importance of error handling in creating robust, reliable software
 - Apply best practices for handling exceptions and errors in your projects
 - Enhance your project by implementing appropriate error handling
-- Discuss the relationship between error handling and the Quality Manifesto's focus on domain knowledge
+- Evaluate the effectiveness of your error handling strategies
+- Understand the capabilities of error reporting/monitoring services like New Relic
 
 ## **Reading Assignment**
 
-- Read Chapter 7 of Clean Code by Robert C. Martin.
+- Read 2 or more of the articles in the following Resources. If neither C# or JavaScript are familiar to you, you are welcome to obtain a similar article based on another language.
 
 ## **Resources**
 
@@ -31,6 +31,8 @@ By the end of this week, you should be able to:
 - **[Error Handling in Large .NET Projects](https://www.codeproject.com/Articles/9538/Exception-Handling-Best-Practices-in-NET)**
 - **[Clean Code and the Art of Exception Handling](https://www.toptal.com/abap/clean-code-and-the-art-of-exception-handling)**
 - **[Art of Clean Code — Error Handling](https://blog.devgenius.io/art-of-clean-code-error-handling-7951587eac98)**
+- **[Getting Started with New Relic](https://docs.newrelic.com/docs/errors-inbox/getting-started/)**
+- **[Logging Errors to New Relic in .Net using Serilog](https://github.com/newrelic/newrelic-logenricher-dotnet/blob/main/src/NewRelic.LogEnrichers.Serilog/README.md)**
 
 ## **Weekly Assignment**
 
@@ -50,4 +52,4 @@ During your weekly meeting with your mentor and peers, be prepared to discuss th
 - Share examples of the error handling changes you made to your project.
 - Discuss the impact of your changes on the robustness, reliability, and user experience of your application.
 - Share challenges you faced while implementing error handling and how you overcame them.
-- Discuss the relationship between error handling and the Quality Manifesto's focus on domain knowledge.
+- Introduce the capabilities of error reporting/monitoring services like New Relic and discuss how they can be used to improve your project.
