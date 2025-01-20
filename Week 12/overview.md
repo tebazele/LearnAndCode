@@ -1,4 +1,4 @@
-# **Week 12: Error Handling**
+# **Week 12: Introduction to Error Handling**
 
 This week, we will focus on the importance of error handling and how it contributes to the Quality Manifesto's focus on domain knowledge. We will learn best practices for handling exceptions and errors in software development, ensuring that our applications are robust, reliable, and user-friendly.
 
@@ -16,8 +16,7 @@ This week, we will focus on the importance of error handling and how it contribu
 By the end of this week, you should be able to:
 
 - Understand the importance of error handling in creating robust, reliable software
-- Apply best practices for handling exceptions and errors in your projects
-- Enhance your project by implementing appropriate error handling
+- Learn the fundamentals of exception handling and error management
 - Discuss the relationship between error handling and the Quality Manifesto's focus on domain knowledge
 
 ## **Reading Assignment**
@@ -34,10 +33,8 @@ By the end of this week, you should be able to:
 
 ## **Weekly Assignment**
 
-1. Review your project and identify areas where error handling can be improved.
-2. Enhance your project by implementing appropriate error handling using best practices.
-3. Document the changes you made and their impact on your project in a brief report.
-4. Be prepared to share the changes you made and their impact on your project with your peers during your weekly meeting.
+1. Find an example of good and bad error handling for both frontend(user-facing) and backend(dev-facing) errors be prepared to share these in this weeks discussion.
+2. Review your project and identify areas where error handling can be improved.
 
 ## **Submission Guidelines**
 
@@ -47,7 +44,5 @@ By the end of this week, you should be able to:
 
 During your weekly meeting with your mentor and peers, be prepared to discuss the following topics:
 
-- Share examples of the error handling changes you made to your project.
-- Discuss the impact of your changes on the robustness, reliability, and user experience of your application.
-- Share challenges you faced while implementing error handling and how you overcame them.
+- Share the examples of the good and bad error handling you discovered.
 - Discuss the relationship between error handling and the Quality Manifesto's focus on domain knowledge.
