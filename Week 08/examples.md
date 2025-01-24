@@ -1,12 +1,11 @@
-# **Week 8: Classes & Systems - Examples**
+# **Week 8: Classes - Examples**
 
-This README provides examples related to organizing classes and systems with a focus on modularity and maintainability. These examples demonstrate how applying principles learned from Clean Code and other resources can result in improvements to your codebase.
+This README provides examples related to organizing classes with a focus on modularity and maintainability. These examples demonstrate how applying principles learned from Clean Code and other resources can result in improvements to your codebase.
 
 ## **Table of Contents**
 
 - **[Example 1: Improving Class Organization](#example-1-improving-class-organization)**
-- **[Example 2: Separation of Concerns in System Design](#example-2-separation-of-concerns-in-system-design)**
-- **[Example 3: Dependency Management](#example-3-dependency-management)**
+- **[Example 2: Dependency Management](#example-3-dependency-management)**
 
 ## **Example 1: Improving Class Organization**
 
@@ -66,31 +65,7 @@ public class EmailSender
 
 In the initial example, the **`UserManager`** class has multiple responsibilities: creating users, retrieving users, and sending emails. After refactoring, the responsibilities are separated into three classes: **`UserCreator`**, **`UserRepository`**, and **`EmailSender`**. This separation adheres to the Single Responsibility Principle and results in more maintainable code.
 
-## **Example 2: Separation of Concerns in System Design**
-
-Before:
-
-```lua
-|---------------------|
-|    Web Application  |
-|---------------------|
-
-```
-
-After refactoring:
-
-```lua
-|------------------|    |--------------------|    |---------------------|
-|  Web Application |<-->|  Business Services |<-->|  Data Access Layer  |
-|------------------|    |--------------------|    |---------------------|
-
-```
-
-**Explanation:**
-
-In the initial example, the web application handles all aspects of the system, including presentation, business logic, and data access. After refactoring, the system is divided into three separate layers: the web application (presentation layer), the business services (business logic layer), and the data access layer. This separation of concerns leads to better modularity, making it easier to maintain and evolve the system.
-
-## **Example 3: Dependency Management**
+## **Example 2: Dependency Management**
 
 Before:
 
