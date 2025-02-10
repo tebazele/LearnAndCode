@@ -8,8 +8,8 @@ The curriculum spans 27 weeks, with each topic building upon previous concepts:
 
 **Foundational Engineering Practices** 
 - **[Week 1: Introduction to Quality Manifesto & Clean Code Principles](Week%2001/overview.md)** - Learn about In Time Tec's Quality Manifesto and foundational Clean Code concepts
-- **[Week 2: Foundational AI Development/Prompt Engineering](Week%2002/overview.md)** - Master AI tools and prompt engineering for enhanced development
-- **[Week 3: Meaningful Names](Week%2003/overview.md)** - Understand the importance of clear, descriptive naming conventions
+- **[Week 2: Meaningful Names](Week%2002/overview.md)** - Understand the importance of clear, descriptive naming conventions
+- **[Week 3: Foundational AI Development/Prompt Engineering](Week%2003/overview.md)** - Master AI tools and prompt engineering for enhanced development
 - **[Week 4: Functions](Week%2004/overview.md)** - Learn to write clean, efficient, and maintainable functions
 - **[Week 5: GIT - Introduction](Week%2005/overview.md)** - Master basic version control concepts and practices
 - **[Week 6: GIT - Advanced Techniques](Week%2006/overview.md)** - Explore advanced Git workflows and collaboration
