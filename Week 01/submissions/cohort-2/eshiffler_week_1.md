@@ -1,0 +1,11 @@
+# Learn & Code Week 1 - Erin Shiffler
+
+## Reflective Thoughts
+The first chapter of Clean Code gave voice to some of the problems I've seen lately in our project. It's great to see my frustrations are common issues that have solutions. The principle that hit home the most to me is that clean code is readable by others. As I am a new dev, I love seeing code that is legible and easy to understand. I have certainly seen the opposite where I spend so much time just trying to understand what one line is doing before moving onto the next and feeling like there's no relation at all. Unclean code with poor naming adds unnecessary confusion. 
+
+## Project
+I will use the Life's Abundance project primarily for Learn & Code. This is a services partner that is an e-commerce business. We have been mostly building out the backend of the website and a few applications using C# and sql stored procedures in .NET. There are many databases that need to be accessed for different things. We're using OrderCloud, onpram SQL DB, and Access DB for the majority of our work. But there are more DBs for other areas of the business. 
+
+## Identify which areas of your codebase are well-structured and where improvements are needed. What aspects of your project do you wish to delve deeper into during this course?
+I appreciate this project has many microservices for different uses or applications. It's been my first experience having a larger project broken out into different microservices that call to each other as needed. 
+There is a lot of unused code in the code base due to limited time to refactor legacy code needed for current functionality. Some of the code was diverted prior to our project. It can be unclear sometimes what code is functional and what is not; especially when following the rabbit hole to understand how something used to work in order to get context on how it needs to be refactored. An improvement would be to clean up the files and have proper notation as to what the function is doing. 
