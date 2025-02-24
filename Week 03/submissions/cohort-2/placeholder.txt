@@ -1,0 +1,20 @@
+I am using my BCI project to use AI feature while delevopling my code
+In BCI project we are allowd to use AWS Q for develop AI tool and github copilot
+
+
+## Suggestions
+
+I have been using AWS Q Developer as my AI tool in my project. 
+It is integrated with VS Code, which I use for writing templates.
+The tool automatically provides suggestions whenever I need, that can be applied by pressing the tab which is very cool
+
+## Refactoring 
+
+I will also use Q develoer tool to refactor my code.
+Additionally, AWS Q Developer helps with code generation, debugging, and optimizing performance.
+It also improves efficiency by reducing manual effort, and seamlessly integrates with AWS services, making cloud-based development more streamlined.
+
+##Github copilot
+
+I used Github copilot for troubleshooting, I feet it is more effiecien than Q developer tool for troubleshooting
+I will use the copilot to provide the input with specific format which will reduce a lot of mannual effort
