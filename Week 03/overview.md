@@ -1,4 +1,4 @@
-# **Week 2: Foundational AI Development/Prompt Engineering for Developers**
+# **Week 3: Foundational AI Development/Prompt Engineering for Developers**
 
 This week, we are focusing on how developers can leverage AI tools and prompt engineering techniques to enhance their research and development processes. We will explore core concepts, best practices, and practical applications of AI in software development.
 
