@@ -1,47 +1,50 @@
-Experimenting with AI-Powered Developer Tools
+# Experimenting with AI-Powered Developer Tools
+
 During this week, I integrated AI-assisted development tools into my workflow while working on a plugin designed to support crime victims by providing assistance and guidance. The primary goal was to enhance the efficiency of development tasks such as debugging, code refactoring, and documentation generation.
 
-Tools Used:
-GitHub Copilot – Assisted with code suggestions and function completions
-Perplexity AI – Used for researching best practices in secure data handling
-Cursor AI IDE – Provided AI-powered debugging and enhanced autocomplete functionality
-Prompt Engineering for Development Tasks
-1. Code Refactoring
-Prompt:
+## Tools Used:
+- GitHub Copilot – Assisted with code suggestions and function completions
+- Perplexity AI – Used for researching best practices in secure data handling
+- Cursor AI IDE – Provided AI-powered debugging and enhanced autocomplete functionality
+
+## Prompt Engineering for Development Tasks
+
+### 1. Code Refactoring
+**Prompt:**  
 "Refactor the following Python function to improve readability and efficiency while maintaining the logic. Ensure it follows best practices for handling sensitive user data securely."
 
-Usage:
+**Usage:**  
 I applied this prompt while improving an API endpoint that processes victim case reports. Copilot suggested better error handling, streamlined logging, and optimized database queries.
 
-2. Documentation Generation
-Prompt:
+### 2. Documentation Generation
+**Prompt:**  
 "Generate detailed documentation for a Python function that handles secure user authentication in a crime victim assistance plugin. Include a docstring with parameters, return values, and security considerations."
 
-Usage:
+**Usage:**  
 The AI-generated documentation significantly improved the clarity of function descriptions, making it easier for future developers to understand the authentication flow.
 
-3. Bug Fixing
-Prompt:
+### 3. Bug Fixing
+**Prompt:**  
 "Identify potential security vulnerabilities in this Python Flask API function that processes victim reports. Suggest fixes following OWASP security guidelines."
 
-Usage:
+**Usage:**  
 Cursor AI highlighted possible security loopholes, such as improper input validation and missing CSRF protection. Based on the suggestions, I implemented parameter sanitization and session token validation.
 
-Comparison of AI Tools
+## Comparison of AI Tools
+- GitHub Copilot was the most helpful for code generation and refactoring.
+- Perplexity AI excelled at finding research-backed insights on security best practices.
+- Cursor AI was particularly useful for debugging and improving code structure.
 
-GitHub Copilot was the most helpful for code generation and refactoring.
-Perplexity AI excelled at finding research-backed insights on security best practices.
-Cursor AI was particularly useful for debugging and improving code structure.
-Effectiveness of AI Tools in My Development Process
-Improvements:
+## Effectiveness of AI Tools in My Development Process
 
-Faster development cycles – AI suggestions reduced the time spent debugging.
-Better code quality – Enhanced security measures based on AI recommendations.
-Improved documentation – Auto-generated explanations helped streamline knowledge sharing.
-Challenges Encountered:
+### Improvements:
+- Faster development cycles – AI suggestions reduced the time spent debugging.
+- Better code quality – Enhanced security measures based on AI recommendations.
+- Improved documentation – Auto-generated explanations helped streamline knowledge sharing.
 
-Some AI-generated suggestions were not always contextually correct and required manual review.
-Cursor AI occasionally provided redundant debugging hints that were already addressed.
-Summary & Future Enhancements
+### Challenges Encountered:
+- Some AI-generated suggestions were not always contextually correct and required manual review.
+- Cursor AI occasionally provided redundant debugging hints that were already addressed.
+
+## Summary & Future Enhancements
 Integrating AI-powered tools significantly enhanced my development workflow, particularly in refactoring, debugging, and ensuring security best practices. Moving forward, I plan to fine-tune prompt strategies and explore additional AI-powered security audit tools to further improve the reliability of the crime victim assistance plugin.
-
