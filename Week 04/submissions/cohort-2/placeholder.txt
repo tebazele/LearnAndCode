@@ -36,7 +36,7 @@ function toggleSubtype(executionContext) {
 
 ---
 
- **Refactored Function: SubtypeVisibility**  
+ **Refactored Function: toggleSubtype**  
 
  Improvements in the Refactored Code  
 More readable condition checking 
@@ -50,7 +50,7 @@ Improved structure and maintainability
 
 Refactored Code:
 javascript
-function updateSubtypeVisibility(executionContext) {
+function toggleSubtype(executionContext) {
     let formContext = executionContext.getFormContext();
     let contactType = formContext.getAttribute("iris_contacttype").getValue();
     let subtypeControl = formContext.getControl("iris_subtype");
