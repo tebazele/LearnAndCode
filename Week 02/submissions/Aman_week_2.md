@@ -67,9 +67,3 @@ Impact: The updated column names make the query more intuitive and self-explanat
 Summary of Improvements
 
 Applying meaningful names throughout my codebase significantly improved its readability, maintainability, and overall quality. By renaming variables, functions, classes, and database columns with more descriptive and intuitive names, I made the code easier to understand for both current and future developers. These changes align with clean code principles and best practices outlined in "Clean Code" by Robert C. Martin.
-
-Submission Details
-
-Filename: aman-week-2.md
-
-Pull Request: Opened under "Week 2: Meaningful Names"
