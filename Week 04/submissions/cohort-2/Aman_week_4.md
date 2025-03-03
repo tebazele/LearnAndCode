@@ -23,7 +23,7 @@ void ProcessVictimReport(VictimData victimData)
 {  
     // Process victim report  
 }
-##Improvement: The function name now clearly describes its purpose.
+## Improvement: The function name now clearly describes its purpose.
 
 2. Breaking Down Large Functions
 Before:
