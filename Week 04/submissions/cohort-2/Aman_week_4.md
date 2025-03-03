@@ -23,7 +23,7 @@ void ProcessVictimReport(VictimData victimData)
 {  
     // Process victim report  
 }
-Improvement: The function name now clearly describes its purpose.
+##Improvement: The function name now clearly describes its purpose.
 
 2. Breaking Down Large Functions
 Before:
@@ -43,7 +43,7 @@ void GenerateReport(VictimData victimData)
     // Save to database  
     SaveToDatabase(report);  
 }
-Issue: This function does multiple things—extracting data, formatting, and saving—which violates the Single Responsibility Principle.
+##Issue: This function does multiple things—extracting data, formatting, and saving—which violates the Single Responsibility Principle.
 
 After:
 
@@ -60,7 +60,7 @@ void GenerateVictimReport(VictimData victimData)
     string report = ExtractVictimInfo(victimData);  
     SaveToDatabase(report);  
 }
-Improvement: The logic is now split into smaller, more manageable functions, making it easier to read and maintain.
+##Improvement: The logic is now split into smaller, more manageable functions, making it easier to read and maintain.
 
 3. Eliminating Redundant Logic
 Before:
@@ -79,7 +79,7 @@ bool ValidateUserInput(Dictionary<string, string> userData)
     }  
     return false;  
 }
-Issue: This function has unnecessary nested conditions, making it harder to read.
+##Issue: This function has unnecessary nested conditions, making it harder to read.
 
 After:
 
