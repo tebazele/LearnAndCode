@@ -1,69 +1,61 @@
-Week 2: Meaningful Names
+README - Meaningful Names in Crime Victim Assistance Plugin
 
-Review and Refactoring of Codebase
+Reviewing and Improving Naming in My Codebase
+This week, I focused on refining the names of variables, functions, and classes in my crime victim assistance plugin to enhance readability and maintainability. Initially, some names were too generic or unclear, making the code harder to follow. By applying best practices from Clean Code, I improved naming conventions to make the code more intuitive.
 
-Changes Made to Improve Naming in My Code
-
-1. Refactoring Variable Names
-
+Before and After Examples
+1. Improving Variable Names
 Before:
 
-data = get_records()
-
+python
+Copy
+Edit
+case_list = get_cases()
+Issue: The name case_list was too generic and didn’t indicate what kind of cases were being retrieved.
 After:
 
-customer_transactions = get_customer_transactions()
-
-Impact: The new name provides clarity on what the data represents, improving readability and reducing ambiguity.
-
-2. Renaming Functions for Better Clarity
-
+python
+Copy
+Edit
+open_victim_cases = get_open_victim_cases()
+Improvement: The new name clarifies that the function retrieves only open cases related to victims.
+2. Enhancing Function Names
 Before:
 
-def processData(inputData):
-
+python
+Copy
+Edit
+def process_data(d):
+    # Some processing logic
+Issue: process_data is too vague and does not convey what kind of data is being processed.
 After:
 
-def transform_customer_data(raw_customer_data):
-
-Impact: The new function name explicitly describes what the function does, making it easier for developers to understand its purpose at a glance.
-
-3. Improving Class Names
-
+python
+Copy
+Edit
+def anonymize_victim_reports(victim_data):
+    # Logic to remove sensitive information from victim reports
+Improvement: The new name explicitly describes the function’s purpose, making it clear that victim reports are being anonymized.
+3. Refining Class Names
 Before:
 
-class PluginHandler:
-
+python
+Copy
+Edit
+class User:
+Issue: A generic User class name doesn’t differentiate between different types of users in the system.
 After:
 
-class DataSyncPluginManager:
+python
+Copy
+Edit
+class VictimAdvocate:
+Improvement: This new name clarifies that the class represents victim advocates, not just any user.
+Impact of Meaningful Names on Code Quality
+Improved Readability: The code is now easier to understand, reducing the need for additional comments.
+Better Maintainability: Future developers (including myself) can quickly grasp the purpose of functions and variables.
+Reduced Ambiguity: By avoiding generic names, the risk of misinterpreting what a function or variable does is minimized.
+Summary
+Refactoring my code with meaningful names has made it significantly clearer and more maintainable. The changes ensure that anyone reading the code can quickly understand its purpose without extensive explanations. This exercise reinforced the importance of intentional naming in writing clean, professional code.
 
-Impact: The new name specifies that this class is managing a plugin related to data synchronization, making it more meaningful in the context of the project.
-
-4. Refactoring Constants for Better Understanding
-
-Before:
-
-MAX = 50
-
-After:
-
-MAX_ALLOWED_CONNECTIONS = 50
-
-Impact: The new name clarifies what the constant represents, preventing potential confusion and making maintenance easier.
-
-5. Enhancing Database Column Naming
-
-Before:
-
-SELECT id, dt, amt FROM transactions;
-
-After:
-
-SELECT transaction_id, transaction_date, transaction_amount FROM transactions;
-
-Impact: The updated column names make the query more intuitive and self-explanatory, reducing the need for additional documentation.
-
-Summary of Improvements
-
-Applying meaningful names throughout my codebase significantly improved its readability, maintainability, and overall quality. By renaming variables, functions, classes, and database columns with more descriptive and intuitive names, I made the code easier to understand for both current and future developers. These changes align with clean code principles and best practices outlined in "Clean Code" by Robert C. Martin.
+Would love to hear feedback from my peers on other naming improvements I could make!
