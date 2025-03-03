@@ -1,18 +1,19 @@
-Reviewing and Improving Functions in My Codebase
-This week, I focused on refining function names, optimizing efficiency, and improving readability in my crime victim assistance plugin. Some functions were too long, contained redundant logic, or had vague names, making them harder to maintain. By applying best practices from Clean Code, I made the functions more concise, clear, and reusable.
+# Reviewing and Improving Functions in My Codebase
 
-Before and After Examples
-1. Improving Function Names
-Before:
+This week, I focused on refining function names, optimizing efficiency, and improving readability in my crime victim assistance plugin. Some functions were too long, contained redundant logic, or had vague names, making them harder to maintain. By applying best practices from *Clean Code*, I made the functions more concise, clear, and reusable.
 
-csharp
-Copy
-Edit
+## Before and After Examples
+
+### 1. Improving Function Names
+
+**Before:**
+```csharp
 void Handle(object v)  
 {  
     // Process victim report  
 }
 Issue: Handle is too vague—it doesn’t explain what is being handled.
+
 After:
 
 csharp
@@ -23,6 +24,7 @@ void ProcessVictimReport(VictimData victimData)
     // Process victim report  
 }
 Improvement: The function name now clearly describes its purpose.
+
 2. Breaking Down Large Functions
 Before:
 
@@ -42,6 +44,7 @@ void GenerateReport(VictimData victimData)
     SaveToDatabase(report);  
 }
 Issue: This function does multiple things—extracting data, formatting, and saving—which violates the Single Responsibility Principle.
+
 After:
 
 csharp
@@ -58,6 +61,7 @@ void GenerateVictimReport(VictimData victimData)
     SaveToDatabase(report);  
 }
 Improvement: The logic is now split into smaller, more manageable functions, making it easier to read and maintain.
+
 3. Eliminating Redundant Logic
 Before:
 
@@ -76,6 +80,7 @@ bool ValidateUserInput(Dictionary<string, string> userData)
     return false;  
 }
 Issue: This function has unnecessary nested conditions, making it harder to read.
+
 After:
 
 csharp
@@ -86,12 +91,11 @@ bool ValidateUserInput(Dictionary<string, string> userData)
     return !string.IsNullOrWhiteSpace(userData.GetValueOrDefault("name")) &&  
            !string.IsNullOrWhiteSpace(userData.GetValueOrDefault("email"));  
 }
-
 Improvement: The refactored version is more concise and performs the same logic in a cleaner way.
+
 Impact of Function Improvements on Code Quality
 Enhanced Readability: Functions now have clear, descriptive names and concise logic.
 Better Maintainability: Smaller functions make it easier to debug and modify code without affecting unrelated logic.
 Improved Reusability: Modular functions can be reused in different parts of the application.
 Summary
-By refining function design, I improved the overall structure and readability of my code. These changes align with clean code principles and reinforce the Quality Manifesto’s emphasis on clear technical documentation.
-This exercise highlighted the importance of writing small, well-named, and efficient functions for long-term maintainability.
+By refining function design, I improved the overall structure and readability of my code. These changes align with clean code principles and reinforce the Quality Manifesto’s emphasis on clear technical documentation. This exercise highlighted the importance of writing small, well-named, and efficient functions for long-term maintainability.
