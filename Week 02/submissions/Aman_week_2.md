@@ -1,55 +1,63 @@
-README - Meaningful Names in Crime Victim Assistance Plugin
-
-Reviewing and Improving Naming in My Codebase
-This week, I focused on refining the names of variables, functions, and classes in my crime victim assistance plugin to enhance readability and maintainability. Initially, some names were too generic or unclear, making the code harder to follow. By applying best practices from Clean Code, I improved naming conventions to make the code more intuitive.
+##Reviewing and Improving Naming in My Codebase
+This week, I focused on refining the names of variables, functions, and classes in my crime victim assistance plugin to enhance readability and maintainability. Initially, some names were too generic or unclear, making the code harder to follow. By applying best practices from Clean Code, I improved naming conventions to make the code more intuitive and self-explanatory.
 
 Before and After Examples
 1. Improving Variable Names
 Before:
 
-python
+csharp
 Copy
 Edit
-case_list = get_cases()
-Issue: The name case_list was too generic and didn’t indicate what kind of cases were being retrieved.
+var caseList = GetCases();
+Issue: The name caseList is too generic and does not indicate what kind of cases are being retrieved.
 After:
 
-python
+csharp
 Copy
 Edit
-open_victim_cases = get_open_victim_cases()
+var openVictimCases = GetOpenVictimCases();
 Improvement: The new name clarifies that the function retrieves only open cases related to victims.
 2. Enhancing Function Names
 Before:
 
-python
+csharp
 Copy
 Edit
-def process_data(d):
-    # Some processing logic
-Issue: process_data is too vague and does not convey what kind of data is being processed.
+void ProcessData(object data)  
+{  
+    // Some processing logic  
+}
+Issue: ProcessData is too vague and does not convey what kind of data is being processed.
 After:
 
-python
+csharp
 Copy
 Edit
-def anonymize_victim_reports(victim_data):
-    # Logic to remove sensitive information from victim reports
+void AnonymizeVictimReports(VictimData victimData)  
+{  
+    // Logic to remove sensitive information from victim reports  
+}
 Improvement: The new name explicitly describes the function’s purpose, making it clear that victim reports are being anonymized.
 3. Refining Class Names
 Before:
 
-python
+csharp
 Copy
 Edit
-class User:
+class User  
+{  
+    // Represents a user  
+}
 Issue: A generic User class name doesn’t differentiate between different types of users in the system.
 After:
 
-python
+csharp
 Copy
 Edit
-class VictimAdvocate:
+class VictimAdvocate  
+{  
+    // Represents a victim advocate in the system  
+}
 Improvement: This new name clarifies that the class represents victim advocates, not just any user.
 Impact of Meaningful Names on Code Quality
 Improved Readability: The code is now easier to understand, reducing the need for additional comments.
