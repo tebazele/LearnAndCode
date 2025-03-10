@@ -1,0 +1,8 @@
+Week 5 Assignment
+
+I've been using Git for the past few years in a couple of projects.
+I primarily use Git for version control, tracking changes, and collaborating on projects. 
+The repository is structured with a main branch and other supporting branches. 
+BCI will follow a trunk-based branching strategy.
+Also in BCI we are using GitLab as source Coude repository where I use GIT very Often
+BCI is using GitLab CI CD to deploy resouced in AWS cloud environment where I use GIT commands very often in my project
