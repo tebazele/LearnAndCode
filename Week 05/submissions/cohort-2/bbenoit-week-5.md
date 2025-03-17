@@ -1,0 +1,11 @@
+# Relationship with Git
+
+When I was learning Git in school, I didn't really engage with it since we never really used it for projects or anything. I didn't have any practical application to really learn it, so I disengaged. Then, when I started working with more teams, git was essential. However, I didn't really know how to use it. I resorted to using github desktop and never really learned good practices and actual knowledge of git. However, we had so much version control issues that I had to investigate and find a solution. We encountered lost work because people were overriding certain changes. With working with Unity, the .scene file was unable to have manual merge conflicts resolved (and even if we could get in the codebase, it was not easily readable and we wouldn't know what we were picking). It was one or the other. So, I devised a plan to have a "branch" within the unity folder structures so that people only worked on a single scene file in the first place, then merges for a "main scene" would be their own task that we could keep track of.
+
+This process was very helpful (when people did it), but I soon started taking lessons from my 400 level classes to make sure things were a bit smoother. I tried my had at project management and building small precise tasks that could be created and PR'd. It would be easier to track issues with builds or to go back to a previous version without destroying loads of work (or cherry picking). 
+
+So, our process became simple. Take a small task. Do what it says. Make a PR. Have someone look at it (make sure it does what it does ideally by jumping into the branch and doing manual QA). Approve and (squash and) merge. We weren't git people. So, our strategy for merge conflict resolution was to build a system where we would never have a merge conflict. 
+
+# Takeaways from Tutorial
+
+I actually hadn't done much with rebasing. Before, I never really knew what it was (besides that it was an option). I don't think I really understand best practice surrounding it, but it's good to know more about what it is and what it does.
