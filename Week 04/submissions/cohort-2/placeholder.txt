@@ -52,3 +52,84 @@ Code reusability
 Maintainability
 Consistency
 Scalability
+=======
+
+Issues in the Original Code
+1. Redundant null checks – The original function checks if (contactType == null || contactType.length === 0), but does not simplify the condition.  
+2. Index-based check (`contactType[0]`) – The function assumes `contactType` is an array and directly accesses its first element, which can be risky.  
+
+ **Original Code:**
+javascript
+function toggleSubtype(executionContext) {
+    var formContext = executionContext.getFormContext();
+    var contactType = formContext.getAttribute("iris_contacttype").getValue();
+    console.log("contactType:", contactType);
+
+    var subtypeControl = formContext.getControl("iris_subtype");
+    var subtypeAttribute = formContext.getAttribute("iris_subtype");
+
+    if (contactType == null || contactType.length === 0) {
+        console.log("Contact Type is null or empty.");
+        subtypeControl.setVisible(false);
+        subtypeAttribute.setValue(null);
+        subtypeAttribute.setRequiredLevel("none");
+        return;
+    }
+
+    if (contactType[0] === 722310000) {
+        console.log("Contact Type is Agency Asso. Showing Subtype field.");
+        subtypeControl.setVisible(true);
+        subtypeAttribute.setRequiredLevel("required");
+    } else {
+        console.log("Contact Type is not Agency Asso. Hiding Subtype field.");
+        subtypeControl.setVisible(false);
+        subtypeAttribute.setValue(null);
+        subtypeAttribute.setRequiredLevel("none");
+    }
+}
+
+
+---
+
+ **Refactored Function: toggleSubtype**  
+
+ Improvements in the Refactored Code  
+More readable condition checking 
+   - Instead of if (contactType == null || contactType.length === 0), we use if (!contactType || contactType.length === 0), which is more concise and handles falsy values properly.  
+
+More reliable way to check for a specific value
+   - Instead of contactType[0] === 722310000`, we use contactType.includes(722310000), which is safer in case contactType contains multiple values.  
+
+Improved structure and maintainability  
+   - The function is structured with clear separation between different conditions, making it easier to read and modify.   
+
+Refactored Code:
+javascript
+function toggleSubtype(executionContext) {
+    let formContext = executionContext.getFormContext();
+    let contactType = formContext.getAttribute("iris_contacttype").getValue();
+    let subtypeControl = formContext.getControl("iris_subtype");
+    let subtypeAttribute = formContext.getAttribute("iris_subtype");
+
+    // Handle null or empty contactType
+    if (!contactType || contactType.length === 0) {
+        console.log("Contact Type is null or empty.");
+        subtypeControl.setVisible(false);
+        subtypeAttribute.setValue(null);
+        subtypeAttribute.setRequiredLevel("none");
+        return;
+    }
+
+    let isAgencyAssociate = contactType.includes(722310000);
+
+    if (isAgencyAssociate) {
+        console.log("Contact Type is Agency Associate. Showing Subtype field.");
+        subtypeControl.setVisible(true);
+        subtypeAttribute.setRequiredLevel("required");
+    } else {
+        console.log("Contact Type is not Agency Associate. Hiding Subtype field.");
+        subtypeControl.setVisible(false);
+        subtypeAttribute.setValue(null);
+        subtypeAttribute.setRequiredLevel("none");
+    }
+}
