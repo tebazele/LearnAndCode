@@ -1,0 +1,43 @@
+
+Overview  
+This presents my experience with AI-powered developer tools in my development workflow. I experimented with **GitHub Copilot, Perplexity, and Cursor**, focusing on tasks 
+like code refactoring, documentation generation, and debugging. AI assistance proved to be a valuable asset, improving efficiency and learning, but human intervention remained 
+essential for ensuring quality.
+
+Tools Used  
+
+1. GitHub Copilot – Used for code completion and refactoring, providing quick suggestions for improving code readability and maintainability.  
+2. Perplexity – Used for debugging and knowledge retrieval, helping understand coding issues and their fixes.  
+3. Cursor – Used for documentation generation, automating the process of writing structured comments and explanations for the code.  
+
+ Prompts and Usage Examples  
+
+ 1. Code Refactoring (GitHub Copilot) 
+- Initial Prompt: Improve this function. 
+- Refined Prompt: Refactor this C# function to enhance readability without changing its behavior. 
+- Final Prompt: Refactor this C# function to make it more readable and maintainable while keeping the logic intact. Use concise syntax where possible.
+
+ Example: A function for calculating discounts was refactored from a multi-line format to a more concise ternary operation.  
+
+ 2. Documentation Generation (Cursor)
+- Prompt: Generate a concise XML documentation comment for this C# method.  
+- Example:  generated structured comments describing method functionality, parameters, and return values, ensuring clarity for future developers.  
+
+ 3. Debugging (Perplexity)
+- Prompt: Why does this JavaScript function return 'undefined'?  
+- Example:  correctly identified a missing `return` statement and suggested adding it, resolving the issue.  
+
+ 4. Real-world Debugging Example (GitHub Copilot & Perplexity) 
+- Issue: A missing `BillNumber` assignment in a C# project.  
+- AI’s Help: Suggested pre-checking `BillNumber` and assigning a valid value before processing.  
+- Outcome: The fix prevented null errors and ensured data consistency.  
+
+
+Impact on Development Process
+- Efficiency Gains: AI tools significantly reduced time spent on repetitive coding tasks, such as writing boilerplate documentation and debugging common issues.  
+- Improved Learning: AI provided insights into best practices and alternative approaches to coding problems.  
+- Challenges: Some AI-generated suggestions were incorrect or inefficient, requiring manual review.  
+
+ Conclusion 
+AI-powered tools greatly enhance productivity by automating repetitive tasks and providing real-time assistance. However, AI is not perfect—human intervention is necessary to 
+verify correctness, apply contextual knowledge, and ensure high-quality code. 
