@@ -6,3 +6,5 @@ What is your most commonly used git command
 -Dallen Pyrah: git commit -m "stuff" --no-verify
 -Simran Bhella: git commit
 -Caleb MacQueen: Fetch + Checkout
+-Joe Calvi: fetch --all
+-Brandon Benoit: git push -u origin "branch-name"
