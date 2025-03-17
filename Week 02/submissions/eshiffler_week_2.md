@@ -1,4 +1,4 @@
-# Learn & Code Week 1 - Erin Shiffler
+# Learn & Code Week 2 - Erin Shiffler
 
 ## **Before Refactoring**
 
