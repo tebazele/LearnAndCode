@@ -1,3 +1,58 @@
+Refactoring AWS Resource Creation
+
+To improve reusability and maintainability, I have refactored AWS resource creation by packaging constructs into AWS CodeArtifact. 
+This allows for everyone to use these constructs across multiple accounts by simply calling them and passing the required values.
+
+##Approach
+
+Encapsulate AWS respurce creation into reusable constructs or functions\
+I have packages all the templates, pushed into AWS code artifact and made them available for use in multile aws accounts
+
+##usage 
+
+Dynamically pass values while calling these constructs
+
+
+##Define a constructs
+
+import * as cdk from 'aws-cdk-lib';
+import * as s3 from 'aws-cdk-lib/aws-s3';
+import { Construct } from 'constructs';
+
+export interface S3BucketProps {
+  bucketName: string;
+  versioned?: boolean;
+}
+
+export class S3BucketConstruct extends Construct {
+  constructor(scope: Construct, id: string, props: S3BucketProps) {
+    super(scope, id);
+
+    new s3.Bucket(this, 'MyBucket', {
+      bucketName: props.bucketName,
+      versioned: props.versioned ?? true,
+      removalPolicy: cdk.RemovalPolicy.RETAIN,
+    });
+  }
+}
+
+using this constructor
+
+import {S3BucketConstruct}
+const props = {
+    bucketName: "your-buckert-nmae,
+}
+
+new Bucket(app, "id", {
+    env
+})
+
+##Benifits of this approach
+Code reusability
+Maintainability
+Consistency
+Scalability
+=======
 
 Issues in the Original Code
 1. Redundant null checks – The original function checks if (contactType == null || contactType.length === 0), but does not simplify the condition.  
@@ -78,5 +133,3 @@ function toggleSubtype(executionContext) {
         subtypeAttribute.setRequiredLevel("none");
     }
 }
-
-
