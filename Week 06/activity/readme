@@ -2,5 +2,6 @@ Playing around with git
 
 What is your most commonly used git command
 -Taylor Isaacson: Pull
+-Christian McMullin: git checkout a-different-branch
 -Dallen Pyrah: git commit -m "stuff" --no-verify
--Brandon Benoit: git push -u origin "branch-name"
+-Simran Bhella: git commit
