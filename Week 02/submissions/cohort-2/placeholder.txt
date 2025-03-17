@@ -1,0 +1,61 @@
+I have been working on my BCI Projects
+
+I have not yet get a chance yo add meaning full names in my project since I am working on wrting template which has meaning full properties
+So, I worked on by adding menaing full names in refactor code since it is written by passing the alphabets 
+
+let users = [];
+
+// Function to add a user object to the array
+function addUser(name, age, address) {
+    let user = { name: name, age: age, address: address };
+    users.push(user);
+}
+
+// Function to find a user object by name
+function findUserByName(name) {
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].name === name) {
+            return users[i];
+        }
+    }
+    return null;
+}
+
+// Function to update a user's age and address by name
+function updateUserByName(name, newAge, newAddress) {
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].name === name) {
+            users[i].age = newAge;
+            users[i].address = newAddress;
+        }
+    }
+}
+
+// Function to delete a user object by name
+function deleteUserByName(name) {
+    for (let i = 0; i < users.length; i++) {
+        if (users[i].name === n) {
+            users.splice(i, 1);
+            return;
+        }
+    }
+}
+
+// Add some data
+addUser('John', 30, 'john@doe.com');
+addUser('Jane', 25, 'jane@doe.com');
+addUser('Bob', 35, 'bob@doe.com');
+
+// Print data
+for (let i = 0; i < users.length; i++) {
+    console.log('Name: ' + users[i].name + ', Age: ' + users[i].age + ', Email: ' + users[i].address);
+}
+
+// Find a user
+let foundUser = findUserByName('Jane');
+if (foundUser != null) {
+    console.log('Found user: ' + foundUser.name + ', Age: ' + foundUser.age + ', Email: ' + foundUser.address);
+}
+
+// Update a user
+updateUserByName('John', 31, 'john@doe.com');
