@@ -5,3 +5,4 @@ What is your most commonly used git command
 -Christian McMullin: git checkout a-different-branch
 -Dallen Pyrah: git commit -m "stuff" --no-verify
 -Simran Bhella: git commit
+-Joe Calvi: fetch --all
