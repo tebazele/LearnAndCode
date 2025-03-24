@@ -1,0 +1,35 @@
+# Week 3 Assignment -- AI and Prompt Engineering
+
+### Prompts Examples
+* What are some best practices for managing game states in a fixed-level turn based roguelike game built in Rust?
+* How can I refactor this large block of code into smaller, more reusable functions?
+* How can I simplify conditionals in my game logic to improve maintainability?
+* What are some strategies for naming functions and variables to improve readability in my Rust codebase?
+
+### AI Tools Tested
+* ChatGPT 
+    * Strengths: Great for detailed explanations, code refactoring, and debugging suggestions
+    * Weaknesses: Does not analyze live codebases directly
+* Cursor
+    * Strengths: Auto-completes code and suggests small refactors inline
+    * Weaknesses: Works best for smaller code snippets, struggles with high-level design
+* Copilot
+    * Strengths: Provides quick AI assistance in the browser, useful for research and concept validation
+    * Weaknesses: Limited in-depth technical feedback compared to ChatGPT
+
+### Prompt Design Choices
+1. Being Specific
+    * Instead of "How do I improve my code?", I asked "How can I simplify conditionals in my game logic?"
+    * This reduced vague responses and gave me actionable suggestions
+
+2. Adding Context
+* Including "Rust", "roguelike game", and "turn-based" in my prompts helped the AI give more relevant responses
+
+3. Iterative Refinement
+    * I started broad (e.g., "How do I optimize performance?") and refined based on feedback (e.g., "What Rust profiling tools can help optimize my game loop?")
+    * This improved accuracy and reduced generic responses
+
+### Impact of AI on my Development Process
+* Faster Debugging & Refactoring – AI quickly spotted redundant code and suggested more efficient structures
+* Better Game Architecture – AI proposed enum-based game states, making transitions smoother
+* More Learning & Exploration – AI not only provided solutions but also explained why they were effective, helping me deepen my Rust knowledge
