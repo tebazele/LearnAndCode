@@ -2,7 +2,7 @@
 
   Yes, it is modular and I even daresay Clean™ to have an AbstractWidgetFactoryBuilder that creates an IWidgetable using approx. 500 one-argument, one-line setter functions to build it from scratch, but it hurts the soul. People are moving away from such a paradigm. Slowly, yes, but surely. In fact, our dearest Uncle Bob He/Himself is now a Functional Programmer. He moved from Java and now primarily uses an FP language called Clojure. This is all true [0].
 
-  Thus, I have decided to take a step in his shoes, and use a language called F#. A similar equivalent for C# as Clojure is to F# (for these purposes, at least). The refactoring I do is not by class, but by function.
+  Thus, I have decided to take a step in his shoes, and use a language called F#. A similar equivalent for C# as Clojure is to Java (for these purposes, at least). The refactoring I do is not by class, but by function.
 
   You now see the dilemma. What is the FP equivalent of class refactoring? Probably module refactoring. Okay. Now let’s start.
 
