@@ -30,14 +30,11 @@ By the end of this week, you should be able to:
 
 ## **Weekly Assignment**
 
-1. Analyze your project's system architecture to identify areas for improvement in modularity and maintainability.
-2. Refactor your project's system architecture based on the principles learned from the reading assignment and resources.
-3. Document the changes you made to your project's system architecture in a brief report.
-4. Be prepared to share the changes you made with your mentor during your weekly meeting and discuss the impact on modularity and maintainability.
+1. Finish refactoring the example we shared in week 8 around classes and submit for review in week 9. 
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with a description of the changes you made to your project's system architecture, as well as the reasons for those changes. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-09
+- Submit your assignment to the submissions folder for week 9, it should be fully refactored with some comments around why you made certian changes. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-09
 
 ## **Discussion Topics**
 
