@@ -3,7 +3,8 @@ My example comes from the project I am working on from Netacent, an example of c
 Migrating data from a legacy system, there are several sources from which to create a single table of system Users.
 
 1. Pulling Audit User ID's from the first table where the Username does not currently exist in the User IDMap table:
-   SELECT DISTINCT s.[AUDIT_USER_ID],
+```sql
+SELECT DISTINCT s.[AUDIT_USER_ID],
 	'dbo.L1P_A_TABLE.TABLE.AUDIT_USER_ID'
 FROM [ConversionCleansed].[dbo].[L1P_A_TABLE] s
 LEFT JOIN [IDMap].[UserIDMap] m ON
@@ -11,7 +12,7 @@ LEFT JOIN [IDMap].[UserIDMap] m ON
 WHERE m.[UserName] IS NULL AND
 	s.[AUDIT_USER_ID] IS NOT NULL;
 
-2. Pull users from other tables:
+3. Pull users from other tables:
 
 SELECT DISTINCT s.[AUDIT_USER_ID],
 	'dbo.L1P_A_PAYMENT.AUDIT_USER_ID'
@@ -20,8 +21,11 @@ LEFT JOIN [IDMap].[UserIDMap] m ON
 	m.[UserName] = s.[AUDIT_USER_ID]
 WHERE m.[UserName] IS NULL AND
 	s.[AUDIT_USER_ID] IS NOT NULL;
+```
 
-3. Insert User information into a Transform Table:
+2. Insert User information into a Transform Table:
+
+```sql
 INSERT INTO [Transform].[Central_Application_User]
 (
 	[USERNAME],
@@ -42,8 +46,10 @@ SELECT upt.[TAB_SEARCH_ARGUMENT] as [USERNAME],
 	upt.[AUDIT_DATE],
 	upt.[AUDIT_TIME]
 FROM [ConversionCleansed].[dbo].[L1P_A_TABLE__UPT] upt
+```
 
-4. Pull from the Transform table and IDMap table to create the data for the Migrated User data
+3. Pull from the Transform table and IDMap table to create the data for the Migrated User data
+```sql
 INSERT INTO [Export].[Central_Application_User] (
 	[UserID],
 	[Username],
@@ -73,3 +79,4 @@ LEFT JOIN [DC].[IDMap].[UserIDMap] um ON
 	um.[UserName] = cau.[USERNAME]
 LEFT JOIN [DC].[IDMap].[UserIDMap] um2 ON
 	um2.[UserName] = cau.AUDIT_USER_ID
+```
