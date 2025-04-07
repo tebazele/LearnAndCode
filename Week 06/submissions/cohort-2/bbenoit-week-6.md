@@ -1,0 +1,7 @@
+# Git Strategy (Branching)
+
+While I don't have anything new regarding our strategy, I really like the Git Flow described on the FreeCodeCamp video. Historically, I am use to working on multiple devices, so pushing commits frequently on a single branch then squash & merging was a logical solution. With a commit load of one per 'task', this aforementioned strategy doesn't work too well, or at least it can get very disorganized very quickly. Having a methodology of "feature development (branch)" which may be completed in bulk (over the course of several commits - whether updates or task completions). They may also be broken up into more bite sized pieces for more constant integration. To me, how these features are broken up is up to the project manager. So, as a developer, I think having a branch focused on the feature, commiting to that, then making a PR to bring that feature into the dev/staging branch is a solid approach. 
+
+# Lessons from tutorial
+
+The interative rebasing was really cool. I still am unsure how to really maximize its usage, but understanding that everything is just a branchable linked list makes things easy to understand - and how there are tons of tools to reconfigure it as need be.

@@ -1,0 +1,5 @@
+## Branching strategy used in my poject
+
+In my project, we use a trunk-based branching strategy. We create a branch from the main branch, update it with the latest changes, and once it's approved by the reviewers, we merge it back into the main branch.
+
+It's also quite interesting to explore advanced Git concepts like rebase, cherry-pick, and stash.
