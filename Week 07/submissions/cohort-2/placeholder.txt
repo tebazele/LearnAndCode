@@ -1,0 +1,19 @@
+In the BCI project, we have a code review meeting every Thursday to discuss new coding methods.
+
+Before raising a pull request (PR), we ensure everything is aligned by running:
+
+npm run lint
+
+npm run format (to maintain correct spacing and formatting)
+
+Implementing new code review methods in the project has been an interesting experience.
+
+When reviewing someone’s PR, I focus on the following key aspects:
+
+Documentation – Ensuring proper documentation is in place.
+
+Naming – Verifying clear and meaningful names for variables, functions, and components.
+
+Complexity – Checking for unnecessary complexity and suggesting simplifications.
+
+Functionality – Ensuring the code works as expected and meets requirements.
