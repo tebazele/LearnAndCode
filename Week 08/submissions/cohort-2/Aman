@@ -1,0 +1,92 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+public class OrderProcessor
+{
+    private readonly int _orderId;
+    private readonly string _customerName;
+    private readonly List<Item> _items = new List<Item>();
+    private readonly Dictionary<string, int> _inventory = new Dictionary<string, int>
+    {
+        { "apple", 100 },
+        { "banana", 50 }
+    };
+    private double _discount;
+
+    private class Item
+    {
+        public string Name { get; init; }
+        public double Price { get; init; }
+        public int Quantity { get; init; }
+    }
+
+    public OrderProcessor(int orderId, string customerName)
+    {
+        _orderId = orderId;
+        _customerName = customerName;
+    }
+
+    public void AddItem(string name, double price, int quantity)
+    {
+        if (_inventory.TryGetValue(name, out int availableStock) && availableStock >= quantity)
+        {
+            _items.Add(new Item { Name = name, Price = price, Quantity = quantity });
+            _inventory[name] -= quantity;
+        }
+        else
+        {
+            Console.WriteLine($"Not enough {name} in stock. Requested: {quantity}, Available: {_inventory.GetValueOrDefault(name, 0)}");
+        }
+    }
+
+    public void SetDiscount(double discountAmount)
+    {
+        _discount = discountAmount;
+    }
+
+    public double CalculateTotal()
+    {
+        double subtotal = _items.Sum(item => item.Price * item.Quantity);
+        return subtotal - _discount;
+    }
+
+    public string GenerateInvoice()
+    {
+        var invoice = new StringBuilder();
+        invoice.AppendLine($"Invoice for Order #{_orderId}");
+        invoice.AppendLine($"Customer: {_customerName}");
+        invoice.AppendLine("Items:");
+
+        foreach (var item in _items)
+        {
+            invoice.AppendLine($"{item.Name} - {item.Quantity} x ${item.Price:F2} = ${(item.Price * item.Quantity):F2}");
+        }
+
+        invoice.AppendLine($"Discount: ${_discount:F2}");
+        invoice.AppendLine($"Total: ${CalculateTotal():F2}");
+        return invoice.ToString();
+    }
+
+    public string GetInventoryStatus()
+    {
+        var status = new StringBuilder("Inventory Status:");
+        foreach (var (name, quantity) in _inventory)
+        {
+            status.AppendLine($"{name}: {quantity} remaining");
+        }
+        return status.ToString();
+    }
+
+    public static void Main()
+    {
+        var order = new OrderProcessor(1, "John Doe");
+        order.AddItem("apple", 1.0, 5);
+        order.AddItem("banana", 0.5, 3);
+        order.SetDiscount(2.0);
+
+        Console.WriteLine(order.GenerateInvoice());
+        Console.WriteLine(order.GetInventoryStatus());
+    }
+}
