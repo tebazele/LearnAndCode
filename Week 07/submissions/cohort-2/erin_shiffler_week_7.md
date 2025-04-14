@@ -1,0 +1,4 @@
+# Learn & Code Week 7 - Erin Shiffler
+
+## Code Review Feedback
+This past week I have primarily been tasked with BA/PM work and haven't coded much. The small ticket I did pick up provided some feedback on standard practices for our particular project that I was not aware of. This check that I was able to implement took care of a concern I had that I didn't know how to address. This helped me learn how to address issues like this in future tickets for this project and is something I can implement in all future projects. The feedback also brought to light a silly mistake I had made that I can put on my developer checklist going forward in order to avoid this mistake I have made before. I appreciated this tip from the reading as it can help build my confidence in software development. These types of little mistakes that I know better can make me feel foolish at times so this will help alleviate this going forward. 
