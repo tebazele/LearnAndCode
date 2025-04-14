@@ -1,3 +1,198 @@
+meenakshigajjala-week-7
+Review from the Mentor:
+
+1)The current implementation could be improved by refactoring the query to use the executionContext framework, aligning it 
+with the approach used in other plugins instead of relying on a queryExpression. This change would also allow us to use 
+early-bound entities rather than late-bound, improving code maintainability and reducing potential runtime errors. 
+2)Additionally, a null check should be added to prevent exceptions when accessing certain fields that might be null. 
+3)Using IrisReduction instead of Entity would enhance readability, making the code more intuitive. Furthermore, since the 
+mental health method is only used in one plugin file, it would be better to move it from DataHelpers into 
+BillLineItemPlugin.cs, ensuring a more streamlined structure. However, keeping the reduction deletion plugin in 
+DataHelpers makes sense, as it will also be needed for the benefit amount remaining plugin.
+
+Before Code Review:
+ 
+
+        #region Mental Health Benifit Max Limit
+        private static void AfterCreate_ValidateMentalHealthBenifitMaxLimit(ICDSPluginExecutionContext executionContext, IrisBillLineItem target, EntityReference createdId)
+        {
+            _ = executionContext ?? throw new ArgumentNullException(nameof(executionContext));
+
+            var processName = $"{nameof(BillLineItemPlugins)}.{nameof(AfterCreate_ValidateMentalHealthBenifitMaxLimit)}";
+            executionContext.Trace($"Entered {processName}");
+
+            _ = target ?? throw new ArgumentNullException(nameof(target));
+
+            executionContext.Trace($"Entered {target.IrisBenefitName}");
+
+            target = DataHelpers.ValidateMentalHealthBillineItemAmount(executionContext, target);
+
+            executionContext.Trace($"Exiting After Data Helpers {processName}");
+        }
+
+        private static void AfterUpdate_ValidateMentalHealthBenifitMaxLimit(ICDSPluginExecutionContext executionContext, IrisBillLineItem target)
+        {
+            _ = executionContext ?? throw new ArgumentNullException(nameof(executionContext));
+
+            var processName = $"{nameof(BillLineItemPlugins)}.{nameof(AfterUpdate_ValidateMentalHealthBenifitMaxLimit)}";
+            executionContext.Trace($"Entered {processName}");
+
+            _ = target ?? throw new ArgumentNullException(nameof(target));
+
+            IrisBillLineItem preMergedTarget = executionContext.PreMergedTarget.ToEntity<IrisBillLineItem>() ?? throw new ArgumentNullException(nameof(executionContext.PreImage));
+
+            executionContext.Trace($"Before Entering into Data Helpers Function");
+            preMergedTarget = DataHelpers.ValidateMentalHealthBillineItemAmount(executionContext, preMergedTarget , true); 
+
+            executionContext.Trace($"Exiting After Data Helpers {processName}");
+        }
+        #endregion Mental Health Benifit Max Limit
+
+    }
+}
+
+After Code Review:
+
+
+
+        #region Mental Health Benifit Max Limit
+        private static void AfterCreate_ValidateMentalHealthBenifitMaxLimit(ICDSPluginExecutionContext executionContext, IrisBillLineItem target, EntityReference createdId)
+        {
+            _ = executionContext ?? throw new ArgumentNullException(nameof(executionContext));
+
+            var processName = $"{nameof(BillLineItemPlugins)}.{nameof(AfterCreate_ValidateMentalHealthBenifitMaxLimit)}";
+            executionContext.Trace($"Entered {processName}");
+
+            _ = target ?? throw new ArgumentNullException(nameof(target));
+
+            executionContext.Trace($"Entered {target.IrisBenefitName}");
+
+            target = ValidateMentalHealthBillineItemAmount(executionContext, target);
+
+            executionContext.Trace($"Exiting After Data Helpers {processName}");
+        }
+
+        private static void AfterUpdate_ValidateMentalHealthBenifitMaxLimit(ICDSPluginExecutionContext executionContext, IrisBillLineItem target)
+        {
+            _ = executionContext ?? throw new ArgumentNullException(nameof(executionContext));
+
+            var processName = $"{nameof(BillLineItemPlugins)}.{nameof(AfterUpdate_ValidateMentalHealthBenifitMaxLimit)}";
+            executionContext.Trace($"Entered {processName}");
+
+            _ = target ?? throw new ArgumentNullException(nameof(target));
+
+            IrisBillLineItem preMergedTarget = executionContext.PreMergedTarget.ToEntity<IrisBillLineItem>() ?? throw new ArgumentNullException(nameof(executionContext.PreImage));
+
+            executionContext.Trace($"Before Entering into Data Helpers Function");
+            preMergedTarget = ValidateMentalHealthBillineItemAmount(executionContext, preMergedTarget , true); 
+
+            executionContext.Trace($"Exiting After Data Helpers {processName}");
+        }
+        #endregion Mental Health Benifit Max Limit
+
+        public static IrisBillLineItem ValidateMentalHealthBillineItemAmount(ICDSPluginExecutionContext executionContext, IrisBillLineItem lineItem, bool isUpdate = false)
+        {
+            executionContext.Trace($"Claimant Name: {lineItem.IrisCaseClaimantId?.Id}");
+
+            // Fetch Benefit Type to check if it's "Mental Health"
+            IrisBenefitType benefitType = DataHelpers.GetBenefitTypeFromBenefit(executionContext, lineItem.IrisBenefit, selectFields => new
+            {
+                selectFields.IrisBenefitTypeId,
+                selectFields.IrisName
+            });
+
+            executionContext.Trace($"Benefit Type: {benefitType.IrisName}");
+
+            if (benefitType.IrisName == "Mental Health")
+            {
+                executionContext.Trace($"Entered into Mental Health Condition");
+                IList<IrisBillLineItem> billLineItems = executionContext.OrganizationService.Query<IrisBillLineItem>()
+                 .Select(fields => new { fields.IrisApprovedAmount })
+                 .WhereAll(billLineItemsResult => billLineItemsResult
+                     .Attribute(IrisBillLineItem.Fields.IrisCaseClaimantId).IsEqualTo(lineItem.IrisCaseClaimantId.Id)
+                     .Attribute(IrisBillLineItem.Fields.IrisBenefit).IsEqualTo(lineItem.IrisBenefit.Id)
+                     .Attribute(IrisBillLineItem.Fields.Statuscode).IsEqualTo(2))
+                 .RetrieveAll();
+
+                executionContext.Trace($"Number of Approved Bill Line Items Retrieved: {billLineItems.Count}");
+
+                // Calculate the total approved amount from IrisApprovedAmount
+                decimal totalApprovedAmount = billLineItems.Sum(item =>
+                {
+                    if (item.Contains(IrisBillLineItem.Fields.IrisApprovedAmount))
+                    {
+                        return (decimal)item[IrisBillLineItem.Fields.IrisApprovedAmount];
+                    }
+                    return 0;
+                });
+
+                executionContext.Trace($"Total Approved Amount (Mental Health): {totalApprovedAmount}");
+
+
+                // Get the amount of the new line item
+                if (lineItem.IrisBillLineItemAmount != null)
+                {
+                    decimal newLineItemAmount = lineItem.IrisBillLineItemAmount.Value;
+                    executionContext.Trace($"New Line Item Amount: {newLineItemAmount}");
+
+                    decimal remainingAmount = 500 - totalApprovedAmount;
+                    executionContext.Trace($"Remaining Amount Allowed: {remainingAmount}");
+
+                    // If adding the new amount exceeds the $500 limit, apply a reduction
+                    if ((remainingAmount > 0) && (remainingAmount < newLineItemAmount))
+                    {
+                        decimal percentageToReduce = (remainingAmount / newLineItemAmount) * 100;
+                        executionContext.Trace($"Percentage to Reduce: {percentageToReduce}");
+
+                        // If it's an update, first delete any existing reduction records
+                        if (isUpdate)
+                        {
+                            DataHelpers.DeleteExistingReduction(executionContext, lineItem);
+                            executionContext.Trace("Existing Reduction Record Deleted.");
+                        }
+
+                        IrisReduction newReduction = new IrisReduction
+                        {
+                            IrisPercentage = percentageToReduce,
+                            IrisType = IrisReduction.eIrisType.InsufficientBenefitBalance,
+                            IrisRegardingObjectId = new EntityReference(IrisBillLineItem.EntityLogicalName, lineItem.Id)
+                        };
+
+                        executionContext.OrganizationService.Create(newReduction);
+                        executionContext.Trace($"Reduction Record Created Successfully.");
+
+                    }
+                    else if (remainingAmount == 0)
+                    {
+                        decimal percentage = 100;
+                        // If it's an update, first delete any existing reduction records
+                        if (isUpdate)
+                        {
+                            DataHelpers.DeleteExistingReduction(executionContext, lineItem);
+                            executionContext.Trace("Existing Reduction Record Deleted.");
+                        }
+
+                        IrisReduction newReduction = new IrisReduction
+                        {
+                            IrisPercentage = percentage,
+                            IrisType = IrisReduction.eIrisType.InsufficientBenefitBalance,
+                            IrisRegardingObjectId = new EntityReference(IrisBillLineItem.EntityLogicalName, lineItem.Id)
+                        };
+
+                        executionContext.OrganizationService.Create(newReduction);
+                        executionContext.Trace($"Reduction Record Created Successfully.");
+                    }
+
+
+                }
+            }
+
+            return lineItem;
+        }
+
+
+
+
 In the BCI project, we have a code review meeting every Thursday to discuss new coding methods.
 
 Before raising a pull request (PR), we ensure everything is aligned by running:
