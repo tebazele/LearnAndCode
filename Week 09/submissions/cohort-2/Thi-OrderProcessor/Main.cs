@@ -5,6 +5,8 @@ using System.Text;
 
 public static void Main(string[] args)
 {
+    Main(string[] args)
+    {
         Order order = new Order("John Doe");
         Inventory inventory = new Inventory();
         inventory.AddItem("Apple", 100);
@@ -15,4 +17,5 @@ public static void Main(string[] args)
 
         Console.WriteLine(orderProcessor.GenerateInvoice());
         Console.WriteLine(inventory.GetInventoryStatus());
+    }
 }

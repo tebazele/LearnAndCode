@@ -39,20 +39,10 @@ public class OrderProcessor
         foreach (var item in order.items)
         {
             invoice.AppendLine($"{item.Name} - {item.Quantity} x ${item.Price:F2} = ${item.Price * item.Quantity:F2}");
+            inventory.RemoveItem(item.Name, item.Quantity);
         }
         invoice.AppendLine($"Discount: ${discount:F2}");
         invoice.AppendLine($"Total: ${CalculateTotal():F2}");
         return invoice.ToString();
-    }
-
-    public static void Main(string[] args)
-    {
-        Order order = new Order("John Doe");
-        Inventory inventory = new Inventory();
-        OrderProcessor orderProcessor = new OrderProcessor(order, inventory);
-        orderProcessor.SetDiscount(2.0);
-
-        Console.WriteLine(orderProcessor.GenerateInvoice());
-        Console.WriteLine(inventory.GetInventoryStatus());
     }
 }
