@@ -33,12 +33,16 @@ By the end of this week, you should be able to:
 
 ## **Weekly Assignment**
 
-1. Find an example of good and bad error handling for both frontend(user-facing) and backend(dev-facing) errors be prepared to share these in this weeks discussion.
-2. Review your project and identify areas where error handling can be improved.
+- Choose from the 4 repos to start your personal project, set up your Data Base objects and data structures as discussed in chapter 6
+
+- https://github.com/In-Time-Tec/twitter-clone-csharp-react
+- https://github.com/In-Time-Tec/twitter-clone-nodejs-react
+- https://github.com/In-Time-Tec/twitter-clone-python-nextjs
+- https://github.com/In-Time-Tec/twitter-clone-requirements
 
 ## **Submission Guidelines**
 
-- Submit a README file to the submissions folder for your cohort with an example of the changes you made to your project and their impact. Open a PR with your name and week number, your instructor will look at the PR and add comments. Feel free to look at other students' PRs and generate a discussion. Example - jdoe-week-7
+- Create your own repository with your new personal project
 
 ## **Discussion Topics**
 
