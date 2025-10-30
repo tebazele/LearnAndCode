@@ -1,78 +1,54 @@
-# Learn & Code Curriculum for In Time Tec
+# LearnAndCode: TaskFlow API Curriculum
 
-Welcome to Learn & Code, a comprehensive internal course designed to help first-year engineers at In Time Tec develop the necessary skills and knowledge to advance in their careers. This curriculum revolves around Clean Code principles by Bob Martin and incorporates In Time Tec's Quality Manifesto. By the end of this 27-week course, you will have a strong foundation in various development concepts and practices, with an emphasis on clean coding principles.
+Build a production-ready ASP.NET Core REST API while mastering Clean Code principles in 21 focused weeks. This repository is forked by junior engineers at In Time Tec as their hands-on job training program.
 
-## Course Structure
+## Quick Start
 
-The curriculum spans 27 weeks, with each topic building upon previous concepts:
+1. Fork this repository.
+2. Follow the environment checklist in `SETUP.md`.
+3. Read `docs/week-01-introduction.md` before touching code.
+4. Track completion in `WEEKLY_PROGRESS.md` (100% required each week).
 
-**Foundational Engineering Practices** 
-- **[Week 1: Introduction to Quality Manifesto & Clean Code Principles](Week%2001/overview.md)** - Learn about In Time Tec's Quality Manifesto and foundational Clean Code concepts
-- **[Week 2: Meaningful Names](Week%2002/overview.md)** - Understand the importance of clear, descriptive naming conventions
-- **[Week 3: Foundational AI Development/Prompt Engineering](Week%2003/overview.md)** - Master AI tools and prompt engineering for enhanced development
-- **[Week 4: Functions](Week%2004/overview.md)** - Learn to write clean, efficient, and maintainable functions
-- **[Week 5: GIT - Introduction](Week%2005/overview.md)** - Master basic version control concepts and practices
-- **[Week 6: GIT - Advanced Techniques](Week%2006/overview.md)** - Explore advanced Git workflows and collaboration
-- **[Week 7: Code Review](Week%2007/overview.md)** - Learn effective code review techniques and best practices
+## Course Structure (21 Weeks)
 
-**Code Structure & System Design** 
-- **[Week 8: Classes & Systems Part 1](Week%2008/overview.md)** - Understand object-oriented design principles
-- **[Week 9: Classes & Systems Part 2](Week%2009/overview.md)** - Master advanced class design and system architecture
-- **[Week 10: Objects & Data Structures Part 1](Week%2010/overview.md)** - Learn about data encapsulation and abstraction
-- **[Week 11: Objects & Data Structures Part 2](Week%2011/overview.md)** - Explore advanced data structure concepts
-- **[Week 12: Error Handling Part 1](Week%2012/overview.md)** - Master exception handling fundamentals
-- **[Week 13: Error Handling Part 2](Week%2013/overview.md)** - Learn advanced error management techniques
-- **[Week 14: Boundaries & Integrations](Week%2014/overview.md)** - Understand system boundaries and third-party integrations
+- **Phase 1 · Foundation (Weeks 1-4)** – Quality Manifesto, naming, functions/comments, Git workflow.
+- **Phase 2 · Architecture (Weeks 5-8)** – Entities, repositories, services, validation & error handling.
+- **Phase 3 · SOLID (Weeks 9-13)** – SRP, OCP, LSP, ISP, DIP applied to the TaskFlow code you just wrote.
+- **Phase 4 · Quality & Patterns (Weeks 14-18)** – File organization, testing/TDD, smell hunting, design patterns, peer review.
+- **Phase 5 · Production Ready (Weeks 19-21)** – API design, performance & caching, final polish + demo.
 
-**SOLID Engineering Principles** 
-- **[Week 15: Single Responsibility](Week%2015/overview.md)** - Learn to create focused, maintainable classes
-- **[Week 16: Open/Closed](Week%2016/overview.md)** - Master extensible software design
-- **[Week 17: Liskov Substitution](Week%2017/overview.md)** - Understand proper inheritance and polymorphism
-- **[Week 18: Interface Segregation](Week%2018/overview.md)** - Learn to design focused interfaces
-- **[Week 19: Dependency Inversion](Week%2019/overview.md)** - Master dependency management and inversion of control
+## What You Will Ship
 
-**Production-Grade Development** 
-- **[Week 20: API Design & Integration](Week%2020/overview.md)** - Learn RESTful API design principles
-- **[Week 21: Unit Tests & Test-Driven Development](Week%2021/overview.md)** - Master automated testing practices
-- **[Week 22: Design Patterns Part 1](Week%2022/overview.md)** - Understand common software design patterns
-- **[Week 23: Design Patterns Part 2](Week%2023/overview.md)** - Apply advanced design patterns
-- **[Week 24: Event-Driven Architecture](Week%2024/overview.md)** - Learn modern architectural patterns
-- **[Week 25: Concurrency & Performance](Week%2025/overview.md)** - Master parallel programming concepts
-- **[Week 26: Refactoring & Code Smells](Week%2026/overview.md)** - Identify and fix problematic code
-- **[Week 27: Documentation & Communication](Week%2027/overview.md)** - Learn technical writing and team communication
+- `TaskFlowAPI/` – ASP.NET Core Web API with intentional code smells, TODOs, and EF Core SQLite database.
+- `TaskFlowAPI.Tests/` – xUnit project with example tests and Week 15 scaffolding.
+- `docs/week-XX-*.md` – Detailed weekly playbooks (11 required sections each).
+- `.github/` – PR template and weekly submission issue template to standardise reviews.
 
-## Learning Objectives
+By Week 21 you must deliver:
+- Clean architecture (Controller → Service → Repository) with SOLID applied.
+- TaskFlow database schema + migrations running locally.
+- 80%+ unit test coverage on business logic.
+- Swagger docs, API versioning, caching, and production-ready README.
+- 5-minute demo video walking through the API.
 
-By the end of this course, participants will be able to:
-- Apply Clean Code principles and Quality Manifesto in their work
-- Develop customer-centric solutions using clean coding practices
-- Implement secure software development practices
-- Master CI/CD for automated builds, integration, and testing
-- Perform effective code reviews following SOLID principles
-- Work with Git version control and branching strategies
-- Communicate clearly in team settings
-- Create and maintain technical documentation
-- Identify and document non-functional requirements
-- Practice refactoring to prevent code deterioration
-- Implement software security best practices
+## Expectations
 
-## Program Components
+- **Job training, not school**: No partial credit. Your code either works or it doesn’t.
+- **Time-boxed**: Each assignment is scoped to 1–2 hours. Verify and call out if it takes longer.
+- **Get unstuck fast**: Blocked >30 minutes? Ask in team chat, book office hours, or meet with your mentor. No exceptions.
+- **Agile discussions**: Weekly standup + retro questions are built into every doc. Come prepared.
 
-**Project Selection**
-Each participant will choose a current or recent project as a case study throughout the course. This project will serve as a practical application ground for the concepts learned during the program.
+## Support & Resources
 
-## Continuous Improvement
+- `docs/` includes Clean Code chapter summaries, standup prompts, testing instructions, and help paths.
+- `TaskFlowAPI.http` contains example requests for Postman or VS Code REST Client.
+- `Quality Manifesto.pdf` and `FINAL_CURRICULUM_PLAN.md` explain the “why” behind every decision.
 
-The course encourages feedback and suggestions for improvements to refine the curriculum and better meet participant needs. Participants can provide feedback through:
-- Course instructor
-- Team lead
-- Internal feedback system
+## Contributing
 
-## Additional Resources
+This repository is production-ready curriculum. Open a PR only when:
+- You validated the change with `dotnet build` and `dotnet test`.
+- Documentation, TODOs, and time estimates are updated together.
+- You followed the PR template in `.github/pull_request_template.md`.
 
-Participants are encouraged to explore supplementary materials:
-- Books on software development and clean code
-- Online courses and webinars
-- Technical blogs and podcasts
-- Industry networking events
-- Conferences and meetups focused on software development
+For major changes, create an issue using `.github/ISSUE_TEMPLATE/weekly-submission.md` and tag the program maintainers.

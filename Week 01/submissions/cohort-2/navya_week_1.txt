@@ -1,7 +1,0 @@
-#Project
-
-I will use my gitlab runner configuration project which I am working now in BCI
-
-#Reflections
-
-Currently I am writing cdk tyepscript templates, It will be helpful to make my code clean while I am writimg my cdk templates

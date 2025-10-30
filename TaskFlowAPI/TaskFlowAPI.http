@@ -1,0 +1,7 @@
+@TaskFlowAPI_HostAddress = https://localhost:5001
+
+### Week 1 sanity check: GET all tasks (returns 500 until Week 7 implementation)
+GET {{TaskFlowAPI_HostAddress}}/api/tasks
+Accept: application/json
+
+### Week 3 TODO: Add requests for PUT/DELETE once endpoints exist

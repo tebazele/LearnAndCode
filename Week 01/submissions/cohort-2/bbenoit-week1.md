@@ -1,7 +1,0 @@
-# Reflective Thoughts
-
-Since I've only just come from college, the scale of projects is limited compared to projects I see here. While we learned a lot about clean code and good coding principles, those skills weren't tested on a larger scale. Often, we simply need to just get something working to get credit. Even though we might've lost points due to code quality, we never had to opportunity to go back and make those corrections. Additionally, most projects were independent, so some standards like naming conventions and comments mattered less due to some intrinsic knowledge of the lower scope programming projects (while, yes I acknowledge naming conventions and comments are very important to solo developers, the projects were such short timelines that we often didn't have enough time to forget what we were doing). While reading the first chapter of Clean Code, I thought of my experience writing bad code and reflected on the importance of clean code despite timelines or limited scope. I hope that this course will make me a more efficient programmer allowing me to write clean code even with short timelines or prototyping.
-
-# Project 
-
-The project I chose is the In Time Tec's react-redux-template. Because it is a template, it doesn't seem to have a large codebase of functionality. It is very clean and concise and since it has a lot of different functionality, the file structure is very organized. I am interested in learning more about react-redux to better understand why this template is structured the way it is.

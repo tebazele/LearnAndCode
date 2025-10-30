@@ -1,3 +1,0 @@
-Git isn't being used any differently I think than other projects. Branches are all made off of dev, usually we don't work on the same branches. We merge and delete branches. We also make sure to do conflict resolution on the local machine before pushing it up. 
-
-I think that the tutorial helped me to learn some things I didn't know before. I had heard of the 'rebase' command, but never used it before. So learning more about that was quite useful. 

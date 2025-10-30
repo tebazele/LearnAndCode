@@ -1,9 +1,0 @@
-# Week 8 Assignment
-
-For this week's assignment, I will be focusing on a file in my project that provides the methods required to call our paid to date report endpoint. This endpoint takes in a searcch parameter - a member's name or id, and returns data around their premium payments. I'm currently in that file adding some retry logic for if the request times out. Since I am already working in that file, I will be applying this chapter's principles along the way.
-
-Vertically, our files follow a pretty standard class formatting: Imports, then variables, then "public" keywords, the "private" keywords. Because robot framework imports files instead of using classes, technically, there are no private/public keywords, but there is still separation between the two in usage of the keywords.
-
-I would say that this file has one responsibility - managing the interaction between the tests and the paid to date api endpoint. You could break that down farther into requesting the paid to date report and validating the response, but I don't think that is necessary here. The actual making of the request is handled by other files and libraries, so the paid to date resource file is only responsible for calling those libraries.
-
-As I add retry logic to this file, I am starting to realize that it is too close to how a request is made, instead of what request is being made. The retry logic should be moved off to it's own file, so that it does not clutter up the paid to date file. I may also need to add keywords to separate requests that expect a valid response and requests that expect an error response, as the expected errors should not trigger the retry logic.

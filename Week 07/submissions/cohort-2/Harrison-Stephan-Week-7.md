@@ -1,5 +1,0 @@
-I get code reviews on a daily basis as I usually have at least one PR open at all times. Sometjing that I have learned is to not take things personally, we want to attempt to do our best to take in what is being shared, but not be offended by it. 
-
-Something that I have had to do is recognize that people give reviews so that the project will improve and work correctly. One of my favorite reviewers will pull the code to their local branch and he does testing. When he finds something wrong, it gives me a goal for next time to be better at testing at my local machine. I think that it isn't supposed to be something where you feel like you are being attacked. 
-
-Another thing that I think about is that having something like prettier helps to get the things in the right place to remove the styling errors that show up. Being kind is very important in everything and not taking offense. 
