@@ -7,7 +7,6 @@
 3. **Git** – [Download](https://git-scm.com/downloads)
 4. **Database** – SQLite (bundled with .NET provider) or SQL Server Express if your team standardises on it
 5. **API Client** – Postman, Insomnia, or VS Code REST Client extension
-6. **Video Recorder** – Loom, OBS, or Teams recording for the Week 21 demo
 
 ## Verification Checklist
 
