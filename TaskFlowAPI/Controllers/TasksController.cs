@@ -1,7 +1,17 @@
-using Microsoft.AspNetCore.Mvc;
-using TaskFlowAPI.DTOs.Requests;
-using TaskFlowAPI.Services.Interfaces;
+// This file defines the "Controller" for our tasks.
+// In an ASP.NET Core Web API, a controller is like a traffic cop for incoming web requests.
+// It receives requests from clients (like a web browser or a mobile app), figures out what the client wants to do,
+// interacts with the necessary services to get the job done, and then sends back a response.
+// This particular controller handles everything related to "Tasks".
 
+// These 'using' statements are like importing libraries or modules in other languages.
+// They allow us to use classes and functionalities defined elsewhere in our project or in the .NET framework.
+using Microsoft.AspNetCore.Mvc; // Imports the core ASP.NET Core MVC framework features, like ControllerBase, [ApiController], etc.
+using TaskFlowAPI.DTOs.Requests; // Imports the request objects (Data Transfer Objects) we'll use, like CreateTaskRequest.
+using TaskFlowAPI.Services.Interfaces; // Imports the ITaskService interface, which defines the contract for our task-related business logic.
+
+// A namespace is a way to organize code and prevent naming conflicts.
+// All the code within this 'TaskFlowAPI.Controllers' namespace is grouped together.
 namespace TaskFlowAPI.Controllers;
 
 // WEEK 2 ASSIGNMENT: Meaningful Names
@@ -29,50 +39,92 @@ namespace TaskFlowAPI.Controllers;
 //
 // When done: Run tests (dotnet test) - they should still pass!
 
+// [ApiController] is an attribute that enables several helpful API-specific features,
+// like automatic model validation and more descriptive error responses.
 [ApiController]
+// [Route("api/[controller]")] defines the URL pattern for this controller.
+// "api/" is a literal prefix.
+// "[controller]" is a placeholder that gets replaced with the controller's name (in this case, "Tasks").
+// So, the base URL for this controller will be "https://your-api-url.com/api/Tasks".
 [Route("api/[controller]")]
-public class TasksController : ControllerBase
+public class TasksController : ControllerBase // Our class 'TasksController' inherits from 'ControllerBase', the standard base class for API controllers.
 {
+    // This is a private field to hold a reference to our task service.
+    // The 'readonly' keyword means it can only be assigned a value when it's declared or in the constructor.
+    // This is a common pattern for "Dependency Injection".
     private readonly ITaskService svc; // TODO: Fix this name!
 
+    // This is the constructor for the TasksController. It's called when a new instance of the controller is created.
+    // The 'ITaskService s' parameter is an example of DEPENDENCY INJECTION.
+    // Instead of the controller creating its own TaskService, the ASP.NET Core framework "injects" (provides) one for us.
+    // This makes our code more modular and easier to test.
     public TasksController(ITaskService s) // TODO: Fix this name!
     {
+        // We assign the injected service to our private field so we can use it in our methods below.
         svc = s;
     }
 
+    // This method is called an "Action Method". It handles HTTP GET requests.
+    // The [HttpGet] attribute tells ASP.NET that this method should handle GET requests to the controller's base URL (e.g., "api/Tasks").
     // TODO: Get what? All tasks? Be specific!
     [HttpGet]
+    // It's an 'async' method that returns a 'Task<IActionResult>'.
+    // 'async' and 'await' allow for non-blocking operations, which is crucial for web server performance.
+    // 'IActionResult' is an interface that represents the result of an action method (e.g., Ok, NotFound, BadRequest).
     public async Task<IActionResult> Get(CancellationToken ct)
     {
+        // We call the service layer to get the data. The controller's job is not to know HOW to get the tasks,
+        // but to know WHO to ask. In this case, it asks the ITaskService.
         var t = await svc.GetAll(ct); // TODO: Fix the variable and method names.
+        
+        // We wrap the result in an 'Ok' response, which sends the data back to the client with an HTTP 200 OK status code.
         return Ok(t);
     }
 
-    // TODO: GetOne? Why not GetTaskById?
+    // This action method also handles HTTP GET requests, but for a specific task.
+    // The [HttpGet("{id}")] attribute means it handles requests to URLs like "api/Tasks/1", "api/Tasks/2", etc.
+    // The "{id}" part is a route parameter that gets mapped to the 'id' parameter in the method.
+    // TODO: 'GetOne' one what?
     [HttpGet("{id}")]
     public async Task<IActionResult> GetOne(int id, CancellationToken ct)
     {
-        var t = await svc.Get(id, ct); // TODO: Again with t!
+        // We ask the service for a single task by its ID.
+        var t = await svc.Get(id, ct);
+
+        // It's important to handle cases where the requested item doesn't exist.
         if (t == null)
         {
+            // If the service returns null, we send back an HTTP 404 Not Found response.
             return NotFound();
         }
 
+        // If the task is found, we send it back with an HTTP 200 OK status code.
         return Ok(t);
     }
 
-    // TODO: Add? Add what? CreateTask is clearer.
+    // This action method handles HTTP POST requests, which are typically used for creating new resources.
+    // The [HttpPost] attribute maps this method to POST requests sent to "api/Tasks".
     [HttpPost]
+    // The [FromBody] attribute tells ASP.NET to get the 'CreateTaskRequest' data from the body of the incoming HTTP request.
+    // The client will send this data as JSON.
     public async Task<IActionResult> Add([FromBody] CreateTaskRequest req, CancellationToken ct)
     {
+        // Basic validation to ensure the client sent something.
         if (req == null)
         {
+            // If the request body is empty, we send back an HTTP 400 Bad Request response.
             return BadRequest("request body required");
         }
 
-        var dt = await svc.Add(req, ct); // TODO: Name this properly.
+        // We call the service to create the new task, passing the data we received from the client.
+        var dt = await svc.Add(req, ct);
+
+        // A best practice for POST requests is to return an HTTP 201 Created status code.
+        // 'CreatedAtAction' does this and also includes a "Location" header in the response,
+        // which points to the URL of the newly created resource (using the 'GetOne' action).
         return CreatedAtAction(nameof(GetOne), new { id = dt.Id }, dt);
     }
 
-    // TODO Week 3 Assignment - Add UPDATE and DELETE methods with GOOD names from the start.
+    // TODO Week 3 Assignment - Add UPDATE and DELETE methods with GOOD names from the start. Follow the GET and ADD methods above for reference.
+    // don't forget to update the ITaskService interface!
 }

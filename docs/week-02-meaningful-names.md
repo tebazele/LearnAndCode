@@ -2,11 +2,12 @@
 
 ## 1. Learning Objectives
 - Refactor ambiguous names so code documents itself without comments.
-- Align controller, service, and DTO naming with Clean Code conventions.
+- Apply best practices for naming variables, functions, classes, and other code elements.
+- Discuss the impact of meaningful names on code quality and maintainability
 - Practice batch renaming with Git-friendly commits.
 
-## 2. Clean Code Reading (15 min)
-- **Chapter 2: Meaningful Names (pp. 17-34).**
+## 2. Reading (30 min)
+- **Clean Code - Chapter 2: Meaningful Names (pp. 17-34).**
   - Key takeaways: reveal intent, avoid encodings/abbreviations, use pronounceable names.
   - Summary: Good names reduce the need for comments and make defects obvious. Every rename is a design decision.
 
@@ -18,7 +19,7 @@
 ## 4. Files to Modify
 - `TaskFlowAPI/Controllers/TasksController.cs`
 - `TaskFlowAPI/Services/Interfaces/ITaskService.cs`
-- Any other files impacted by renaming (use compiler errors as your guide).
+- Any other files impacted by renaming (hint: use 'find all references' or use compiler errors as your guide).
 
 ## 5. Step-by-Step Instructions
 1. Create branch `week-02/<your-name>`.
@@ -45,18 +46,39 @@ dotnet test TaskFlowAPI.sln
 2. Open PR using the template, attach build/test output.
 3. Submit weekly issue using the Week Submission template.
 
-## 9. Discussion Prep (Standup & Retro)
+## 9. Journal and Discussion Prep (Please Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
+Journal:
+*Customer-Centric Design:	How does a vague name like svc or dt in a critical service method ultimately increase customer risk (e.g., through delayed bug fixes or new feature implementation)?
+
+*Code Review/Collaboration:	Which type of bad name (abbreviations, noise words, or mental mapping) is the most difficult for a new teammate to understand, and why does this slow team velocity?
+
+*Single Responsibility:	Can a bad class name (Helper, Manager) hide a Single Responsibility Principle (SRP) violation? Give an example from a real codebase or propose one.
+
+*Performance vs. Clarity:	If a shorter, vague name like p1 compiles faster than priorityOne, why do we prioritize the reader's time over the computer's time, and how does this align with professionalism?
+
+Discussion Prep:
 - Where did poor naming hide important behavior?
 - Which rename felt controversial and why?
 - How did you verify you didn’t miss any references?
+- Please identify one problematic naming convention 'in the wild' (from a real-world or personal project) to share during the discussion.
+- Share examples of how meaningful names improved your code readability and maintainability.
+- Discuss the most effective naming conventions you applied and explain your reasoning.
+- Compare different naming conventions and their impact on code quality.
+- Explore the challenges of naming in different programming languages and contexts.
+- Brainstorm strategies for maintaining consistent naming conventions in your team's codebase.
+
 
 ## 10. Time Estimate
-- 10 min – Reading & planning.
+- 30 min – Reading.
 - 30 min – Refactoring and compile checks.
+- 20 min - Journalling + discussion prep.
 - 10 min – Review + PR/issue.
-**Total:** ~50 minutes.
+**Total:** ~1 hour 30 minutes.
 
-## 11. Getting Help
-- Share renamed diff in team chat if uncertain about a name.
-- Office hours: walk through naming before/after examples.
-- Mentor escalation for disagreement or domain naming questions.
+## 11. Additional Resources
+
+- **[Clean Code: A Handbook of Agile Software Craftsmanship](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882)**
+- **[The Art of Naming: Best Practices for Meaningful Names](https://medium.com/@kentcdodds/the-art-of-naming-best-practices-for-meaningful-names-7c8f6d8f7d5)**
+- **[Google Java Style Guide: Naming](https://google.github.io/styleguide/javaguide.html#s5.2-specific-identifier-names)**
+- **[PEP 8: Style Guide for Python Code - Naming Conventions](https://www.python.org/dev/peps/pep-0008/#naming-conventions)**
+- **[C# Coding Conventions: Naming Guidelines](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/inside-a-program/coding-conventions#naming-conventions)**

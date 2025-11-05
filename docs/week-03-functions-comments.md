@@ -50,7 +50,11 @@ dotnet test TaskFlowAPI.sln
 2. PR with summary of helper extractions and new endpoints.
 3. Weekly submission issue with screenshots of request/response (even if 500 due to TODOs, note expectation).
 
-## 9. Discussion Prep
+## 9. Journal and Discussion Prep
+Journal:
+*Technical Documentation:	Bob Martin says comments shouldn't be needed if names are good. What specific comments did you delete or find redundant after renaming, and why?
+
+Discussion Prep:
 - Share before/after of a refactored method—how did it improve readability?
 - Where did you choose to keep or delete comments?
 - What trade-offs did you make when designing update/delete workflows?

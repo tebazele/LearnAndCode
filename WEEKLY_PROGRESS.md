@@ -33,4 +33,4 @@ Mark a checkbox only when the assignment is complete, tests pass, and you have s
 - [ ] Week 20: Performance & Caching
 - [ ] Week 21: Final Polish & Presentation
 
-**Reminder:** Blocked for more than 30 minutes? Stop and ask for help—office hours, team chat, or mentor 1:1.
+**Reminder:** Blocked for more than 30 minutes? Stop and ask for help from the team or your mentor!
