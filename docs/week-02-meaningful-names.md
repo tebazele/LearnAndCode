@@ -1,4 +1,5 @@
 # Week 2 · Meaningful Names (Clean Code Ch. 2)
+- This week, we are focusing on the importance of meaningful names in code, and how they contribute to clean code principles. We will explore best practices for naming variables, functions, classes, and other code elements to improve readability and maintainability.
 
 ## 1. Learning Objectives
 - Refactor ambiguous names so code documents itself without comments.

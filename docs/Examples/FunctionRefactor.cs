@@ -1,4 +1,4 @@
-// Week 4: Functions - Refactoring Exercise
+// Functions - Refactoring Exercise
 //
 // Learning Objectives:
 // 1. Functions should be small (ideally 5-10 lines)

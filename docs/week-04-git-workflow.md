@@ -1,27 +1,27 @@
-# Week 4 · Git Workflow & Collaboration
+# Week 6 · Git Workflow & Collaboration
+- This week, we will introduce version control using Git, aligning with In Time Tec's emphasis on collaboration, communication, and continuous integration and deployment.
 
 ## 1. Learning Objectives
 - Execute feature branch workflow (branch → commit → PR → review).
 - Write meaningful commit messages tied to small scopes.
-- Practice review feedback loop by responding to comments.
+- Become comfortable with basic and advanced git commands.
 
-## 2. Clean Code Reading (Optional Refresh)
-- Revisit **Clean Code Ch. 2-4** notes and review Git best practices from team wiki (10 min).
-- Summary: Small, cohesive commits keep history readable and reduce merge pain.
+## 2. Reading & Resources (45 min)
+- **[Git Documentation](https://git-scm.com/doc)** – Skim basics or commands you rarely use.
+- **[Atlassian Git Tutorials](https://www.atlassian.com/git/tutorials)** – Review branching/merging best practices.
+- **[YouTube: Tools & Concepts for Mastering Version Control with Git](https://www.youtube.com/watch?v=Uszj_k0DGsg)** (optional, 15 min) – Quick video primer.
+- Optional deep dive: **[Pro Git Book](https://git-scm.com/book/en/v2)** (selected chapters) & **[Git for Professionals by freeCodeCamp](https://www.freecodecamp.org/news/git-for-professionals/)** article once basics are solid.
 
 ## 3. This Week’s Work
-- Simulate a mini feature: add “priority filtering” placeholder to TaskFlow API.
-- Create at least two commits: implementation + documentation update.
-- Open a PR against your fork and request mentor review.
+- Complete the following Git tutorial: **[https://learngitbranching.js.org/?locale=en_US](https://learngitbranching.js.org/?locale=en_US)**
+- Analyze how Git is being used in your project, and perform basic version control tasks such as branching, merging, and conflict resolution.
 
 ## 4. Files to Modify
-- `TaskFlowAPI/Controllers/TasksController.cs` (add TODO comment stub for upcoming filter work).
-- `docs/week-04-git-workflow.md` (fill in Review Notes section).
-- Optional: update `TaskFlowAPI.http` with a sample query parameter.
+- Journal/Discussion prep section of this file (`week-06-git-workflow-collaboration`).
 
 ## 5. Step-by-Step Instructions
-1. Branch `week-04/<your-name>`.
-2. Add a comment in `TasksController` describing future priority filter (`// TODO Week 10: support ?priority=`) and ensure naming matches new conventions.
+1. Branch `week-06/<your-name>`.
+2. Add a comment in `TasksController` describing future priority filter (`// TODO Week 12: support ?priority=`) and ensure naming matches new conventions.
 3. Update `TaskFlowAPI.http` with a GET example using `?priority=High`.
 4. Commit #1 `chore: document upcoming priority filter`.
 5. Create a markdown note in this file under “Review Notes” about what kind of feedback you expect.
@@ -31,25 +31,25 @@
 9. Respond to review comment (or add a self-review comment if no feedback within 24h). No merge yet.
 
 ## 6. How to Test
-```bash
-dotnet build TaskFlowAPI.sln
-dotnet test TaskFlowAPI.sln
-```
+No testing this week
 
 ## 7. Success Criteria
-- Two commits with meaningful messages.
-- PR open with reviewer assigned and comment addressed.
-- Review Notes section completed.
-- Build/tests green.
+- Git Tutorial Completed.
 
 ## 8. Submission Process
 - Link the open PR (even if not merged) in your weekly issue.
-- Include screenshot of review comment + response.
 
-## 9. Discussion Prep
+## 9. Journal and Discussion Prep
+Journal:
+*Commit Hygiene:* What criteria did you use to decide a commit was “complete”? Capture one example.
+
+*Review Expectations:* What type of feedback are you hoping to receive on this PR, and why?
+
+Discussion Prep:
 - What made your commits small and reviewable?
 - How did you handle feedback or lack thereof?
 - What automation could enforce this workflow?
+- Where would advanced Git features (rebase, cherry-pick) help future branches?
 
 ## 10. Time Estimate
 - 10 min – Plan Git workflow.
@@ -57,14 +57,8 @@ dotnet test TaskFlowAPI.sln
 - 15 min – PR + review response.
 **Total:** ~50 minutes.
 
-## 11. Getting Help
-- Ask mentor for reviewer pairing if unsure who to request.
-- Attend office hours with your PR link for live review practice.
-- Use team chat for Git troubleshooting.
+## 11. Additional Resources
+- **[Pro Git Book](https://git-scm.com/book/en/v2)**
+- **[Git for Professionals by freeCodeCamp](https://www.freecodecamp.org/news/git-for-professionals/)**
 
 ---
-
-### Review Notes (fill in before submitting)
-- **Reviewer requested:** `________________`
-- **Feedback received?** `Yes / No`
-- **How you responded:** `________________`

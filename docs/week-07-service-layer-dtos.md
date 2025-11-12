@@ -1,18 +1,20 @@
-# Week 7 · Service Layer & DTOs (Clean Code Ch. 6 & 11)
+# Week 9 · Service Layer & DTOs (Clean Code Ch. 6 & 11)
 
 ## 1. Learning Objectives
 - Implement business logic in the service layer using repository abstractions.
 - Map between entities and DTOs with intentional helpers.
 - Handle not-found and validation errors consistently (pre-FluentValidation).
 
-## 2. Clean Code Reading (15 min)
-- **Chapter 6: Objects and Data Structures (pp. 89-110)** – balance data exposure with behaviour.
-- Revisit **Chapter 11** sections on separating policy from implementation.
-- Summary: Services orchestrate work using abstractions, hiding persistence and enforcing rules.
+## 2. Reading (60 min)
+- **Clean Code Chapter 6: Objects and Data Structures (pp. 89-110)** – Balance data exposure with behaviour.
+- **Clean Code Chapter 11 (selected sections)** – Separate policy from implementation.
+- **[Data Structures: A Practical Guide](https://www.freecodecamp.org/news/the-top-data-structures-you-should-know-for-your-next-coding-interview-36af0831f5e3/)** – Conceptual grounding.
+- Optional: **Microsoft Docs: DTO pattern** – When and how to use DTOs in ASP.NET Core.
+- Optional: `MapStruct`/`AutoMapper` docs for ideas on extraction (use judiciously to avoid premature abstraction).
 
 ## 3. This Week’s Work
 - Implement `TaskService` methods (`GetAll`, `Get`, `Add`) using repository + mapping helpers.
-- Add temporary guard clauses for create/update until Week 8 validation lands.
+- Add temporary guard clauses for create/update until Week 10 validation lands.
 - Return `TaskDto` results to controllers.
 
 ## 4. Files to Modify
@@ -21,7 +23,7 @@
 - Optional: add/update mapping helpers if you extracted them.
 
 ## 5. Step-by-Step Instructions
-1. Branch `week-07/<your-name>`.
+1. Branch `week-09/<your-name>`.
 2. Implement `GetAll`:
    - Call `_taskRepository.GetAllAsync`.
    - Map each entity via `MapToDto` helper.
@@ -30,7 +32,7 @@
    - Fetch entity by id via repository.
    - Return null if not found (controller returns 404).
 4. Implement `Add`:
-   - Guard `request.Title` and `request.ProjectId` (temporary until Week 8).
+   - Guard `request.Title` and `request.ProjectId` (temporary until Week 10).
    - Map request to entity via `MapToEntity` helper.
    - Save via repository and return DTO.
 5. Add logging for critical paths using `_logger` (`LogInformation` on create, `LogWarning` on not found).
@@ -42,7 +44,7 @@
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
 ```
-- Optional: run API and test `GET /api/tasks` and `POST /api/tasks` via Swagger (use sample payload). Expect validation to be basic; more in Week 8.
+  - Optional: run API and test `GET /api/tasks` and `POST /api/tasks` via Swagger (use sample payload). Expect validation to be basic; more in Week 10.
 
 ## 7. Success Criteria
 - No remaining `NotImplementedException` in `TaskService`.
@@ -51,14 +53,22 @@ dotnet test TaskFlowAPI.sln
 - Build/tests succeed; manual GET returns seeded tasks.
 
 ## 8. Submission Process
-- Commit `Week 07 – task service implementation`.
+- Commit `Week 09 – task service implementation`.
 - PR summary must include sample JSON payload used for manual testing.
 - Weekly issue attaches Swagger screenshot showing GET response.
 
-## 9. Discussion Prep
+## 9. Journal and Discussion Prep
+Journal:
+*Mapping Choices:* Note one DTO vs entity mapping decision you made and why it improves clarity.
+
+*Guard Rails:* Which inline validation or logging checks did you leave in place for now, and what is your plan for Week 10?
+
+Discussion Prep:
 - How does the service shield controllers from repository details?
-- What validation gaps remain before Week 8?
-- How will you extract mapper/validator in Week 9 without breaking consumers?
+- What validation gaps remain before Week 10?
+- How will you extract mapper/validator in Week 11 without breaking consumers?
+- Where might AutoMapper or manual mappers introduce risk in future refactors?
+- What is the relationship between organizing objects and data structures and the Quality Manifesto's emphasis on technical excellence?
 
 ## 10. Time Estimate
 - 10 min – Reading + code review.
@@ -66,7 +76,7 @@ dotnet test TaskFlowAPI.sln
 - 15 min – Manual testing + PR/issue.
 **Total:** ~60 minutes.
 
-## 11. Getting Help
-- Share mapping helper logic in chat for feedback.
-- Office hours: pair on first successful POST via Swagger.
-- Mentor escalation if async flow or logging usage is unclear.
+## 11. Additional Resources
+- **[Objects vs Data Structures](https://medium.com/hackernoon/objects-vs-data-structures-e380b962c1d2)**
+- **[Data Structures: A Practical Guide](https://www.freecodecamp.org/news/the-top-data-structures-you-should-know-for-your-next-coding-interview-36af0831f5e3/)**
+- **[Stackoverflow: Whats the difference between objects and data structures?](https://stackoverflow.com/questions/23406307/whats-the-difference-between-objects-and-data-structures)**

@@ -1,12 +1,12 @@
-# Week 21 · Final Polish & Presentation
+# Week 23 · Final Polish & Presentation
 
 ## 1. Learning Objectives
 - Deliver production-ready artifacts (code, docs, tests, demo).
 - Produce clear written and video documentation for stakeholders.
 - Reflect on end-to-end learning and identify next steps.
 
-## 2. Preparation (15 min)
-- Review README, weekly docs, and ensure terminology is consistent (21-week references, TaskFlow naming).
+## 2. Preparation & Reading (15 min)
+- Review README, weekly docs, and ensure terminology is consistent (23-week references, TaskFlow naming).
 - Skim final checklist below before starting.
 
 ## 3. This Week’s Work
@@ -23,7 +23,7 @@
 - Additional docs: `docs/final-retro.md` (create)
 
 ## 5. Step-by-Step Instructions
-1. Branch `week-21/<your-name>`.
+1. Branch `week-23/<your-name>`.
 2. Run `dotnet build` and `dotnet test`—fix any lingering warnings.
 3. Review code for lingering smells or TODOs and clean up.
 4. Update README with:
@@ -47,29 +47,47 @@ dotnet test TaskFlowAPI.sln
 
 ## 7. Success Criteria
 - README is production-ready and up to date.
-- All docs reference 21-week program accurately.
+- All docs reference 23-week program accurately.
 - Demo video link accessible and under 5 minutes.
 - Tests pass; no warnings/errors on build.
 - Final retro completed.
 
 ## 8. Submission Process
-- Commit `Week 21 – final polish`.
+- Commit `Week 23 – final polish`.
 - PR summary includes demo video link and highlights final changes.
 - Weekly issue attaches final retro and test/build output.
 - Notify mentor in chat that final PR is ready for graduation review.
 
-## 9. Discussion Prep
+## 9. Journal and Discussion Prep
+Journal:
+*Polish Checklist:* Record outstanding TODOs you cleared and why they mattered most.
+
+*Demo Narrative:* Outline the story arc for your 5-minute demo (problem, solution, impact).
+
+Discussion Prep:
 - What part of TaskFlow API are you most proud of and why?
 - Where would you invest next if given two more weeks?
 - How did Clean Code principles change your default coding habits?
+- What risks remain for production readiness and how will you communicate them?
 
 ## 10. Time Estimate
+- 15 min – Reading.
 - 20 min – Build/test cleanup.
 - 30 min – Documentation + retro.
 - 30 min – Record/demo + upload.
-**Total:** ~80 minutes.
+**Total:** ~95 minutes.
 
-## 11. Getting Help
-- Ask in chat for README review or demo feedback.
-- Office hours: reserve slot for practice presentation.
-- Mentor escalation for final review scheduling or sign-off questions.
+## 11. Additional Resources**Video Tutorials:**
+- **[Event-Driven Architecture Explained](https://www.youtube.com/watch?v=DtuVN5g_e3k)**
+- **[Event-Driven Architecture in the Real World](https://www.youtube.com/watch?v=ksRCq0BJef8)**
+- **[Event-Driven Microservices](https://www.youtube.com/watch?v=moCcKZ_eHHs)**
+
+**Technical Documentation:**
+- **[Apache Kafka Documentation](https://kafka.apache.org/documentation/)**
+- **[RabbitMQ Concepts](https://www.rabbitmq.com/tutorials/amqp-concepts.html)**
+- **[AWS Event Bridge Patterns](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html)**
+- **[Technical Documentation Best Practices](https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/)**
+- **[Markdown Cheat Sheet](https://www.markdownguide.org/cheat-sheet/)**
+- **[The Art of Writing Good Documentation](https://medium.com/analysts-corner/the-art-of-writing-good-documentation-6e4ce4cd3126)**
+- **[YouTube: Writing effective documentation | Beth Aitman](https://www.youtube.com/watch?v=R6zeikbTgVc)**
+- **[YouTube: A practical guide to making good documentation | Beth Aitman](https://www.youtube.com/watch?v=8TD-20Mb_7M)**

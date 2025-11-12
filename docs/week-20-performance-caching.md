@@ -1,14 +1,20 @@
-# Week 20 · Performance & Caching
+# Week 22 · Performance & Caching
+- This week, we will focus on the principles of concurrent programming and performance optimization, emphasizing how these concepts align with In Time Tec's commitment to delivering high-quality, scalable solutions.
 
 ## 1. Learning Objectives
+- Understand the principles of concurrent programming and performance optimization
+- Apply best practices for concurrency and performance optimization in your project
+- Analyze your project for potential concurrency and performance improvements
+- Implement changes to improve concurrency and performance in your project
+- Discuss the relationship between concurrency, performance, and In Time Tec's commitment to delivering high-quality, scalable solutions
 - Apply basic performance improvements (async, caching, response compression).
 - Instrument simple metrics/logs to validate impact.
 - Ensure caching invalidation flows through repository/service layers.
 
-## 2. Reading (15 min)
-- Microsoft docs on in-memory caching (`IMemoryCache`).
-- Article: “Async best practices in ASP.NET Core”.
-- Summary: Cache read-heavy endpoints, always invalidate on writes, avoid blocking calls.
+## 2. Reading (50 min)
+- **Clean Code Chapter 13: Concurrency** – Mindset for safe performance tweaks.
+- **Microsoft docs: In-memory caching (`IMemoryCache`).**
+- **Async best practices in ASP.NET Core.**
 
 ## 3. This Week’s Work
 - Add in-memory caching for `GetAllTasksAsync` results (keyed by filter parameters + pagination).
@@ -24,7 +30,7 @@
 - Update tests to account for caching (e.g., verifying invalidation)
 
 ## 5. Step-by-Step Instructions
-1. Branch `week-20/<your-name>`.
+1. Branch `week-22/<your-name>`.
 2. Design caching strategy: create abstraction `ITaskCache` to get/set cached `PagedResponse` by filter signature.
 3. Implement `MemoryTaskCache` using `IMemoryCache` with TTL (e.g., 60 seconds) and configurable options.
 4. Inject cache into `TaskService`; apply when fetching tasks.
@@ -48,22 +54,32 @@ dotnet test TaskFlowAPI.sln
 - Build/tests succeed; logs show cache activity.
 
 ## 8. Submission Process
-- Commit `Week 20 – caching & performance`.
+- Commit `Week 22 – caching & performance`.
 - PR summary includes caching strategy, TTL, and sample logs.
 - Weekly issue documents performance observations (stopwatch results optional).
 
-## 9. Discussion Prep
+## 9. Journal and Discussion Prep
+Journal:
+*Cache Strategy:* Outline your cache key structure and invalidation triggers.
+
+*Async Audit:* Note any synchronous calls you replaced and the impact on readability/performance.
+
+Discussion Prep:
 - How did caching change the service design?
 - What risks exist if cache invalidation fails?
 - What metrics would you add in a production environment?
+- How will you test caching behaviour in automated builds?
 
 ## 10. Time Estimate
+- 50 min – Reading.
 - 15 min – Design caching strategy.
 - 45 min – Implement cache + async audit.
 - 15 min – Testing/log verification + PR/issue.
-**Total:** ~75 minutes.
+**Total:** ~125 minutes.
 
-## 11. Getting Help
-- Share cache key strategy in chat for review.
-- Office hours: debug cache invalidation behaviour.
-- Mentor escalation if asynchronous changes cause deadlocks or failing tests.
+## 11. Additional Resources
+- **[Introduction to Concurrent Programming: A Beginner's Guide](https://www.toptal.com/software/introduction-to-concurrent-programming)** – Optional concurrency refresher.
+- **[MIT: Concurrency](https://web.mit.edu/6.005/www/fa14/classes/17-concurrency/)** – Optional deep dive for those investigating threading.
+- **[Concurrency in JavaScript](https://www.honeybadger.io/blog/javascript-concurrency/#:~:text=JavaScript's%20concurrency%20model%20is%20based,promises%2C%20or%20async%2Fawait.)**
+- **[Concurrency Part 1(https://www.youtube.com/watch?v=f99zSz5D5RE&list=PL-uROEx3vAxg-yricXrDaOK9xzHGGQk1u&index=13)]**
+- **[Concurrency Part 2(https://www.youtube.com/watch?v=199dVfVnpMo&list=PL-uROEx3vAxg-yricXrDaOK9xzHGGQk1u&index=14)]**

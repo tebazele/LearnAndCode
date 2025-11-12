@@ -5,32 +5,34 @@ Mark a checkbox only when the assignment is complete, tests pass, and you have s
 ## Phase 1 · Foundation
 - [ ] Week 1: Introduction & Quality Manifesto
 - [ ] Week 2: Meaningful Names
-- [ ] Week 3: Functions & Comments
-- [ ] Week 4: Git Workflow
+- [ ] Week 3: Comments & Documentation
+- [ ] Week 4: Functions
+- [ ] Week 5: AI Tools & Prompt Engineering
+- [ ] Week 6: Git Workflow & Collaboration
 
 ## Phase 2 · Architecture
-- [ ] Week 5: Classes & Encapsulation
-- [ ] Week 6: Repository Pattern
-- [ ] Week 7: Service Layer & DTOs
-- [ ] Week 8: Error Handling & Validation
+- [ ] Week 7: Classes & Encapsulation
+- [ ] Week 8: Repository Pattern
+- [ ] Week 9: Service Layer & DTOs
+- [ ] Week 10: Error Handling & Validation
 
 ## Phase 3 · SOLID
-- [ ] Week 9: Single Responsibility Principle
-- [ ] Week 10: Open/Closed Principle
-- [ ] Week 11: Liskov Substitution Principle
-- [ ] Week 12: Interface Segregation Principle
-- [ ] Week 13: Dependency Inversion Principle
+- [ ] Week 11: Single Responsibility Principle
+- [ ] Week 12: Open/Closed Principle
+- [ ] Week 13: Liskov Substitution Principle
+- [ ] Week 14: Interface Segregation Principle
+- [ ] Week 15: Dependency Inversion Principle
 
 ## Phase 4 · Quality & Patterns
-- [ ] Week 14: File Organization & Module Structure
-- [ ] Week 15: Unit Testing & TDD
-- [ ] Week 16: Code Smells & Refactoring
-- [ ] Week 17: Essential Design Patterns
-- [ ] Week 18: Code Review & Collaboration
+- [ ] Week 16: File Organization & Module Structure
+- [ ] Week 17: Unit Testing & TDD
+- [ ] Week 18: Code Smells & Refactoring
+- [ ] Week 19: Essential Design Patterns
+- [ ] Week 20: Code Review & Collaboration
 
 ## Phase 5 · Production Ready
-- [ ] Week 19: API Design & Documentation
-- [ ] Week 20: Performance & Caching
-- [ ] Week 21: Final Polish & Presentation
+- [ ] Week 21: API Design & Documentation
+- [ ] Week 22: Performance & Caching
+- [ ] Week 23: Final Polish & Presentation
 
 **Reminder:** Blocked for more than 30 minutes? Stop and ask for help from the team or your mentor!

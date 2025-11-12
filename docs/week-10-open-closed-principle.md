@@ -1,14 +1,19 @@
-# Week 10 · Open/Closed Principle (OCP)
+# Week 12 · Open/Closed Principle (OCP)
+- This week, we are focusing on the Open/Closed Principle (OCP) and how it contributes to writing maintainable, extensible, and testable code, aligning with In Time Tec's emphasis on technical excellence. We will also explore the relationship between the OCP and the Quality Manifesto's focus on technical excellence.
 
 ## 1. Learning Objectives
+- Understand the Open/Closed Principle and its importance in creating maintainable, extensible, and testable code
 - Extend functionality (task filtering) without modifying existing service orchestration.
 - Implement strategy pattern for task filters.
 - Register strategies in DI and compose them dynamically.
 
-## 2. Reading (15 min)
-- Review OCP sections from SOLID references and Clean Code Chapter 11 examples.
-- Suggested article: “Open/Closed Principle with Strategy Pattern” (link in cohort wiki).
-- Summary: You should be able to add new filters by adding new classes—no edits to `TaskService` switch statements.
+## 2. Reading (45 min)
+- **Clean Code Chapter 11 (Systems)** – Focus on keeping policies decoupled from details.
+- **[Understanding SOLID: Open-Closed Principle - Dev.to](https://dev.to/tkarropoulos/the-open-closed-principle-a-guide-to-writing-maintainable-code-15gm)** – Practical examples across languages.
+- **[Open-Closed Principle - Wikipedia](https://en.wikipedia.org/wiki/Open-closed_principle)** – Original definition and historical context.
+- **[Mastering SOLID: Open-Closed Principle - LinkedIn](https://www.linkedin.com/pulse/solid-principles-python-open-closed-principle-mahdi-jafari)** – Python-focused interpretation.
+- Optional: **[Open-Closed Principle in Practice - HowToDoInJava](https://howtodoinjava.com/best-practices/open-closed-principle/)** - Real-world applications and best practices
+
 
 ## 3. This Week’s Work
 - Implement `StatusTaskFilter`, `PriorityTaskFilter`, `DueDateTaskFilter`, and `CompositeTaskFilter`.
@@ -22,7 +27,7 @@
 - `TaskFlowAPI/Program.cs` (register filters/factory)
 
 ## 5. Step-by-Step Instructions
-1. Branch `week-10/<your-name>`.
+1. Branch `week-12/<your-name>`.
 2. Implement each concrete filter’s `IsMatch` method.
 3. Create `TaskFilterFactory` that accepts query parameters (`status`, `priority`, `dueBefore`, `dueAfter`) and returns a composite filter.
 4. Update `TaskService.GetAllTasksAsync` to accept optional filter input (introduce new method or parameter object) and apply `Where(filter.IsMatch)`.
@@ -45,22 +50,32 @@ dotnet test TaskFlowAPI.sln
 - Build/tests succeed; manual requests filter data as expected.
 
 ## 8. Submission Process
-- Commit `Week 10 – task filter strategies`.
+- Commit `Week 12 – task filter strategies`.
 - PR summary includes list of supported query params and example outputs.
 - Weekly issue attaches screenshot or curl results showing filter working.
 
-## 9. Discussion Prep
+## 9. Journal and Discussion Prep
+Journal:
+*Filter Composition:* Document the signature you settled on for combining filters and why it remains OCP-friendly.
+
+*Extensibility Audit:* List one prospective filter you might add later and what changes would (or wouldn’t) be required.
+
+Discussion Prep:
 - What would it take to add a new filter now?
 - How did you decide where the factory lives (controller vs. service)?
 - What caching or performance implications come with in-memory filtering?
+- Which guardrails prevent this design from devolving into complex chains?
 
 ## 10. Time Estimate
-- 10 min – Design filters + read docs.
-- 45 min – Implement filters, factory, controller updates.
+- 45 min – Reading.
+- 10 min – Design filters.
+- 50 min – Implement filters, factory, controller updates.
 - 15 min – Manual verification + PR/issue.
-**Total:** ~70 minutes.
+**Total:** ~120 minutes.
 
-## 11. Getting Help
-- Share factory signature in chat for review.
-- Office hours: live debug of query parameter binding.
-- Mentor escalation if DI scope or filter composition is confusing.
+## 11. Additional Resources
+- **[Understanding SOLID: Open-Closed Principle - Dev.to](https://dev.to/tkarropoulos/the-open-closed-principle-a-guide-to-writing-maintainable-code-15gm)** - Comprehensive guide with practical code examples
+- **[Open-Closed Principle - Wikipedia](https://en.wikipedia.org/wiki/Open-closed_principle)** - Original definition by Bertrand Meyer and evolution of the principle
+- **[Open-Closed Principle in Java - GeeksForGeeks](https://www.geeksforgeeks.org/open-closed-principle-in-java-with-examples/)** - Practical implementation examples in Java
+- **[Mastering SOLID: Open-Closed Principle - LinkedIn](https://www.linkedin.com/pulse/solid-principles-python-open-closed-principle-mahdi-jafari)** - Modern interpretation with Python examples
+- **[Open-Closed Principle in Practice - HowToDoInJava](https://howtodoinjava.com/best-practices/open-closed-principle/)** - Real-world applications and best practices

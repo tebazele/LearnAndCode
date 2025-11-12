@@ -55,20 +55,17 @@ dotnet test TaskFlowAPI.sln
 ## 9. Journal and Discussion Prep (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 Journal:
 *The Cost of Mess: Robert C. Martin argues messy code is a professional failure. How does this align with the Manifesto's value of Refactoring?
-<input type="text" placeholder="Enter thoughts here">
+
 *Customer Impact: How does a lack of clean code (e.g., poor organization, missing tests) directly harm the value of Customer Centric Design? Give one specific example in a task management app.
-<input type="text" placeholder="Enter thoughts here">
+
 *Your Role: Which Manifesto value do you think will be the most challenging for you to implement in the TaskFlow API project and why?
-<input type="text" placeholder="Enter thoughts here">
+
 *NFRs: Beyond just functionality, what is one Non-Functional Requirement (NFR) that the TaskFlow API must meet to be considered "quality" by a partner?
-<input type="text" placeholder="Enter thoughts here">
+
 Discussion Prep:
 - What did you learn about the curriculum structure?
-<input type="text" placeholder="Enter thoughts here">
 - Where do you expect to struggle?
-<input type="text" placeholder="Enter thoughts here">
 - What’s your plan when blocked longer than 30 minutes?
-<input type="text" placeholder="Enter thoughts here">
 
 ## 10. Time Estimate
 - 45 min – Read README + Quality Manifesto + Clean Code chapter.

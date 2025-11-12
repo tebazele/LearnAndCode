@@ -1,13 +1,21 @@
-# Week 16 · Code Smells & Refactoring
+# Week 18 · Code Smells & Refactoring
+- This week, we will focus on refactoring techniques and how to identify code smells, connecting these concepts to In Time Tec's commitment to continuous improvement and the Quality Manifesto's emphasis on technical excellence.
 
 ## 1. Learning Objectives
+- Understand the concept of code smells and heuristics
+- Identify code smells in your project
+- Apply refactoring techniques to address code smells
+- Discuss the benefits of addressing code smells in the context of continuous improvement and technical excellence
 - Identify common smells (long method, duplicate code, shotgun surgery, etc.).
 - Apply targeted refactorings without changing behaviour.
 - Document before/after impact for peer review.
 
-## 2. Reading (10 min)
-- Review smell catalogue from `Refactoring` book summary (provided) and Clean Code Appendix.
-- Summary: Recognise indicators (duplicate logic, primitive obsession, inappropriate intimacy) and apply standard refactorings.
+## 2. Reading (80 min)
+- **Clean Code Chapter 17: Smells and Heuristics.**
+- **[Refactoring Guru: Code Smells](https://refactoring.guru/refactoring/smells)** – Catalogue of common smells and refactors.
+- **[Clean Code Smells And Heuristics](https://medium.com/@mut_e/clean-code-smells-and-heuristics-9080d9ab67c1)** – Quick reference checklist.
+- **[YouTube: Why Code with Code Smells is Harder to Understand](https://www.youtube.com/watch?v=gkjbWKp4VgM)**
+- **[YouTube: Code Refactoring: Learn Code Smells And Level Up Your Game!](https://www.youtube.com/watch?v=D4auWwMsEnY)**
 
 ## 3. This Week’s Work
 - Find at least **three** distinct smells in TaskFlow API (code or tests).
@@ -19,7 +27,7 @@
 - Update documentation or TODO comments if necessary.
 
 ## 5. Step-by-Step Instructions
-1. Branch `week-16/<your-name>`.
+1. Branch `week-18/<your-name>`.
 2. Scan recent code (controllers, services, filters, validators, tests) for smells.
 3. For each smell:
    - Capture snippet before change (paste into PR description later).
@@ -40,23 +48,28 @@ dotnet test TaskFlowAPI.sln
 - No new smells introduced (e.g., giant helpers).
 
 ## 8. Submission Process
-- Commit `Week 16 – smell cleanup` (use multiple commits if helpful, e.g., one per smell).
+- Commit `Week 18 – smell cleanup` (use multiple commits if helpful, e.g., one per smell).
 - PR summary includes table:
   | Smell | Location | Refactoring | Outcome |
 - Weekly issue references same table + lessons learned.
 
-## 9. Discussion Prep
+## 9. Journal and Discussion Prep
+Journal:
+*Smell Catalog:* Log the three smells you targeted and the refactor applied.
+
+*Regression Safeguards:* Note which tests or checks gave you confidence behaviour stayed the same.
+
+Discussion Prep:
 - Which smell surprised you most?
 - How did you ensure behaviour stayed the same?
 - What tooling helped you locate smells?
+- Where do you still see opportunities for future refactors?
 
 ## 10. Time Estimate
+- 100 min - Reading.
 - 10 min – Identify smells.
 - 40 min – Refactor (approx. 3x ~13 min each).
 - 10 min – Tests + documentation.
-**Total:** ~60 minutes.
+**Total:** ~160 minutes.
 
-## 11. Getting Help
-- Share suspected smell snippets in chat for feedback.
-- Office hours: pair refactor review session.
-- Mentor escalation if tests fail post-refactor and you need debugging support.
+## 11. Additional Resources

@@ -1,71 +1,69 @@
-# Week 3 · Functions & Comments (Clean Code Ch. 3-4)
+# Week 3 · Comments & Documentation (Clean Code Ch. 4)
+- This week, we are focusing on how developers can leverage AI tools and prompt engineering techniques to enhance their research and development processes. We will explore core concepts, best practices, and practical applications of AI in software development.
 
 ## 1. Learning Objectives
-- Design small, single-purpose controller actions.
-- Add update/delete endpoints that follow HTTP semantics.
+- Audit existing comments and documentation for clarity and necessity.
+- Replace redundant comments with expressive names introduced in Week 2.
 - Document “why” with comments only when the code cannot express intent.
 
-## 2. Clean Code Reading (20 min)
-- **Chapter 3: Functions (pp. 35-58)** – Functions should be small, do one thing, and have descriptive names.
-- **Chapter 4: Comments (pp. 59-76)** – Prefer self-explanatory code; comment only to explain intent or warn of consequences.
-- Summary: Extract long methods into smaller ones, keep argument lists short, and write comments that explain “why,” not “what.”
+## 2. Reading (35 min)
+- **Clean Code – Chapter 4: Comments (pp. 59-76).**
+  - Focus on “explain yourself in code,” good vs. bad comments, and warning comments.
+- **In Time Tec Quality Manifesto – Documentation sections.**
+  - Revisit expectations for professional communication.
 
 ## 3. This Week’s Work
-- Refactor `TasksController` methods into smaller private helpers where needed.
-- Extend `ITaskService` with update/delete signatures using clean names.
-- Implement `PUT /api/tasks/{id}` and `DELETE /api/tasks/{id}` endpoints with proper status codes.
-- Add comments sparingly to justify non-obvious decisions (e.g., why a validation check exists).
+- Review `TasksController`, `ITaskService`, and `TaskService` for lingering comments and XML docs.
+- Delete comments that repeat what the code now communicates; rewrite ones that capture intent or trade-offs.
+- Add/upsert doc comments only where the reader cannot deduce intent (e.g., public API contracts, exceptional behaviour).
+- Throughout the TaskFlowAPI files there are MANY comments describing the files and code. Each week you will encounter more of these files and comments. Starting today you will DELETE these comments when you have read them and understand the function of the code (the 'what') You may leave any comments necessary for explaining the 'why'.
+- Update `README.md` “What You Will Ship” section with one paragraph summarising the documentation mindset (optional stretch).
 
 ## 4. Files to Modify
 - `TaskFlowAPI/Controllers/TasksController.cs`
 - `TaskFlowAPI/Services/Interfaces/ITaskService.cs`
-- Any new DTOs required for update operations (e.g., `UpdateTaskRequest`).
+- `TaskFlowAPI/Services/Tasks/TaskService.cs`
+- `README.md` (if you add the optional summary)
 
 ## 5. Step-by-Step Instructions
 1. Branch `week-03/<your-name>`.
-2. Read the existing controller and identify any method >20 lines—plan extractions.
-3. Add new method signatures to `ITaskService` (`UpdateTaskAsync`, `DeleteTaskAsync`). Keep naming consistent and asynchronous.
-4. Implement controller actions:
-   - `PUT /api/tasks/{taskId}` accepts `UpdateTaskRequest`, returns `204 No Content`.
-   - `DELETE /api/tasks/{taskId}` returns `204 No Content` (even if already missing).
-5. Use private helpers for response creation if logic repeats.
-6. Add comments only where the goal or side effect would be unclear without one.
-7. Build and test.
+2. Skim the targeted files and list every comment/XML doc.
+3. For each comment decide: delete, reword to communicate intent, or move content into code (rename method, extract variable, etc.).
+4. Add “why” comments where side effects, performance workarounds, or partner-facing constraints are not obvious.
+5. Run `dotnet build TaskFlowAPI.sln` to ensure no removed XML docs were required for compiler directives.
+6. Update README (optional) with a short note on documentation principles adopted this week.
 
 ## 6. How to Test
 ```bash
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
 ```
-- Optional: Use `TaskFlowAPI.http` or Postman to send PUT/DELETE requests and observe 204 responses (will throw NotImplemented until Week 7/8—focus on wiring for now).
+- Optional: run `dotnet format --verify-no-changes` to ensure no whitespace regressions after deletions.
 
 ## 7. Success Criteria
-- Controller actions <= 20 lines each, with clear helper method names.
-- `ITaskService` exposes asynchronous update/delete methods with expressive parameter names.
-- Comments exist only where necessary and explain intent.
-- Build + tests succeed.
+- Every remaining comment explains intent, warns of side effects, or references an external constraint.
+- No TODOs or redundant “what the code does” comments linger in the targeted files.
+- Build/tests succeed with no new warnings.
 
 ## 8. Submission Process
-1. Commit message `Week 03 – functions and comments`.
-2. PR with summary of helper extractions and new endpoints.
-3. Weekly submission issue with screenshots of request/response (even if 500 due to TODOs, note expectation).
+1. Commit `Week 03 – comments and documentation cleanup`.
+2. PR summary lists count of removed vs. rewritten comments and any README additions.
+3. Weekly submission issue links to PR and highlights one before/after example.
 
 ## 9. Journal and Discussion Prep
 Journal:
-*Technical Documentation:	Bob Martin says comments shouldn't be needed if names are good. What specific comments did you delete or find redundant after renaming, and why?
+*Comment Debt:	Which comment deletions felt risky, and how did you mitigate the loss of context?
+
+*Documentation Mindset:	Capture one scenario where written documentation (README, journal, ticket) communicates intent better than inline comments.
 
 Discussion Prep:
-- Share before/after of a refactored method—how did it improve readability?
-- Where did you choose to keep or delete comments?
-- What trade-offs did you make when designing update/delete workflows?
+- Share an example where you transformed a noisy comment into expressive code.
+- When are warning comments acceptable in production code?
+- How will you keep documentation updated as the TaskFlow API changes?
+- Which areas still need better naming before more comments can be removed?
 
 ## 10. Time Estimate
-- 10 min – Reading & planning extractions.
-- 35 min – Refactor + add endpoints.
+- 35 min – Reading & comment inventory.
+- 25 min – Code/document updates.
 - 15 min – Testing + PR/issue.
-**Total:** ~60 minutes.
-
-## 11. Getting Help
-- Ask for review of helper names in chat if unsure.
-- Office hours: walk through HTTP semantics vs. business rules.
-- Mentor escalation for idempotency or comment-usage questions.
+**Total:** ~75 minutes.
