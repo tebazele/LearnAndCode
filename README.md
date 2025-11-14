@@ -7,8 +7,8 @@ This repository is designed to be forked by each member of the cohort, and conta
 ## Quick Start
 
 1. Fork this repository.
-2. Follow the environment checklist in `SETUP.md`.
-3. Read `docs/week-01-introduction.md` before touching code.
+2. Follow the environment checklist in `Course-Materials/SETUP.md`.
+3. Read `Course-Materials/Weekly-Modules/week-01-introduction.md` before touching code.
 4. Track completion in `WEEKLY_PROGRESS.md` (100% required each week).
 
 ## Course Structure (23 Weeks)
@@ -23,7 +23,7 @@ This repository is designed to be forked by each member of the cohort, and conta
 
 - `TaskFlowAPI/` – ASP.NET Core Web API with intentional code smells, TODOs, and EF Core SQLite database.
 - `TaskFlowAPI.Tests/` – xUnit project with example tests and Week 17 scaffolding.
-- `docs/week-XX-*.md` – Detailed weekly playbooks (11 required sections each).
+- `Course-Materials/Weekly-Modules/*.md` – Weekly Journals and Discussion Prep to be filled out in each weeks markdown file.
 - `.github/` – PR template and weekly submission issue template to standardise reviews.
 
 By Week 23 you must deliver:
@@ -41,9 +41,9 @@ By Week 23 you must deliver:
 
 ## Support & Resources
 
-- `docs/` includes Clean Code chapter summaries, standup prompts, testing instructions, and help paths.
+- `Course-Materials/Weekly-Modules/` includes Clean Code chapter summaries, standup prompts, testing instructions, and help paths.
 - `TaskFlowAPI.http` contains example requests for Postman or VS Code REST Client.
-- `Quality Manifesto.pdf` and `FINAL_CURRICULUM_PLAN.md` explain the “why” behind every decision.
+- `Course-Materials/Readings/Quality Manifesto.pdf` and `Course-Materials/Project-Documentation/TaskFlowAPI_Project_Overview.md` explain the “why” behind every decision.
 
 ## Contributing
 
@@ -51,5 +51,3 @@ This repository is production-ready curriculum. You will merge changes only into
 - You validated the change with `dotnet build` and `dotnet test`.
 - Documentation, TODOs, and time estimates are updated together.
 - You followed the PR template in `.github/pull_request_template.md`.
-
-For major changes, create an issue using `.github/ISSUE_TEMPLATE/weekly-submission.md` and tag the program maintainers.
