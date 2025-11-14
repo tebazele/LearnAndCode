@@ -21,6 +21,7 @@
 - Move mapper, validator, business rules into dedicated folders (`Services/Tasks/Mapping`, `.../Validation`, `.../Rules`).
 - Create `Extensions/` modules for shared helpers (e.g., `ServiceCollectionExtensions`).
 - Update namespaces to match new folders. Remove unused helpers.
+- NOTE: implement resharper and modify the preset linting rules
 
 ## 4. Files to Modify
 - `TaskFlowAPI/Services/Tasks/*`
