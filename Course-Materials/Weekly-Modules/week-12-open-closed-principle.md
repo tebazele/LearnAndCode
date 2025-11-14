@@ -74,6 +74,7 @@ Discussion Prep:
 **Total:** ~120 minutes.
 
 ## 11. Additional Resources
+- **[Open-Closed Example](../Examples/Open-Closed.ts)**
 - **[Understanding SOLID: Open-Closed Principle - Dev.to](https://dev.to/tkarropoulos/the-open-closed-principle-a-guide-to-writing-maintainable-code-15gm)** - Comprehensive guide with practical code examples
 - **[Open-Closed Principle - Wikipedia](https://en.wikipedia.org/wiki/Open-closed_principle)** - Original definition by Bertrand Meyer and evolution of the principle
 - **[Open-Closed Principle in Java - GeeksForGeeks](https://www.geeksforgeeks.org/open-closed-principle-in-java-with-examples/)** - Practical implementation examples in Java

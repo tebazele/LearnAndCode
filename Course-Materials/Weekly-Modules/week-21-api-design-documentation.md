@@ -85,6 +85,8 @@ Discussion Prep:
 **Total:** ~120 minutes.
 
 ## 11. Additional Resources
+- **[Documentation Example](../Examples/Documentation.md)**
+
 **Video Tutorials:**
 - **[REST API Concepts and Examples](https://www.youtube.com/watch?v=7YcW25PHnAA)**
 - **[REST API Design Best Practices](https://www.youtube.com/watch?v=MF9qGE2oPnE)**

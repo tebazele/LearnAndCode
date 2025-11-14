@@ -75,6 +75,7 @@ Discussion Prep:
 **Total:** ~140 minutes.
 
 ## 11. Additional Resources
+- **[Single Responsibility Example](../Examples/SingleResponsibility.cs)**
 - **[Single Responsibility Principle - Wikipedia](https://en.wikipedia.org/wiki/Single-responsibility_principle)** - Comprehensive overview of SRP with Robert C. Martin's original definition
 - **[Single Responsibility in SOLID Design - GeeksforGeeks](https://www.geeksforgeeks.org/single-responsibility-in-solid-design-principle/)** - Practical examples and implementation details
 - **[Making the SRP Practical - HackerNoon](https://hackernoon.com/making-the-single-responsibility-principle-practical)** - In-depth analysis of practical applications

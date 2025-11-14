@@ -74,3 +74,4 @@ Discussion Prep:
 **Total:** ~120 minutes.
 
 ## 11. Additional Resources
+- **[Dependency Inversion Example](../Examples/DependencyInversion.ts)**

@@ -73,5 +73,6 @@ Discussion Prep:
 **Total:** ~120 minutes.
 
 ## 11. Additional Resources
+- **[Classes Example](../Examples/Classes.md)**
 - **[System Design in Software Development](https://medium.com/the-andela-way/system-design-in-software-development-f360ce6fcbb9)**
 - **[Clean Code: Chapter 10 Classes](https://medium.com/the-command-line/clean-code-chapter-10-classes-98be694f1fa2)**

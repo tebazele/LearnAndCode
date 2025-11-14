@@ -73,4 +73,5 @@ Discussion Prep:
 **Total:** ~120 minutes.
 
 ## 11. Additional Resources
+- **[Interface Segregation Example](../Examples/InterfaceSegregation.cs)**
 - **[Interface Segregation in TypeScript - LinkedIn](https://www.linkedin.com/pulse/interface-segregation-principle-typescript-dhananjay-kumar)** - Modern implementation with TypeScript 

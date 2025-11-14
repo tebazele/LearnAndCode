@@ -123,6 +123,7 @@ The endpoint should return a JSON summary that looks something like this:
 **Total:** ~110 minutes.
 
 ## 11. Additional Resources
+- **[Function Refactor Example](../Examples/FunctionRefactor.cs)**
 - **[Google Java Style Guide: Function Names](https://google.github.io/styleguide/javaguide.html#s5.2.3-method-names)**
 - **[PEP 8: Style Guide for Python Code - Function Names](https://www.python.org/dev/peps/pep-0008/#function-and-variable-names)**
 - **[C# Coding Conventions: Function Names](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/inside-a-program/coding-conventions#naming-conventions)**

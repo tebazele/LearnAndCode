@@ -73,3 +73,4 @@ Discussion Prep:
 **Total:** ~120 minutes.
 
 ## 11. Additional Resources
+- **[Liskov Substitution Example](../Examples/LiskovSubstitution.cs)**

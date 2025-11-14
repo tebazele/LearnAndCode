@@ -75,3 +75,4 @@ Discussion Prep:
 **Total:** ~60 minutes.
 
 ## 11. Additional Resources
+- **[Systems Example](../Examples/Systems.md)**

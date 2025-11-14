@@ -73,3 +73,4 @@ Discussion Prep:
 **Total:** ~160 minutes.
 
 ## 11. Additional Resources
+- **[Code Smells and Heuristics Example](../Examples/CodeSmellsAndHeuristics.md)**

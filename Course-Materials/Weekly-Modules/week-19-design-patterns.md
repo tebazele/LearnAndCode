@@ -77,3 +77,4 @@ Discussion Prep:
 **Total:** ~120 minutes.
 
 ## 11. Additional Resources
+- **[Design Patterns Example](../Examples/DesignPatterns.md)**

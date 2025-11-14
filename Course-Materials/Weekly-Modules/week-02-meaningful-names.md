@@ -78,6 +78,7 @@ Discussion Prep:
 
 ## 11. Additional Resources
 
+- **[Meaningful Names Example](../Examples/MeaningfulNames.md)**
 - **[Clean Code: A Handbook of Agile Software Craftsmanship](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882)**
 - **[The Art of Naming: Best Practices for Meaningful Names](https://medium.com/@kentcdodds/the-art-of-naming-best-practices-for-meaningful-names-7c8f6d8f7d5)**
 - **[Google Java Style Guide: Naming](https://google.github.io/styleguide/javaguide.html#s5.2-specific-identifier-names)**

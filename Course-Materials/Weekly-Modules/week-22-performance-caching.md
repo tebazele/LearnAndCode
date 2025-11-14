@@ -78,6 +78,7 @@ Discussion Prep:
 **Total:** ~125 minutes.
 
 ## 11. Additional Resources
+- **[Concurrency and Performance Example](../Examples/ConcurrencyAndPerformance.md)**
 - **[Introduction to Concurrent Programming: A Beginner's Guide](https://www.toptal.com/software/introduction-to-concurrent-programming)** – Optional concurrency refresher.
 - **[MIT: Concurrency](https://web.mit.edu/6.005/www/fa14/classes/17-concurrency/)** – Optional deep dive for those investigating threading.
 - **[Concurrency in JavaScript](https://www.honeybadger.io/blog/javascript-concurrency/#:~:text=JavaScript's%20concurrency%20model%20is%20based,promises%2C%20or%20async%2Fawait.)**
