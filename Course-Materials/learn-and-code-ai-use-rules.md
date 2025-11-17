@@ -12,12 +12,21 @@
 - Code reviews (not code generation)
 - Architecture discussions
 - Debugging after 30+ minutes stuck
+- Generating boilerplate code (e.g., constructors, getters, setters).
+- Writing unit tests for existing code.
+- Translating code from one language to another.
 
 **When NOT to Use AI:**
 - Writing your first implementation
 - "Just make it work" requests
 - Skipping fundamentals
 - Avoiding reading documentation
+
+---
+
+## AI as a Junior Developer
+
+Treat the AI as a junior pair programmer. Your role is to be the senior developer, responsible for reviewing, critiquing, and improving the AI's output. This promotes code review skills and a deeper understanding of the code. You cannot effectively lead a junior in development of a project you do not understand.
 
 ---
 
@@ -46,6 +55,7 @@
 ## Final Advice
 
 This can be hard. You may become frustrated. That's normal and means you're learning.
+AI is a necessary tool in the software development environment today, but it will hinder rather than help if it is used blindly or without understanding the code you are working with, and the bigger picture that the LLM context cannot contain. Develop your own understanding first, and your ability to use your tools second.
 
 The goal is to:
 1. Understand the fundamentals deeply
