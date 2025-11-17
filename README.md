@@ -1,4 +1,4 @@
-# LearnAndCode: TaskFlow API Curriculum
+# LearnAndCode - TaskFlow API Curriculum
 
 Welcome to Learn & Code, a comprehensive internal course designed to help engineers at In Time Tec develop the necessary skills and knowledge to advance in their careers. This curriculum revolves around Clean Code principles by Bob Martin and incorporates In Time Tec's Quality Manifesto. By the end of this 23-week course, you will have built a production-ready ASP.NET Core REST API while mastering Clean Code principles.
 
