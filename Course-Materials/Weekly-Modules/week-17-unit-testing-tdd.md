@@ -35,6 +35,8 @@ This week, we will explore the importance of unit testing and test-driven develo
 - `TaskFlowAPI/Services/Tasks/Rules/TaskBusinessRules.cs` (support completion logic)
 - `TaskFlowAPI.Tests/Unit/*.cs` (create or expand test classes)
 - Optional: `TaskFlowAPI.Tests/Examples` remove skip if you convert example.
+- This file (`Course-Materials/Weekly-Modules/week-17-unit-testing-tdd.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

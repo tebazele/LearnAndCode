@@ -32,7 +32,8 @@ This week, we are focusing on how developers can leverage AI tools and prompt en
 
 ## 4. Files to Modify
 
-- This file (`Course-Materials/Weekly-Modules/week-05-ai-tools.md`) – append your journal paragraph.
+- This file (`Course-Materials/Weekly-Modules/week-05-ai-tools.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

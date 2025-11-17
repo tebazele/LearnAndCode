@@ -28,6 +28,8 @@ This week, we are focusing on the Interface Segregation Principle (ISP) and how 
 - `TaskFlowAPI/Repositories/TaskRepository.cs`
 - `TaskFlowAPI/Services/Tasks/TaskService.cs`
 - `TaskFlowAPI/Program.cs`
+- This file (`Course-Materials/Weekly-Modules/week-14-interface-segregation.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

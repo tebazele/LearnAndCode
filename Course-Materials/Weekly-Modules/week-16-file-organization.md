@@ -33,6 +33,8 @@ This week, we will focus on defining and managing boundaries in code, connecting
 - `TaskFlowAPI/Extensions/*`
 - `TaskFlowAPI/Program.cs` (update using statements)
 - `TaskFlowAPI.Tests` (fix namespaces where necessary)
+- This file (`Course-Materials/Weekly-Modules/week-16-file-organization.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

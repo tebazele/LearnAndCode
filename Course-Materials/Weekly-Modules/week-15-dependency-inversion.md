@@ -30,6 +30,8 @@ This week, we are focusing on the Dependency Inversion Principle (DIP) and how i
 - `TaskFlowAPI/Services/Tasks/Rules/TaskBusinessRules.cs`
 - `TaskFlowAPI/Program.cs`
 - Update tests to use fake clock (`TaskFlowAPI.Tests` as needed)
+- This file (`Course-Materials/Weekly-Modules/week-15-dependency-inversion.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

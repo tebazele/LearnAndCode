@@ -28,7 +28,8 @@ This week, we are focusing on the importance of comments in code, and how they c
 - `TaskFlowAPI/Controllers/TasksController.cs`
 - `TaskFlowAPI/Services/Interfaces/ITaskService.cs`
 - `TaskFlowAPI/Services/Tasks/TaskService.cs`
-- `README.md` (if you add the optional summary)
+- This file (`Course-Materials/Weekly-Modules/week-03-comments.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 
@@ -56,8 +57,7 @@ dotnet test TaskFlowAPI.sln
 ## 8. Submission Process
 
 1. Commit `Week 03 – comments and documentation cleanup`.
-2. PR summary lists count of removed vs. rewritten comments and any `README.md` additions.
-3. Weekly submission issue links to PR and highlights one before/after example.
+2. Weekly submission issue links to PR and highlights one before/after example.
 
 ## 9. Journal and Discussion Prep
 

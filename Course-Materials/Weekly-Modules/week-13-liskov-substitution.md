@@ -29,6 +29,8 @@ This week, we are focusing on the Liskov Substitution Principle (LSP) and how it
 - `TaskFlowAPI/Repositories/TaskRepository.cs` (ensure behaviour matches contract)
 - `TaskFlowAPI.Tests/Unit/TaskRepositoryContractTests.cs` (new)
 - Optional: `TaskFlowAPI/Services/Tasks/TaskService.cs` for behaviour tweaks
+- This file (`Course-Materials/Weekly-Modules/week-13-liskov-substitution.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

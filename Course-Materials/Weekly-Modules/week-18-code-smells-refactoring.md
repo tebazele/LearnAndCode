@@ -30,6 +30,8 @@ This week, we will focus on refactoring techniques and how to identify code smel
 
 - Any production or test file containing the smell.
 - Update documentation or `TODO` comments if necessary.
+- This file (`Course-Materials/Weekly-Modules/week-18-code-smells-refactoring.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

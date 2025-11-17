@@ -53,6 +53,8 @@ You should be able to extract at least **five** distinct helper methods.
 - `TaskFlowAPI/Controllers/ReportsController.cs`
 - `TaskFlowAPI/Services/Interfaces/ITaskService.cs`
 - `TaskFlowAPI/DTOs/Requests/UpdateTaskRequest.cs` (create or update as needed)
+- This file (`Course-Materials/Weekly-Modules/week-04-functions.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

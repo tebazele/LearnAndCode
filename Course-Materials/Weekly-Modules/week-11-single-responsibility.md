@@ -31,6 +31,8 @@ This week, we are focusing on the Single Responsibility Principle (SRP) and how 
 - `TaskFlowAPI/Services/Tasks/Rules/TaskBusinessRules.cs` (create)
 - `TaskFlowAPI/Program.cs` (add registrations)
 - `TaskFlowAPI.Tests` examples if needed for namespace updates
+- This file (`Course-Materials/Weekly-Modules/week-11-single-responsibility.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

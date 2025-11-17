@@ -22,7 +22,10 @@ This week, we are focusing on the importance of code review in creating high-qua
 - Respond to all comments on your own Week 19 PR and make necessary updates.
 
 ## 4. Files to Modify
+
 - Code changes only if review feedback uncovers issues in your Week 19 branch.
+- This file (`Course-Materials/Weekly-Modules/week-20-code-review-collaboration.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 1. Branch `week-20/<your-name>` (only for documentation changes).

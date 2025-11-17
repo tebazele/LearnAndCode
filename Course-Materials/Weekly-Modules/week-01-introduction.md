@@ -26,6 +26,7 @@ Welcome to week 1. This week, we will be introducing you to the importance of cl
 
 ## 4. Files to Modify
 
+- This file (`Course-Materials/Weekly-Modules/week-01-introduction.md`) – append your journal and discussion prompt responses.
 - `WEEKLY_PROGRESS.md`
 - No code changes yet—this week is orientation. But it is recommended that you browse the repo to get familiar with the project layout and folder structure.
 

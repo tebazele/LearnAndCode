@@ -22,7 +22,8 @@ This week, we will introduce version control using Git, aligning with In Time Te
 
 ## 4. Files to Modify
 
-- Journal/Discussion prep section of this file (`Course-Materials/Weekly-Modules/week-06-git-workflow.md`).
+- This file (`Course-Materials/Weekly-Modules/week-06-git-workflow.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

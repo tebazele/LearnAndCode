@@ -25,6 +25,8 @@ This week, we will focus on the principles of organizing classes, emphasizing ho
 - `TaskFlowAPI/Entities/TaskEntity.cs`
 - `TaskFlowAPI/Entities/ProjectEntity.cs` (optional: add helper to attach tasks)
 - Any affected migration snapshot (run `dotnet ef migrations add` only if schema changes).
+- This file (`Course-Materials/Weekly-Modules/week-07-classes-encapsulation.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

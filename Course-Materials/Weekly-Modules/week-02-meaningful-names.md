@@ -26,6 +26,8 @@ This week, we are focusing on the importance of meaningful names in code, and ho
 - `TaskFlowAPI/Controllers/TasksController.cs`
 - `TaskFlowAPI/Services/Interfaces/ITaskService.cs`
 - Any other files impacted by renaming (hint: use 'find all references' or use compiler errors as your guide).
+- This file (`Course-Materials/Weekly-Modules/week-02-meaningful-names.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

@@ -39,7 +39,8 @@ This week focuses on helping junior developers understand REST API fundamentals 
 - `TaskFlowAPI/DTOs/Responses/PagedResponse.cs`
 - `TaskFlowAPI/Program.cs` (Swagger + versioning)
 - `TaskFlowAPI/TaskFlowAPI.csproj` (add XML documentation output)
-- `README.md` (API section)
+- This file (`Course-Materials/Weekly-Modules/week-21-api-design-documentation.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

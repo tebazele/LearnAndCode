@@ -18,9 +18,12 @@
 - Return `TaskDto` results to controllers.
 
 ## 4. Files to Modify
+
 - `TaskFlowAPI/Services/Tasks/TaskService.cs`
 - `TaskFlowAPI/Services/Interfaces/ITaskService.cs` (ensure async naming after Week 2/3 refactor)
 - Optional: add/update mapping helpers if you extracted them.
+- This file (`Course-Materials/Weekly-Modules/week-09-service-layer-dtos.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 1. Branch `week-09/<your-name>`.

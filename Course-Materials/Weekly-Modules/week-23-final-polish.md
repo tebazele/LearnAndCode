@@ -17,8 +17,8 @@
 - Prepare final retro notes.
 
 ## 4. Files to Modify
-- `README.md`
-- `docs/` (update any stale information, add appendix if necessary)
+
+- This file (`Course-Materials/Weekly-Modules/week-23-final-polish.md`) – append your journal and discussion prompt responses.
 - `WEEKLY_PROGRESS.md` (ensure all boxes checked)
 - Additional docs: `docs/final-retro.md` (create)
 

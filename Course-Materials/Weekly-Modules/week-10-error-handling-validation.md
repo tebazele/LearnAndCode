@@ -21,11 +21,14 @@ This week, we will focus on the importance of error handling and how it contribu
 - Replace placeholder exception middleware with polished `ProblemDetails` outputs.
 
 ## 4. Files to Modify
+
 - `TaskFlowAPI/Validators/CreateTaskValidator.cs`
 - `TaskFlowAPI/Validators/UpdateTaskValidator.cs`
 - `TaskFlowAPI/Services/Tasks/TaskService.cs` (add exception usage + guard logic)
 - `TaskFlowAPI/Extensions/ExceptionMiddlewareExtensions.cs`
 - `TaskFlowAPI/Program.cs` (ensure middleware order correct)
+- This file (`Course-Materials/Weekly-Modules/week-10-error-handling-validation.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 1. Branch `week-10/<your-name>`.

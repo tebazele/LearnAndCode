@@ -26,6 +26,8 @@ This week, we will focus on the principles of organizing systems, emphasizing ho
 - `TaskFlowAPI/Repositories/TaskRepository.cs`
 - `TaskFlowAPI/Repositories/Interfaces/ITaskRepository.cs` (doc comments if needed)
 - Optional: `TaskFlowDbContext` if you need helper queries (keep minimal).
+- This file (`Course-Materials/Weekly-Modules/week-08-repository-pattern.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

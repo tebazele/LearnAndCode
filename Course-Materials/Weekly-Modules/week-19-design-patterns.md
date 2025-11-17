@@ -34,6 +34,8 @@ This week, we will explore various design patterns and their applications in sof
 - `TaskFlowAPI/Services/Tasks/Mapping/TaskMapper.cs` (adjust to rely on factory)
 - Update DI registration (`Program.cs` or `ServiceCollectionExtensions`)
 - `docs/` add short explanation snippet if relevant
+- This file (`Course-Materials/Weekly-Modules/week-19-design-patterns.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

@@ -33,6 +33,8 @@ This week, we will focus on the principles of concurrent programming and perform
 - `TaskFlowAPI/Program.cs` (cache configuration).
 - Optional: add `TaskFlowAPI/Infrastructure/Caching/ITaskCache.cs`, `MemoryTaskCache.cs`.
 - Update tests to account for caching (e.g., verifying invalidation).
+- This file (`Course-Materials/Weekly-Modules/week-22-performance-caching.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 

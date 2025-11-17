@@ -29,6 +29,8 @@ This week, we are focusing on the Open/Closed Principle (OCP) and how it contrib
 - `TaskFlowAPI/Services/Tasks/TaskService.cs`
 - `TaskFlowAPI/Controllers/TasksController.cs` (wire query parameters)
 - `TaskFlowAPI/Program.cs` (register filters/factory)
+- This file (`Course-Materials/Weekly-Modules/week-12-open-closed-principle.md`) – append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 
