@@ -1,12 +1,12 @@
-# Week 10 · Error Handling & Validation (Clean Code Ch. 7)
-- This week, we will focus on the importance of error handling and how it contributes to the Quality Manifesto's focus on domain knowledge. We will learn best practices for handling exceptions and errors in software development, ensuring that our applications are robust, reliable, and user-friendly.
+# Week 10: Error Handling & Validation
+This week, we will focus on the importance of error handling and how it contributes to the Quality Manifesto's focus on domain knowledge. We will learn best practices for handling exceptions and errors in software development, ensuring that our applications are robust, reliable, and user-friendly.
 
 ## 1. Learning Objectives
 - Implement FluentValidation rules for create/update requests.
 - Introduce domain-specific exceptions and map them to HTTP responses.
 - Configure global exception handling middleware.
 
-## 2. Reading (80 min)
+## 2. Reading & Resources (80 min)
 - **Clean Code Chapter 7: Error Handling (pp. 111-134)** – prefer exceptions to error codes, keep error-handling code separate from happy-path logic.
 - **Exception Handling Best Practices in .NET** – Pragmatic guidance for production APIs.
 - **Error Handling in Large .NET Projects** – Anti-patterns and refactoring advice.
@@ -62,6 +62,9 @@ dotnet test TaskFlowAPI.sln
 - Weekly issue attaches screenshot of Swagger error response.
 
 ## 9. Journal and Discussion Prep
+
+(Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
+
 Journal:
 *Validation Coverage:* Which rule gave you the most confidence? Note the edge case it protects.
 

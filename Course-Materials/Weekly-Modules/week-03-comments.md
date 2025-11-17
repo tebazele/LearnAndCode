@@ -1,39 +1,46 @@
-# Week 3 · Comments & Documentation (Clean Code Ch. 4)
-- This week, we are focusing on how developers can leverage AI tools and prompt engineering techniques to enhance their research and development processes. We will explore core concepts, best practices, and practical applications of AI in software development.
+# Week 3: Comments & Documentation
+
+This week, we are focusing on the importance of comments in code, and how they contribute to clean code principles. We will explore best practices for writing comments that are clear, concise, and necessary. This module is based on **Clean Code Chapter 4: Comments**.
 
 ## 1. Learning Objectives
+
 - Audit existing comments and documentation for clarity and necessity.
 - Replace redundant comments with expressive names introduced in Week 2.
 - Document “why” with comments only when the code cannot express intent.
 
-## 2. Reading (35 min)
-- **Clean Code – Chapter 4: Comments (pp. 59-76).**
+## 2. Reading & Resources (35 min)
+
+- **Clean Code – Chapter 4: Comments (pp. 59-76)**.
   - Focus on “explain yourself in code,” good vs. bad comments, and warning comments.
-- **In Time Tec Quality Manifesto – Documentation sections.**
+- **In Time Tec Quality Manifesto – Documentation sections**.
   - Revisit expectations for professional communication.
 
 ## 3. This Week’s Work
+
 - Review `TasksController`, `ITaskService`, and `TaskService` for lingering comments and XML docs.
 - Delete comments that repeat what the code now communicates; rewrite ones that capture intent or trade-offs.
 - Add/upsert doc comments only where the reader cannot deduce intent (e.g., public API contracts, exceptional behaviour).
-- Throughout the TaskFlowAPI files there are MANY comments describing the files and code. Each week you will encounter more of these files and comments. Starting today you will DELETE these comments when you have read them and understand the function of the code (the 'what') You may leave any comments necessary for explaining the 'why'.
+- Throughout the `TaskFlowAPI` files there are MANY comments describing the files and code. Each week you will encounter more of these files and comments. Starting today you will DELETE these comments when you have read them and understand the function of the code (the 'what') You may leave any comments necessary for explaining the 'why'.
 - Update `README.md` “What You Will Ship” section with one paragraph summarising the documentation mindset (optional stretch).
 
 ## 4. Files to Modify
+
 - `TaskFlowAPI/Controllers/TasksController.cs`
 - `TaskFlowAPI/Services/Interfaces/ITaskService.cs`
 - `TaskFlowAPI/Services/Tasks/TaskService.cs`
 - `README.md` (if you add the optional summary)
 
 ## 5. Step-by-Step Instructions
+
 1. Branch `week-03/<your-name>`.
 2. Skim the targeted files and list every comment/XML doc.
 3. For each comment decide: delete, reword to communicate intent, or move content into code (rename method, extract variable, etc.).
 4. Add “why” comments where side effects, performance workarounds, or partner-facing constraints are not obvious.
 5. Run `dotnet build TaskFlowAPI.sln` to ensure no removed XML docs were required for compiler directives.
-6. Update README (optional) with a short note on documentation principles adopted this week.
+6. Update `README.md` (optional) with a short note on documentation principles adopted this week.
 
 ## 6. How to Test
+
 ```bash
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
@@ -41,29 +48,36 @@ dotnet test TaskFlowAPI.sln
 - Optional: run `dotnet format --verify-no-changes` to ensure no whitespace regressions after deletions.
 
 ## 7. Success Criteria
+
 - Every remaining comment explains intent, warns of side effects, or references an external constraint.
-- No TODOs or redundant “what the code does” comments linger in the targeted files.
+- No `TODOs` or redundant “what the code does” comments linger in the targeted files.
 - Build/tests succeed with no new warnings.
 
 ## 8. Submission Process
+
 1. Commit `Week 03 – comments and documentation cleanup`.
-2. PR summary lists count of removed vs. rewritten comments and any README additions.
+2. PR summary lists count of removed vs. rewritten comments and any `README.md` additions.
 3. Weekly submission issue links to PR and highlights one before/after example.
 
 ## 9. Journal and Discussion Prep
-Journal:
-*Comment Debt:	Which comment deletions felt risky, and how did you mitigate the loss of context?
 
-*Documentation Mindset:	Capture one scenario where written documentation (README, journal, ticket) communicates intent better than inline comments.
+(Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
-Discussion Prep:
-- Share an example where you transformed a noisy comment into expressive code.
-- When are warning comments acceptable in production code?
-- How will you keep documentation updated as the TaskFlow API changes?
-- Which areas still need better naming before more comments can be removed?
+### Journal:
+- *Comment Debt: Which comment deletions felt risky, and how did you mitigate the loss of context?*
+- *Documentation Mindset: Capture one scenario where written documentation (`README.md`, journal, ticket) communicates intent better than inline comments.*
+
+### Discussion Prep:
+- *Share an example where you transformed a noisy comment into expressive code.*
+- *When are warning comments acceptable in production code?*
+- *How will you keep documentation updated as the `TaskFlowAPI` changes?*
+- *Which areas still need better naming before more comments can be removed?*
 
 ## 10. Time Estimate
+
 - 35 min – Reading & comment inventory.
 - 25 min – Code/document updates.
 - 15 min – Testing + PR/issue.
 **Total:** ~75 minutes.
+
+## 11. Additional Resources

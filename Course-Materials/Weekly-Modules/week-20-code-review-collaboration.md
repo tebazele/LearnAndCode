@@ -1,5 +1,5 @@
-# Week 20 · Code Review & Collaboration
-- This week, we are focusing on the importance of code review in creating high-quality software, and how it aligns with In Time Tec's emphasis on technical excellence. We will also explore the relationship between code review and the Quality Manifesto's emphasis on clear technical documentation.
+# Week 20: Code Review & Collaboration
+This week, we are focusing on the importance of code review in creating high-quality software, and how it aligns with In Time Tec's emphasis on technical excellence. We will also explore the relationship between code review and the Quality Manifesto's emphasis on clear technical documentation.
 
 ## 1. Learning Objectives
 - Understand the importance of code review in creating high-quality software
@@ -9,7 +9,7 @@
 - Respond to review comments on your own PR quickly and thoroughly.
 - Discuss the relationship between code review and the Quality Manifesto's emphasis on clear technical documentation
 
-## 2. Preparation & Reading (40 min)
+## 2. Reading & Resources (40 min)
 - **[Google Engineering Practices Documentation: How to Do a Code Review](https://google.github.io/eng-practices/review/)** – Core playbook.
 - **[Code Review Best Practices](https://www.kevinlondon.com/2015/05/05/code-review-best-practices.html)** – Practical checklist.
 - **[Code Review Guidelines for C# Programmers](https://www.codeproject.com/Articles/524235/CodeplusreviewplusguidelinesplusforplusC-23pluspr)** – Language-specific watchpoints.
@@ -45,6 +45,9 @@
 - Weekly issue attaches screenshot of one review comment thread.
 
 ## 9. Journal and Discussion Prep
+
+(Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
+
 Journal:
 *Review Highlights:* Summarise the most impactful comment you left on a peer’s PR.
 
@@ -65,3 +68,5 @@ Discussion Prep:
 - 30 min – Review PR #2.
 - 10 min – Respond to comments on your PR + documentation.
 **Total:** ~120 minutes (spread through the week).
+
+## 11. Additional Resources

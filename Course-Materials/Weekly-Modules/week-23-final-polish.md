@@ -1,11 +1,11 @@
-# Week 23 · Final Polish & Presentation
+# Week 23: Final Polish & Presentation
 
 ## 1. Learning Objectives
 - Deliver production-ready artifacts (code, docs, tests, demo).
 - Produce clear written and video documentation for stakeholders.
 - Reflect on end-to-end learning and identify next steps.
 
-## 2. Preparation & Reading (15 min)
+## 2. Reading & Resources (15 min)
 - Review README, weekly docs, and ensure terminology is consistent (23-week references, TaskFlow naming).
 - Skim final checklist below before starting.
 
@@ -59,6 +59,9 @@ dotnet test TaskFlowAPI.sln
 - Notify mentor in chat that final PR is ready for graduation review.
 
 ## 9. Journal and Discussion Prep
+
+(Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
+
 Journal:
 *Polish Checklist:* Record outstanding TODOs you cleared and why they mattered most.
 
@@ -77,7 +80,9 @@ Discussion Prep:
 - 30 min – Record/demo + upload.
 **Total:** ~95 minutes.
 
-## 11. Additional Resources**Video Tutorials:**
+## 11. Additional Resources
+
+**Video Tutorials:**
 - **[Event-Driven Architecture Explained](https://www.youtube.com/watch?v=DtuVN5g_e3k)**
 - **[Event-Driven Architecture in the Real World](https://www.youtube.com/watch?v=ksRCq0BJef8)**
 - **[Event-Driven Microservices](https://www.youtube.com/watch?v=moCcKZ_eHHs)**

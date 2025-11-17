@@ -1,11 +1,11 @@
-# Week 9 · Service Layer & DTOs (Clean Code Ch. 6 & 11)
+# Week 9: Service Layer & DTOs
 
 ## 1. Learning Objectives
 - Implement business logic in the service layer using repository abstractions.
 - Map between entities and DTOs with intentional helpers.
 - Handle not-found and validation errors consistently (pre-FluentValidation).
 
-## 2. Reading (60 min)
+## 2. Reading & Resources (60 min)
 - **Clean Code Chapter 6: Objects and Data Structures (pp. 89-110)** – Balance data exposure with behaviour.
 - **Clean Code Chapter 11 (selected sections)** – Separate policy from implementation.
 - **[Data Structures: A Practical Guide](https://www.freecodecamp.org/news/the-top-data-structures-you-should-know-for-your-next-coding-interview-36af0831f5e3/)** – Conceptual grounding.
@@ -58,6 +58,9 @@ dotnet test TaskFlowAPI.sln
 - Weekly issue attaches Swagger screenshot showing GET response.
 
 ## 9. Journal and Discussion Prep
+
+(Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
+
 Journal:
 *Mapping Choices:* Note one DTO vs entity mapping decision you made and why it improves clarity.
 
