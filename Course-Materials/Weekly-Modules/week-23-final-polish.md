@@ -16,6 +16,16 @@
 - Record 5-minute demo video: overview, key features, design decisions, next steps.
 - Prepare final retro notes.
 
+Optional integration-test mini-lab (add to final polish):
+
+- Goal: add one integration test that exercises controller → service → repository using an in-memory provider so students can demonstrate end-to-end behaviour. Use `WebApplicationFactory<TEntryPoint>` or `Microsoft.AspNetCore.Mvc.Testing` with an in-memory SQLite/EF Core provider.
+- Step-by-step (suggested):
+   1. Add a test project reference to `Microsoft.AspNetCore.Mvc.Testing` and configure a `WebApplicationFactory<Program>` subclass for the API.
+   2. In the factory override `ConfigureWebHost` to replace real DB with `UseSqlite("DataSource=:memory:")` and ensure the in-memory DB is opened and migrations applied in test setup.
+   3. Write an integration test that posts `CreateTaskRequest` to `POST /api/tasks`, then GETs `/api/tasks/{id}` and asserts the returned DTO matches the created task.
+   4. Run `dotnet test` to verify the integration test passes alongside unit tests.
+   - Files to Modify (optional): add `TaskFlowAPI.Tests/Integration/TaskApiIntegrationTests.cs` and a `TestWebApplicationFactory.cs` helper.
+
 ## 4. Files to Modify
 
 - This file (`Course-Materials/Weekly-Modules/week-23-final-polish.md`) – append your journal and discussion prompt responses.

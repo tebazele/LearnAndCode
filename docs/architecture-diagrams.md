@@ -191,7 +191,7 @@ classDiagram
     %% Repositories Layer
     class ITaskRepository {
         <<interface>>
-        +GetAllAsync()
+**CQRS Pattern (Weeks 14 & 22):** Separate read (`ITaskReader`) and write (`ITaskWriter`) interfaces (Week 14: interface segregation and reader/writer split; Week 22: reinforce reader/writer usage during caching/performance work)
         +GetByIdAsync()
         +CreateAsync()
         +UpdateAsync()

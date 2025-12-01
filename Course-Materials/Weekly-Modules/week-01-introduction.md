@@ -76,13 +76,11 @@ dotnet test TaskFlowAPI.sln
    - What questions will they ask about `svc`?
    - How many minutes might they waste?
    - How does this delay = increased cost to customer?
-   - Your answer: [150 words]
 
 2. **Bug Risk Example:**
    The `GenerateProjectSummaryReport` method has 100+ lines. 
    - If a bug exists in "calculate percentage" logic, how hard is it to find?
    - How many OTHER things might break when you fix it?
-   - Your answer: [100 words]
 
 3. **Your Biggest Aha:**
    What surprised you most about the codebase smell? [50 words]
@@ -146,7 +144,7 @@ Before exploring the codebase, review these architecture diagrams to understand 
 - Repository Pattern (Week 8)
 - Strategy Pattern (Week 12 - Filters)
 - Factory Pattern (Week 19)
-- CQRS Pattern (Week 20 - Reader/Writer separation)
+   - CQRS Pattern (Weeks 14 & 22 - Reader/Writer separation and caching/read-write split)
 
 **SOLID Principles:**
 - Single Responsibility (Week 11)

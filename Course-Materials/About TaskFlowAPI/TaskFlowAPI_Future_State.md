@@ -38,6 +38,7 @@ The future state architecture will include:
 
 **Patterns You'll Learn:**
 - **CQRS Pattern (Week 20):** Separate read (`ITaskReader`) and write (`ITaskWriter`) interfaces
+ - **CQRS Pattern (Weeks 14 & 22):** Separate read (`ITaskReader`) and write (`ITaskWriter`) interfaces (Week 14: create `ITaskReader`/`ITaskWriter` and update repository; Week 22: reinforce during caching and performance changes)
 - **Factory Pattern (Week 19):** `TaskFactory` and `TaskFilterFactory` for object creation
 - **Strategy Pattern (Week 12):** Multiple filter implementations (`StatusTaskFilter`, `PriorityTaskFilter`, etc.)
 
