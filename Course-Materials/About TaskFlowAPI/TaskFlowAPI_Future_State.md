@@ -25,226 +25,28 @@ The final architecture will be a more refined version of the initial N-tier arch
 
 ## 4. Architecture Diagrams
 
-### 4.1 Future State Class Diagram (Mermaid)
+### 4.1 Future State Class Diagram
 
-The following Mermaid class diagram illustrates the final structure of the TaskFlowAPI project after 23 weeks of development.
+For the complete future state class diagram showing all design patterns and SOLID principles implemented, see:
+- **[Complete Architecture Diagrams](../../../docs/architecture-diagrams.md)** - Section 2
 
-classDiagram
-    %% Controllers Layer
-    class TasksController {
-        -ITaskService _taskService
-        +GetAllTasksAsync(filters)
-        +GetTaskByIdAsync(id)
-        +CreateTaskAsync(request)
-        +UpdateTaskAsync(id, request)
-        +DeleteTaskAsync(id)
-        +CompleteTaskAsync(id)
-    }
-    
-    class ReportsController {
-        -ITaskService _taskService
-        +GenerateProjectSummaryReport(projectId)
-    }
-    
-    %% Services Layer
-    class ITaskService {
-        <<interface>>
-        +GetAll(filters, pagination)
-        +GetById(id)
-        +Create(request)
-        +Update(id, request)
-        +Delete(id)
-        +Complete(id)
-    }
-    
-    class TaskService {
-        -ITaskReader _taskReader
-        -ITaskWriter _taskWriter
-        -ITaskFilterFactory _filterFactory
-        -ITaskFactory _taskFactory
-        -ITaskMapper _mapper
-        -ITaskBusinessRules _businessRules
-        -ISystemClock _clock
-        -ILogger _logger
-        +GetAll()
-        +GetById()
-        +Create()
-        +Update()
-        +Delete()
-        +Complete()
-    }
-    
-    %% Repository Interfaces (CQRS Pattern)
-    class ITaskReader {
-        <<interface>>
-        +GetAllAsync()
-        +GetByIdAsync()
-        +GetByProjectIdAsync()
-    }
-    
-    class ITaskWriter {
-        <<interface>>
-        +CreateAsync()
-        +UpdateAsync()
-        +DeleteAsync()
-    }
-    
-    class TaskRepository {
-        -TaskFlowDbContext _dbContext
-        +GetAllAsync()
-        +GetByIdAsync()
-        +CreateAsync()
-        +UpdateAsync()
-        +DeleteAsync()
-    }
-    
-    %% Filter Strategy Pattern
-    class ITaskFilter {
-        <<interface>>
-        +IsMatch(task) bool
-    }
-    
-    class StatusTaskFilter {
-        -bool _completed
-        +IsMatch()
-    }
-    
-    class PriorityTaskFilter {
-        -HashSet~int~ _priorities
-        +IsMatch()
-    }
-    
-    class DueDateTaskFilter {
-        -DateTime? _start
-        -DateTime? _end
-        +IsMatch()
-    }
-    
-    class CompositeTaskFilter {
-        -IReadOnlyCollection~ITaskFilter~ _filters
-        +IsMatch()
-    }
-    
-    class ITaskFilterFactory {
-        <<interface>>
-        +Create(parameters) ITaskFilter
-    }
-    
-    class TaskFilterFactory {
-        +Create()
-    }
-    
-    %% Factory Pattern
-    class ITaskFactory {
-        <<interface>>
-        +CreateNewTask(request) TaskEntity
-    }
-    
-    class TaskFactory {
-        +CreateNewTask()
-    }
-    
-    %% Supporting Services
-    class ITaskMapper {
-        <<interface>>
-        +ToDto(entity) TaskDto
-        +ToEntity(request) TaskEntity
-    }
-    
-    class TaskMapper {
-        +ToDto()
-        +ToEntity()
-    }
-    
-    class ITaskBusinessRules {
-        <<interface>>
-        +ValidateCanComplete(task)
-        +ValidateCanReopen(task)
-    }
-    
-    class TaskBusinessRules {
-        +ValidateCanComplete()
-        +ValidateCanReopen()
-    }
-    
-    %% Infrastructure
-    class ISystemClock {
-        <<interface>>
-        +DateTime UtcNow
-    }
-    
-    class UtcSystemClock {
-        +DateTime UtcNow
-    }
-    
-    class TaskFlowDbContext {
-        +DbSet~TaskEntity~ Tasks
-        +DbSet~ProjectEntity~ Projects
-    }
-    
-    %% Rich Domain Model
-    class TaskEntity {
-        -string _title
-        -int _priority
-        +int Id
-        +string Title
-        +string Description
-        +int Priority
-        +DateTime? DueDate
-        +bool IsCompleted
-        +DateTime CreatedAt
-        +DateTime? CompletedAt
-        +int ProjectId
-        +ProjectEntity Project
-        +void Complete(DateTime)
-        +void Reopen()
-        +void UpdateDetails()
-        +static Create()
-    }
-    
-    class ProjectEntity {
-        +int Id
-        +string Name
-        +string Description
-        +ICollection~TaskEntity~ Tasks
-    }
-    
-    %% Relationships
-    TasksController --> ITaskService
-    ReportsController --> ITaskService
-    TaskService ..|> ITaskService
-    TaskService --> ITaskReader
-    TaskService --> ITaskWriter
-    TaskService --> ITaskFilterFactory
-    TaskService --> ITaskFactory
-    TaskService --> ITaskMapper
-    TaskService --> ITaskBusinessRules
-    TaskService --> ISystemClock
-    
-    TaskRepository ..|> ITaskReader
-    TaskRepository ..|> ITaskWriter
-    TaskRepository --> TaskFlowDbContext
-    
-    ITaskFilterFactory --> ITaskFilter
-    TaskFilterFactory ..|> ITaskFilterFactory
-    StatusTaskFilter ..|> ITaskFilter
-    PriorityTaskFilter ..|> ITaskFilter
-    DueDateTaskFilter ..|> ITaskFilter
-    CompositeTaskFilter --> ITaskFilter : contains
-    
-    TaskFactory ..|> ITaskFactory
-    TaskFactory --> TaskEntity
-    
-    TaskMapper ..|> ITaskMapper
-    TaskBusinessRules ..|> ITaskBusinessRules
-    UtcSystemClock ..|> ISystemClock
-    
-    TaskFlowDbContext --> TaskEntity
-    TaskFlowDbContext --> ProjectEntity
-    TaskEntity --> ProjectEntity
-```
+This ensures a single source of truth for architecture visualizations and makes it easier to maintain and update diagrams.
 
-### 4.2 Additional Diagrams
+### Key Differences from Current State
 
-For more detailed architecture diagrams including data flow, sequence diagrams, and component diagrams, see:
-- **[Complete Architecture Diagrams](../../../docs/architecture-diagrams.md)**
+The future state architecture will include:
+
+**Patterns You'll Learn:**
+- **CQRS Pattern (Week 20):** Separate read (`ITaskReader`) and write (`ITaskWriter`) interfaces
+- **Factory Pattern (Week 19):** `TaskFactory` and `TaskFilterFactory` for object creation
+- **Strategy Pattern (Week 12):** Multiple filter implementations (`StatusTaskFilter`, `PriorityTaskFilter`, etc.)
+
+**Principles Applied:**
+- **Dependency Inversion:** All concrete classes are hidden behind interfaces
+- **Single Responsibility:** Each class has one reason to change
+- **Open/Closed:** Add features without modifying existing code
+
+**Domain Model Evolution:**
+- `TaskEntity` will have methods like `Complete()`, `Reopen()` instead of just data
+- Business logic moves into the entity (Week 7 encapsulation)
+- Rich domain model vs. anemic data model

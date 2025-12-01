@@ -20,15 +20,15 @@ This week, we will focus on refactoring techniques and how to identify code smel
 - **[YouTube: Why Code with Code Smells is Harder to Understand](https://www.youtube.com/watch?v=gkjbWKp4VgM)**
 - **[YouTube: Code Refactoring: Learn Code Smells And Level Up Your Game!](https://www.youtube.com/watch?v=D4auWwMsEnY)**
 
-## 3. This Week’s Work
+## 3. This Week's Work
 
-**REVISED: Code Smell Scavenger Hunt**
+**Code Smell Scavenger Hunt**
 
 - **Step 0:** Read the Code Smells Catalog (Section 11 below) - 15 min
 - Find at least **five** distinct smells in `TaskFlowAPI` using the catalog as your guide.
-- **NEW:** At least 3 of your 5 smells must come from the catalog (marked with `// CODE SMELL:` comments).
+- At least 3 of your 5 smells must come from the catalog (marked with `// CODE SMELL:` comments).
 - Refactor each smell using appropriate technique (extract method/class, replace conditional, parameter object, etc.).
-- Document each change in PR description with “smell → refactor → result”.
+- Document each change in PR description with "smell → refactor → result".
 
 ## 4. Files to Modify
 
@@ -40,13 +40,13 @@ This week, we will focus on refactoring techniques and how to identify code smel
 ## 5. Step-by-Step Instructions
 
 1. Branch `week-18/<your-name>`.
-2. **NEW:** Read `docs/code-smells-catalog.md` to understand the intentional smells added to the codebase.
-3. **NEW:** Search for `// CODE SMELL:` comments in the codebase:
+2. Read `docs/code-smells-catalog.md` to understand the intentional smells added to the codebase.
+3. Search for `// CODE SMELL:` comments in the codebase:
    ```bash
    grep -r "CODE SMELL" TaskFlowAPI/
    ```
    Or use your IDE's Find in Files feature.
-4. **NEW:** Choose 5 smells to fix:
+4. Choose 5 smells to fix:
    - At least 3 must be from the catalog (marked with comments)
    - 2 can be smells you discover yourself
    - Mix of easy, medium, and hard difficulty
@@ -108,7 +108,7 @@ dotnet test TaskFlowAPI.sln
 - 15 min – Tests + documentation.
 **Total:** ~200 minutes (3.3 hours).
 
-## 11. Code Smell Scavenger Hunt (NEW)
+## 11. Code Smell Scavenger Hunt
 
 **Goal:** Find and fix intentional code smells added to the codebase
 

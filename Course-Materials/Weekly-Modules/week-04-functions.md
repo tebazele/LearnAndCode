@@ -297,9 +297,9 @@ Commit `docs/week-04-extraction-plan.md` with:
 
 ### Step 1: Review Example
 
-See: `Course-Materials/Examples/ReportsControllerRefactored.cs`
+See: `Course-Materials/Examples/FunctionRefactor.cs`
 
-**This is ONE possible solution.** Yours may differ!
+**This is ONE possible solution.** Yours may differ! (The example shows refactoring patterns and helper method extraction techniques.)
 
 ### Step 2: Comparison Checklist
 
