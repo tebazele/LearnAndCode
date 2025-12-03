@@ -1,13 +1,13 @@
 # Week 1: Introduction & Quality Manifesto
 
-Welcome to week 1. This week, we will be introducing you to the importance of clean code and how it aligns with In Time Tec's Quality Manifesto. The Quality Manifesto outlines 9 foundational values that guide software delivery at In Time Tec. These principles define what "done" means in a professional context and will be the focus of every refactoring and discussion throughout this course. Our focus will be on customer-centric design and a writing clean code can contribute to better solutions. It is expected that you will have completed everything on this page prior to our meeting.
+Welcome to week 1. This week, we will be introducing you to the importance of clean code and how it aligns with In Time Tec's Quality Manifesto. The Quality Manifesto outlines 9 foundational values that guide software delivery at In Time Tec. These principles define what "done" means in a professional context and will be the focus of every assignment and discussion throughout this course. Our focus will be on customer-centric design and how writing clean code creates abundance and ensures our partners are delighted with their ROI. It is expected that you will have completed everything on this page prior to our next meeting.
 
 ## 1. Learning Objectives
 
 - Internalize In Time Tec’s Quality Manifesto principles and how they translate to `TaskFlow` API work.
 - Understand the importance of clean code and its relationship to customer-centric design.
 - Stand up the repository locally.
-- Map the 21-week milestones to the `TaskFlow` API architecture.
+- Map the 23-week milestones to the `TaskFlow` API architecture.
 - Identify escalation paths when blocked more than 30 minutes.
 
 ## 2. Reading & Resources (45 min)
@@ -32,7 +32,7 @@ Welcome to week 1. This week, we will be introducing you to the importance of cl
 
 ## 5. Step-by-Step Instructions
 
-1. Fork the repo on GitHub. Clone your fork locally (`git clone ...`). (Alternatively you may use Github Codespaces for your IDE) ![creating a codespace](image.png)
+1. Fork the repo on GitHub. Use Github Codespaces for your IDE ![creating a codespace](image.png) (Alternatively you may clone your fork locally (`git clone ...`)).
 2. Follow `SETUP.md` exactly. Stop and document any blockers.
 3. Run `dotnet run` inside `TaskFlowAPI/` and verify Swagger at `https://localhost:5001/swagger`.
 4. Run `dotnet test TaskFlowAPI.sln` from the repo root. Confirm only skipped tests.
@@ -82,12 +82,12 @@ dotnet test TaskFlowAPI.sln
    - If a bug exists in "calculate percentage" logic, how hard is it to find?
    - How many OTHER things might break when you fix it?
 
-3. **Your Biggest Aha:**
-   What surprised you most about the codebase smell? [50 words]
-
-4. **Manifesto Connection:**
+3. **Manifesto Connection:**
    - How does a lack of clean code (e.g., poor organization, missing tests) directly harm the value of Customer Centric Design?
-   - Which Manifesto value do you think will be the most challenging for you to implement and why?
+   - *The Cost of Mess: Robert C. Martin argues messy code is a professional failure. How does this align with the Manifesto's value of Refactoring?*
+   - *Customer Impact: How does a lack of clean code (e.g., poor organization, missing tests) directly harm the value of Customer Centric Design? Give one specific example in a task management app.*
+   - *Your Role: Which Manifesto value do you think will be the most challenging for you to implement in the `TaskFlow` API project and why?*
+   - *NFRs: Beyond just functionality, what is one Non-Functional Requirement (NFR) that the `TaskFlow` API must meet to be considered "quality" by a partner?*
 
 ### Discussion Prep:
 - *What did you learn about the curriculum structure?*
