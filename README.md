@@ -43,7 +43,7 @@ By Week 23 you must deliver:
 
 - `Course-Materials/Weekly-Modules/` includes Clean Code chapter summaries, standup prompts, testing instructions, and help paths.
 - `TaskFlowAPI.http` contains example requests for Postman or VS Code REST Client.
-- `Course-Materials/Readings/Quality Manifesto.pdf` and `Course-Materials/Project-Documentation/TaskFlowAPI_Project_Overview.md` explain the “why” behind every decision.
+- `Course-Materials/Readings/Quality Manifesto.pdf` and `Course-Materials/About TaskFlowAPI/TaskFlowAPI_Project_Overview.md` explain the "why" behind every decision.
 
 ## Contributing
 

@@ -1,13 +1,13 @@
 # Week 1: Introduction & Quality Manifesto
 
-Welcome to week 1. This week, we will be introducing you to the importance of clean code and how it aligns with In Time Tec's Quality Manifesto. The Quality Manifesto outlines 9 foundational values that guide software delivery at In Time Tec. These principles define what "done" means in a professional context and will be the focus of every refactoring and discussion throughout this course. Our focus will be on customer-centric design and a writing clean code can contribute to better solutions. It is expected that you will have completed everything on this page prior to our meeting.
+Welcome to week 1. This week, we will be introducing you to the importance of clean code and how it aligns with In Time Tec's Quality Manifesto. The Quality Manifesto outlines 9 foundational values that guide software delivery at In Time Tec. These principles define what "done" means in a professional context and will be the focus of every assignment and discussion throughout this course. Our focus will be on customer-centric design and how writing clean code creates abundance and ensures our partners are delighted with their ROI. It is expected that you will have completed everything on this page prior to our next meeting.
 
 ## 1. Learning Objectives
 
 - Internalize In Time Tec’s Quality Manifesto principles and how they translate to `TaskFlow` API work.
 - Understand the importance of clean code and its relationship to customer-centric design.
 - Stand up the repository locally.
-- Map the 21-week milestones to the `TaskFlow` API architecture.
+- Map the 23-week milestones to the `TaskFlow` API architecture.
 - Identify escalation paths when blocked more than 30 minutes.
 
 ## 2. Reading & Resources (45 min)
@@ -32,12 +32,12 @@ Welcome to week 1. This week, we will be introducing you to the importance of cl
 
 ## 5. Step-by-Step Instructions
 
-1. Fork the repo on GitHub. Clone your fork locally (`git clone ...`). (Alternatively you may use Github Codespaces for your IDE) ![creating a codespace](image.png)
+1. Fork the repo on GitHub. Use Github Codespaces for your IDE ![creating a codespace](image.png) (Alternatively you may clone your fork locally (`git clone ...`)).
 2. Follow `SETUP.md` exactly. Stop and document any blockers.
 3. Run `dotnet run` inside `TaskFlowAPI/` and verify Swagger at `https://localhost:5001/swagger`.
 4. Run `dotnet test TaskFlowAPI.sln` from the repo root. Confirm only skipped tests.
 5. Read this week's reading assignments.
-6. **NEW:** Complete Code Smell Scavenger Hunt (see Section 11 below) - 30 minutes
+6. Complete Code Smell Scavenger Hunt (see Section 11 below) - 30 minutes
 7. Read and fill out the `Journal` section of this document, make notes from your learning in the `Discussion Prep` section.
 8. Check off Week 1 in `WEEKLY_PROGRESS.md` once everything above is done.
 
@@ -76,20 +76,18 @@ dotnet test TaskFlowAPI.sln
    - What questions will they ask about `svc`?
    - How many minutes might they waste?
    - How does this delay = increased cost to customer?
-   - Your answer: [150 words]
 
 2. **Bug Risk Example:**
    The `GenerateProjectSummaryReport` method has 100+ lines. 
    - If a bug exists in "calculate percentage" logic, how hard is it to find?
    - How many OTHER things might break when you fix it?
-   - Your answer: [100 words]
 
-3. **Your Biggest Aha:**
-   What surprised you most about the codebase smell? [50 words]
-
-4. **Manifesto Connection:**
+3. **Manifesto Connection:**
    - How does a lack of clean code (e.g., poor organization, missing tests) directly harm the value of Customer Centric Design?
-   - Which Manifesto value do you think will be the most challenging for you to implement and why?
+   - *The Cost of Mess: Robert C. Martin argues messy code is a professional failure. How does this align with the Manifesto's value of Refactoring?*
+   - *Customer Impact: How does a lack of clean code (e.g., poor organization, missing tests) directly harm the value of Customer Centric Design? Give one specific example in a task management app.*
+   - *Your Role: Which Manifesto value do you think will be the most challenging for you to implement in the `TaskFlow` API project and why?*
+   - *NFRs: Beyond just functionality, what is one Non-Functional Requirement (NFR) that the `TaskFlow` API must meet to be considered "quality" by a partner?*
 
 ### Discussion Prep:
 - *What did you learn about the curriculum structure?*
@@ -102,12 +100,12 @@ dotnet test TaskFlowAPI.sln
 - 15 min – Architecture Overview (Section 11) - Review diagrams
 - 10 min – Fork + clone repo.
 - 10 min – Environment setup + build/test verification.
-- 30 min – Code Smell Scavenger Hunt (Section 12)
-- 20 min – Journal + discussion prep (updated questions)
+- 15 min – Code Smell Scavenger Hunt (Section 12)
+- 20 min – Journal + discussion prep
 - 10 min – Create PR/issue.
-**Total:** ~2 hours 20 minutes.
+**Total:** ~2 hours 5 minutes.
 
-## 11. Architecture Overview (NEW)
+## 11. Architecture Overview
 
 **Goal:** Understand the TaskFlowAPI structure before diving into code
 
@@ -118,12 +116,12 @@ dotnet test TaskFlowAPI.sln
 Before exploring the codebase, review these architecture diagrams to understand the big picture:
 
 1. **Current State Class Diagram** - Shows the initial structure (Weeks 1-8)
-   - See: `Course-Materials/Project-Documentation/TaskFlowAPI_Current_State.md` (Section 4.1)
-   - Or: `docs/architecture-diagrams.md` (Section 1)
+   - See: `docs/architecture-diagrams.md` (Section 1 - Simplified Diagram for Week 1)
+   - Or: `Course-Materials/About TaskFlowAPI/TaskFlowAPI_Current_State.md` for detailed explanation
 
 2. **Future State Class Diagram** - Shows the target architecture (Week 23)
-   - See: `Course-Materials/Project-Documentation/TaskFlowAPI_Future_State.md` (Section 4.1)
-   - Or: `docs/architecture-diagrams.md` (Section 2)
+   - See: `docs/architecture-diagrams.md` (Section 2)
+   - Or: `Course-Materials/About TaskFlowAPI/TaskFlowAPI_Future_State.md` for detailed explanation
 
 3. **Data Flow Diagram** - Shows how requests flow through the system
    - See: `docs/architecture-diagrams.md` (Section 3)
@@ -146,7 +144,7 @@ Before exploring the codebase, review these architecture diagrams to understand 
 - Repository Pattern (Week 8)
 - Strategy Pattern (Week 12 - Filters)
 - Factory Pattern (Week 19)
-- CQRS Pattern (Week 20 - Reader/Writer separation)
+   - CQRS Pattern (Weeks 14 & 22 - Reader/Writer separation and caching/read-write split)
 
 **SOLID Principles:**
 - Single Responsibility (Week 11)
@@ -169,100 +167,48 @@ Before exploring the codebase, review these architecture diagrams to understand 
 
 ---
 
-## 12. Code Smell Scavenger Hunt (NEW)
+## 12. Code Smell Scavenger Hunt
 
-**Goal:** Build a mental inventory of "code smells" you'll fix over 23 weeks.
+**Goal:** Build awareness of code patterns you'll improve over 23 weeks.
 
-**Time:** 30 minutes
+**Time:** 15 minutes
 
 **Instructions:**
 1. Create `docs/week-01-codebase-inventory.md` in your fork
-2. Open the following files and hunt for specific smells:
+2. Browse these files and identify code smells:
+   - `TaskFlowAPI/Controllers/TasksController.cs`
+   - `TaskFlowAPI/Controllers/ReportsController.cs`
+   - `TaskFlowAPI/Entities/TaskEntity.cs`
+   - `TaskFlowAPI/Services/Tasks/TaskService.cs`
 
-### Part A: Naming Violations
+3. Document your findings in a simple table:
 
-**Search:** `TaskFlowAPI/Controllers/TasksController.cs` and `TaskFlowAPI/Controllers/ReportsController.cs`
+| Smell Type | File | Location |
+|-----------|------|----------|
+| Abbreviation | TasksController.cs | Line ~15 - `svc` |
+| Long Method | ReportsController.cs | Line ~24 - `GenerateProjectSummaryReport()` |
+| (add your findings) | | |
 
-Find and document:
-- **Abbreviations:** Any shortened names (e.g., `svc`, `dt`, `rpt`)
-- **Single letters:** Variable names like `t`, `s`, `i` (outside of loop iterators)
-- **Non-descriptive names:** Methods named `Get()`, `Add()`, `Generate()` without context
-
-| File | Line # (approx) | Bad Name | Category | Why It's Bad |
-|------|-----------------|----------|----------|--------------|
-| TasksController.cs | ~15 | `svc` | Abbreviation | Mental mapping required to understand "service" |
-| ReportsController.cs | ~35 | `t` | Single letter | Could be "task", "total", "temp" - ambiguous |
-| (add your findings) | | | | |
-
-### Part B: Function Smells
-
-**Search:** `TaskFlowAPI/Controllers/ReportsController.cs` - the `GenerateProjectSummaryReport` method
-
-Identify:
-- **Line count:** How many lines is this method? ______
-- **Abstraction levels:** Count how many DIFFERENT things it does (e.g., fetch data, filter, calculate, format)  
-  List them:
-  1. _______________
-  2. _______________
-  3. _______________
-  4. _______________
-  
-- **Nesting depth:** Deepest indentation level (how many tabs/spaces)? ______
-- **Comments as code smell:** Any comment explaining WHAT code does (not WHY)? Quote one: _______________
-
-### Part C: Class & Structure Smells
-
-**Search:** `TaskFlowAPI/Entities/TaskEntity.cs`
-
-Document:
-- **Public setters:** Count properties with public `set` - these will be encapsulated in Week 7
-  - Total count: ______
-  - Which ones seem risky (could be set to invalid values)? _______________
-
-**Search:** `TaskFlowAPI/Services/Tasks/TaskService.cs`
-
-Document:
-- **Method count:** How many public methods? ______ (Will refactor in Week 11 if >7)
-- **Responsibility count:** How many different JOBS does this class have? (e.g., CRUD, validation, mapping)
-  List them: _______________
-
-### Part D: Pattern Recognition (No Code Reading Required)
-
-**Search:** File/folder structure in Solution Explorer
-
-Missing patterns (you'll add these):
-- Week 8: `Repositories/` folder exists?  ______
-- Week 9: `DTOs/` folder exists? ______
-- Week 12: `Filters/` folder exists? ______
-- Week 17: `Tests/Unit/` folder exists? ______
-
-### Part E: Your Predictions
-
-Based on your scavenger hunt, predict:
-
-1. **Hardest Week:** Which week (1-23) will be most challenging based on smells you found?
-   - Your prediction: Week ______ because _______________
-
-2. **Biggest Win:** Which refactoring will have the most impact?
-   - Your prediction: _______________
-
-3. **Question for Discussion:** One thing you're curious about from the codebase: _______________
-
-**Deliverable:** Commit `docs/week-01-codebase-inventory.md` with your completed scavenger hunt before Week 1 PR.
+**Smell types to look for:**
+- Abbreviations (e.g., `svc`, `dt`, `rpt`)
+- Single-letter variables (outside loop iterators)
+- Unclear method names
+- Long methods (100+ lines)
+- Public setters on properties
+- Classes doing multiple things
 
 **Why This Matters:**
-- You'll reference this inventory in Weeks 2-4 when fixing these specific smells
-- Builds pattern recognition before you start coding
-- Creates concrete examples for abstract journal questions
-- Gives you ownership of the refactoring journey (you discovered the problems!)
+- Builds pattern recognition before coding refactorings
+- Creates your own roadmap of improvements
+- You'll reference these in future weeks
 
 ---
 
 ## 13. Additional Resources
 
 - **[Architecture Diagrams](../../../docs/architecture-diagrams.md)** - Complete visual reference for TaskFlowAPI architecture
-- **[TaskFlowAPI Current State](../Project-Documentation/TaskFlowAPI_Current_State.md)** - Detailed current state analysis
-- **[TaskFlowAPI Future State](../Project-Documentation/TaskFlowAPI_Future_State.md)** - Target architecture vision
+- **[TaskFlowAPI Current State](../About TaskFlowAPI/TaskFlowAPI_Current_State.md)** - Detailed current state analysis
+- **[TaskFlowAPI Future State](../About TaskFlowAPI/TaskFlowAPI_Future_State.md)** - Target architecture vision
 
 ---
 
