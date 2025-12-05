@@ -119,9 +119,13 @@ dotnet test TaskFlowAPI.sln --filter TaskRepositoryContractTests
 
 ## 8. Submission Process
 
-- Commit `Week 13 – LSP contract tests`.
-- PR summary includes snippet of contract test and link to passing run.
-- Weekly issue documents at least one behaviour clarified by the contract.
+> **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
+
+1.  Create a new branch for your weekly work (e.g., `git checkout -b week-13-submission`).
+2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 13 work"`).
+3.  Push the branch to your forked repository on GitHub.
+4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
+5.  Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 

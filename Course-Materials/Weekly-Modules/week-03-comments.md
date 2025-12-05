@@ -55,8 +55,13 @@ dotnet test TaskFlowAPI.sln
 
 ## 8. Submission Process
 
-1. Commit `Week 03 – comments and documentation cleanup`.
-2. Weekly submission issue links to PR and highlights one before/after example.
+> **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
+
+1.  Create a new branch for your weekly work (e.g., `git checkout -b week-03-submission`).
+2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 3 work"`).
+3.  Push the branch to your forked repository on GitHub.
+4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
+5.  Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 

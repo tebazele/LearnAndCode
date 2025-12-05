@@ -109,9 +109,14 @@ This week, we are focusing on the importance of code review in creating high-qua
 - Self-review checklist completed for your Week 17-19 PRs.
 
 ## 8. Submission Process
-- Commit documentation update `Week 20 – review log`.
-- PR summary includes links to reviews you performed and confirmation your PR comments resolved.
-- Weekly issue attaches screenshot of one review comment thread (or your `my-week-20-review.md` for solo learners).
+
+> **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
+
+1.  Create a new branch for your weekly work (e.g., `git checkout -b week-20-submission`).
+2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 20 work"`).
+3.  Push the branch to your forked repository on GitHub.
+4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
+5.  Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 

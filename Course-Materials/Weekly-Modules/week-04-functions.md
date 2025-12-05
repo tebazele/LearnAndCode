@@ -11,7 +11,7 @@ This week we will practice refactoring code with a focus on improving function n
 - Design small, intention-revealing controller actions.
 - Extend `TaskFlow` endpoints (update/delete) while keeping flows cohesive.
 
-## 2. Reading & Resources (60 min)
+## 2. Reading & Resources (50 min)
 
 - **Clean Code – Chapter 3: Functions (pp. 35-58)**.
   - Focus on small functions, descriptive names, and minimizing arguments.
@@ -61,34 +61,19 @@ You should be able to extract at least **five** distinct helper methods.
 ### Core Assignment (Required): Refactor GenerateProjectSummaryReport
 
 1.  Create a new branch for your work: `week-04/<your-name>`.
-2.  **NEW:** Complete Method Extraction Decision Framework (see Section 11 below) - 10 minutes
-3.  Locate and read the `GenerateProjectSummaryReport` method in `TaskFlowAPI/Controllers/ReportsController.cs`.
-4.  **REVISED:** Apply extraction framework to identify candidates (comment blocks, scores, order)
-5.  Extract methods in CORRECT ORDER (lowest-level operations first, then coordinators)
-6.  Examples of methods you might create:
-    -   `FilterTasksByProject(IEnumerable<TaskDto> allTasks, int projectId)`
-    -   `CalculateCompletionPercentage(IEnumerable<TaskDto> projectTasks)`
-    -   `CountOverdueTasks(IEnumerable<TaskDto> projectTasks)`
-    -   `FindNextUpcomingDeadline(IEnumerable<TaskDto> projectTasks)`
-    -   `AssembleSummaryDto(...)`
-7.  Review your final `GenerateProjectSummaryReport` method. It should now be very short and read like a high-level summary of the steps involved in generating the report.
-8.  Ensure the code still builds and runs.
-9.  **NEW:** Compare your refactor with example (see Section 12 below)
+2.  Locate and read the `GenerateProjectSummaryReport` method in `TaskFlowAPI/Controllers/ReportsController.cs`.
+3.  Refactor and extract methods following the single responsibility principle.
+4.  Review your final `GenerateProjectSummaryReport` method. It should now be very short and read like a high-level summary of the steps involved in generating the report.
+5.  Add `UpdateTaskAsync`/`DeleteTaskAsync` to `ITaskService` interface
+6.  Implement `PUT /api/tasks/{id}` and `DELETE /api/tasks/{id}` controller actions
+7.  Leave service implementation as `NotImplementedException` (will implement in Week 9)
+8.  Ensure endpoint names follow HTTP conventions
+9.  Ensure the code still builds and runs.
 
-### Extension (OPTIONAL - if time permits): Add UPDATE/DELETE Endpoints
-
-**Why Optional:**
-This week's learning objective is FUNCTION EXTRACTION. Adding new endpoints is a different skill (API design, HTTP semantics). If you're still learning function refactoring, focus there. You can always add UPDATE/DELETE later.
-
-**If you choose to do extension:**
-10. Add `UpdateTaskAsync`/`DeleteTaskAsync` to `ITaskService` interface
-11. Implement `PUT /api/tasks/{id}` and `DELETE /api/tasks/{id}` controller actions
-12. Leave service implementation as `NotImplementedException` (will implement in Week 9)
-13. Ensure endpoint names follow HTTP conventions
 
 ## 6. How to Test
 
-You can manually test your changes to ensure the logic remains the same.
+You can manually test your changes to `GenerateProjectSummaryReport` to ensure the logic remains the same.
 1.  Run the API: `dotnet run --project TaskFlowAPI`
 2.  Use a tool like Postman, or the `TaskFlowAPI.http` file in Visual Studio Code, to send a `GET` request to the new endpoint:
     ```http
@@ -113,24 +98,24 @@ The endpoint should return a JSON summary that looks something like this:
 
 ## 7. Success Criteria
 
-**Core Assignment (Required):**
 - The `GenerateProjectSummaryReport` method is refactored to be no more than 15 lines long.
 - At least five private helper methods have been extracted from the original function.
 - Each new helper method has a clear, descriptive name that reveals its intent.
 - The `GenerateProjectSummaryReport` method now acts as a coordinator, and its body follows the Stepdown Rule.
 - The API builds successfully and the `/api/Reports/project-summary/{projectId}` endpoint functions as it did before the refactor.
-- **NEW:** Decision matrix completed and committed before refactoring
-
-**Optional Extension (if completed):**
 - UPDATE/DELETE endpoints added to controller
 - Service interface extended with method signatures
 - Service methods throw `NotImplementedException` (will implement Week 9)
 
 ## 8. Submission Process
 
-1.  Commit your changes with a message like: `Refactor: Break down GenerateProjectSummaryReport into smaller functions`.
-2.  Create a pull request. In the summary, list the helper functions you created and explain how your refactoring improved the code.
-3.  In your weekly submission issue, include a "before" and "after" snippet of the `GenerateProjectSummaryReport` method to showcase the improvement.
+> **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
+
+1.  Create a new branch for your weekly work (e.g., `git checkout -b week-04-submission`).
+2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 4 work"`).
+3.  Push the branch to your forked repository on GitHub.
+4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
+5.  Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 

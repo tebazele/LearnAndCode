@@ -56,9 +56,13 @@ dotnet test TaskFlowAPI.sln
 
 ## 8. Submission Process
 
-1. Commit with message `Week 02 – naming refactor`.
-2. Open PR using the template.
-3. Submit weekly issue using the Week Submission template.
+> **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
+
+1.  Create a new branch for your weekly work (e.g., `git checkout -b week-02-submission`).
+2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 2 work"`).
+3.  Push the branch to your forked repository on GitHub.
+4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
+5.  Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 
