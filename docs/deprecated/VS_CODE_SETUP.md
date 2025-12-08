@@ -1,5 +1,5 @@
 # ***DEPRECATED***
-**we are now using github codespaces for the project environment, to setup github codespaces (which is much simpler) please follow `Course-Materials/SETUP.md`. If you wish to use VS Code instead for some reason, you may follow this guide, but it is not recommended as you may face errors or issues that the course leadership will be unable to assist with. proceed with caution at your own risk!***
+**we are now using github codespaces for the project environment, to setup github codespaces (which is much simpler) please follow `Course-Materials/SETUP.md`. If you wish to use VS Code instead for some reason, you may follow this guide, but it is not recommended as you may face errors or issues that the course leadership will be unable to assist with. Proceed with caution, and at your own risk!**
 
 # Environment Setup Guide
 
