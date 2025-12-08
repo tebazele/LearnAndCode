@@ -5,7 +5,7 @@
 1. **.NET 8 SDK** – [Download](https://dotnet.microsoft.com/download/dotnet/8.0)
 2. **IDE** – Visual Studio 2022 (17.8+) or VS Code with the official C# Dev Kit
 3. **Git** – [Download](https://git-scm.com/downloads)
-4. **Database** – SQLite (bundled with .NET provider) or SQL Server Express if your team standardises on it
+4. **Database** – SQLite (bundled with .NET provider) or SQL Server Express if your team standardizes on it
 5. **API Client** – Postman, Insomnia, or VS Code REST Client extension
 
 ## 1. Install .NET 8 SDK

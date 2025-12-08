@@ -38,7 +38,7 @@ This week, we are focusing on the importance of code review in creating high-qua
 ### For Cohort Members (With Classmates):
 1. Branch `week-20/<your-name>` (only for documentation changes).
 2. Review two classmates' Week 19 PRs.
-3. Focus comments on behaviour ("This breaks filtering when priority is empty because…").
+3. Focus comments on behavior ("This breaks filtering when priority is empty because…").
 4. Provide at least one suggestion comment (`suggestion` block or code snippet).
 5. On your PR, respond to every comment within 24 hours—commit fixes as needed.
 6. Capture review activity in the Review Log below.
@@ -123,7 +123,7 @@ This week, we are focusing on the importance of code review in creating high-qua
 (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
 Journal:
-*Review Highlights:* Summarise the most impactful comment you left on a peer's PR (or sample PR).
+*Review Highlights:* Summarize the most impactful comment you left on a peer's PR (or sample PR).
 
 *Feedback Response:* Reflect on the toughest comment received on your PR and how you resolved it (or toughest issue you identified in sample PRs).
 

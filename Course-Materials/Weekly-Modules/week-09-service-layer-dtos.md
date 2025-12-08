@@ -6,7 +6,7 @@
 - Handle not-found and validation errors consistently (pre-FluentValidation).
 
 ## 2. Reading & Resources (60 min)
-- **Clean Code Chapter 6: Objects and Data Structures (pp. 89-110)** – Balance data exposure with behaviour.
+- **Clean Code Chapter 6: Objects and Data Structures (pp. 89-110)** – Balance data exposure with behavior.
 - **Clean Code Chapter 11 (selected sections)** – Separate policy from implementation.
 - **[Data Structures: A Practical Guide](https://www.freecodecamp.org/news/the-top-data-structures-you-should-know-for-your-next-coding-interview-36af0831f5e3/)** – Conceptual grounding.
 - Optional: **Microsoft Docs: DTO pattern** – When and how to use DTOs in ASP.NET Core.

@@ -11,14 +11,14 @@
 
 ## 3. This Week’s Work
 - Polish codebase: remove unused TODOs, ensure comments explain “why,” not “what.”
-- Finalise documentation: update README quick start, architecture overview, diagrams if needed.
+- Finalize documentation: update README quick start, architecture overview, diagrams if needed.
 - Ensure tests cover final features and run green.
 - Record 5-minute demo video: overview, key features, design decisions, next steps.
 - Prepare final retro notes.
 
 Optional integration-test mini-lab (add to final polish):
 
-- Goal: add one integration test that exercises controller → service → repository using an in-memory provider so students can demonstrate end-to-end behaviour. Use `WebApplicationFactory<TEntryPoint>` or `Microsoft.AspNetCore.Mvc.Testing` with an in-memory SQLite/EF Core provider.
+- Goal: add one integration test that exercises controller → service → repository using an in-memory provider so students can demonstrate end-to-end behavior. Use `WebApplicationFactory<TEntryPoint>` or `Microsoft.AspNetCore.Mvc.Testing` with an in-memory SQLite/EF Core provider.
 - Step-by-step (suggested):
    1. Add a test project reference to `Microsoft.AspNetCore.Mvc.Testing` and configure a `WebApplicationFactory<Program>` subclass for the API.
    2. In the factory override `ConfigureWebHost` to replace real DB with `UseSqlite("DataSource=:memory:")` and ensure the in-memory DB is opened and migrations applied in test setup.

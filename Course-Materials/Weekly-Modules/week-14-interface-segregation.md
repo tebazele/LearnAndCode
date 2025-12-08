@@ -6,7 +6,7 @@ This week, we are focusing on the Interface Segregation Principle (ISP) and how 
 
 - Split “fat” interfaces into focused contracts.
 - Update implementations and consumers to depend only on what they use.
-- Ensure DI configuration honours the new abstractions.
+- Ensure DI configuration honors the new abstractions.
 
 ## 2. Reading & Resources (60 min)
 
@@ -79,7 +79,7 @@ dotnet test TaskFlowAPI.sln
 - *What benefits did you notice after splitting interfaces?*
 - *Could any service depend on only `ITaskReader` now?*
 - *Where else could ISP apply in this codebase?*
-- *What migration steps would be required if you introduced additional specialised writers/readers later?*
+- *What migration steps would be required if you introduced additional specialized writers/readers later?*
 
 ## 10. Time Estimate
 

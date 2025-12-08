@@ -46,7 +46,7 @@ This week, we will explore the importance of unit testing and test-driven develo
 ## 5. Step-by-Step Instructions
 
 1. Branch `week-17/<your-name>`.
-2. Start with a failing test for `CompleteTaskAsync` (TDD). Define behaviour: mark complete, set timestamp, return DTO.
+2. Start with a failing test for `CompleteTaskAsync` (TDD). Define behavior: mark complete, set timestamp, return DTO.
 3. Implement minimal production code to pass the test using injected `ISystemClock`.
 4. Add tests for existing methods, mocking repository interactions and validators.
 5. Use `FluentAssertions` for assertions and `Moq` for verifying repository/validator calls.
@@ -436,7 +436,7 @@ public async Task CompleteTask_WhenNotCompleted_Succeeds()
 1. **What did you NOT test and why?**
    - Example: "Skipped TaskDto properties (no logic)"
 
-2. **What edge case surprised you?**
+2. **What edge case surprized you?**
    - Example: "CompleteAsync with null task threw NullReferenceException (fixed)"
 
 3. **Which test found a real bug?**

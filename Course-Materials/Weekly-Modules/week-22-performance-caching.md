@@ -85,7 +85,7 @@ dotnet test TaskFlowAPI.sln
 - *How did caching change the service design?*
 - *What risks exist if cache invalidation fails?*
 - *What metrics would you add in a production environment?*
-- *How will you test caching behaviour in automated builds?*
+- *How will you test caching behavior in automated builds?*
 
 ## 10. Time Estimate
 

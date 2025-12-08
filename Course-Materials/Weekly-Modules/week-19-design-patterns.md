@@ -14,7 +14,7 @@ This week, we will explore various design patterns and their applications in sof
 
 ## 2. Reading & Resources (50 min)
 
-- **[Patterns.dev](https://www.patterns.dev/posts)** – Browse sections on creational and behavioural patterns.
+- **[Patterns.dev](https://www.patterns.dev/posts)** – Browse sections on creational and behavioral patterns.
 - **[Refactoring Guru: Design Patterns](https://refactoring.guru/design-patterns)** – Reference implementations and UML diagrams.
 - **[Sourcemaking: Design Patterns](https://sourcemaking.com/design_patterns)** – Additional explanations with variations.
 - **[Tutorialspoint Design Patterns Overview](https://www.tutorialspoint.com/design_pattern/design_pattern_overview.htm)** – Quick refresher on categories.
@@ -40,7 +40,7 @@ This week, we will explore various design patterns and their applications in sof
 ## 5. Step-by-Step Instructions
 
 1. Branch `week-19/<your-name>`.
-2. Design `TaskFactory` with methods like `CreateNewTask(CreateTaskRequest request, ISystemClock clock)` returning a fully initialised entity.
+2. Design `TaskFactory` with methods like `CreateNewTask(CreateTaskRequest request, ISystemClock clock)` returning a fully initialized entity.
 3. Move creation logic (default priority, `CreatedAt`) from mapper/business rules into factory.
 4. Update `TaskService` to call factory before saving; ensure tests updated to mock factory.
 5. Review filter strategy registration—ensure service receives filters via abstraction (no `new` in service). Refactor if needed.
