@@ -96,6 +96,26 @@ dotnet test TaskFlowAPI.sln
 
 You should see Swagger running on `https://localhost:5001/swagger` and the test suite reporting two skipped placeholder tests (no failures).
 
+## Weekly Submissions and Pull Requests
+
+This course uses a fork-based workflow for weekly submissions. You will not be pushing code directly to the main curriculum repository. Instead, you will create Pull Requests (PRs) on your own forked repository. This allows you to track your progress and allows instructors to review your work.
+
+### The Workflow
+
+1.  **Create a Branch:** Each week, create a new branch for your work (e.g., `git checkout -b week-01-submission`).
+2.  **Commit Your Changes:** As you complete the tasks, commit your changes to this branch.
+3.  **Push to Your Fork:** Push the branch to your forked repository on GitHub (e.g., `git push -u origin week-01-submission`).
+4.  **Create a Pull Request:**
+    *   Go to your forked repository's page on GitHub.
+    *   You will see a prompt to create a Pull Request from your new branch.
+    *   **IMPORTANT:** Ensure the PR is targeting the `main` branch of **your own fork**, not the original `LearnAndCode-TaskFlow` repository. The base repository should be `YOUR-USERNAME/LearnAndCode-TaskFlow`.
+5.  **Approve and Merge Your Own PR:** For the purposes of this course, you are responsible for approving and merging your own PRs. This simulates a complete development cycle.
+    *   Open the PR on GitHub.
+    *   Review your changes.
+    *   Click "Merge pull request" and confirm the merge.
+
+This process will be repeated for each weekly submission.
+
 ## Troubleshooting
 
 ### "You must install .NET to run this application"

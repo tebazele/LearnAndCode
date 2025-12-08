@@ -19,9 +19,8 @@ This week, we are focusing on the importance of comments in code, and how they c
 
 - Review `TasksController`, `ITaskService`, and `TaskService` for lingering comments and XML docs.
 - Delete comments that repeat what the code now communicates; rewrite ones that capture intent or trade-offs.
-- Add/upsert doc comments only where the reader cannot deduce intent (e.g., public API contracts, exceptional behaviour).
+- Add/upsert doc comments only where the reader cannot deduce intent (e.g., public API contracts, exceptional behavior).
 - Throughout the `TaskFlowAPI` files there are MANY comments describing the files and code. Each week you will encounter more of these files and comments. Starting today you will DELETE these comments when you have read them and understand the function of the code (the 'what') You may leave any comments necessary for explaining the 'why'.
-- Update `README.md` “What You Will Ship” section with one paragraph summarising the documentation mindset (optional stretch).
 
 ## 4. Files to Modify
 
@@ -56,8 +55,13 @@ dotnet test TaskFlowAPI.sln
 
 ## 8. Submission Process
 
-1. Commit `Week 03 – comments and documentation cleanup`.
-2. Weekly submission issue links to PR and highlights one before/after example.
+> **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
+
+1.  Create a new branch for your weekly work (e.g., `git checkout -b week-03-submission`).
+2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 3 work"`).
+3.  Push the branch to your forked repository on GitHub.
+4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
+5.  Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 

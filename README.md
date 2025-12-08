@@ -24,7 +24,7 @@ This repository is designed to be forked by each member of the cohort, and conta
 - `TaskFlowAPI/` – ASP.NET Core Web API with intentional code smells, TODOs, and EF Core SQLite database.
 - `TaskFlowAPI.Tests/` – xUnit project with example tests and Week 17 scaffolding.
 - `Course-Materials/Weekly-Modules/*.md` – Weekly Journals and Discussion Prep to be filled out in each weeks markdown file.
-- `.github/` – PR template and weekly submission issue template to standardise reviews.
+- `.github/` –  Weekly PR template to standardize submissions.
 
 By Week 23 you must deliver:
 - Clean architecture (Controller → Service → Repository) with SOLID applied.
@@ -34,10 +34,10 @@ By Week 23 you must deliver:
 
 ## Expectations
 
-- **Job training, not school**: No partial credit. Your code either works or it doesn’t.
-- **Time-boxed**: Each assignment is scoped to 1–2 hours. Verify and call out if it takes longer.
-- **Get unstuck fast**: Blocked >30 minutes? Ask in team chat, tap the shoulder of the person sitting next to you, or meet with your mentor. DO NOT STAY BLOCKED for more than 30 minutes! No exceptions.
-- **Agile discussions**: Our weekly meetings are not lectures, we will have a standup, followed by on-topic discussion followed by a retro. Weekly standup + retro questions are built into every doc. Come prepared.
+- **This is Job training, not school**: There is no partial credit, your code either works or it doesn’t. 
+- **Time-boxed**: Each week's reading and assignment is designed to take about 2 hours to complete. Please track your time spent and call out if the work takes longer. We understand that you may have pressing work for our partners, this course is designed to be manageable while working full-time on a partner project.
+- **Get unstuck fast**: Blocked >30 minutes? Ask in team chat, tap the shoulder of the person sitting next to you, or meet with your mentor. DO NOT STAY BLOCKED for more than 30 minutes! We require this with partner work as well as this course, you are responsible for your productivity. No exceptions.
+- **Agile discussions**: Our weekly meetings are not lectures, we will have a standup, followed by on-topic discussion followed by a retro. Weekly standup + retro questions are built into every doc. Come prepared!
 
 ## Support & Resources
 
