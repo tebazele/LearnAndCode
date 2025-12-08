@@ -20,7 +20,7 @@ This week, we are focusing on the importance of comments in code, and how they c
 - Review `TasksController`, `ITaskService`, and `TaskService` for lingering comments and XML docs.
 - Delete comments that repeat what the code now communicates; rewrite ones that capture intent or trade-offs.
 - Add/upsert doc comments only where the reader cannot deduce intent (e.g., public API contracts, exceptional behavior).
-- Throughout the `TaskFlowAPI` files there are MANY comments describing the files and code. Each week you will encounter more of these files and comments. Starting today you will DELETE these comments when you have read them and understand the function of the code (the 'what') You may leave any comments necessary for explaining the 'why'.
+- **ONGOING** Throughout the `TaskFlowAPI` files there are MANY comments describing the files and code. Each week you will encounter more of these files and comments. Starting today you will DELETE these comments when you have read them and understand the function of the code (the 'what') You may leave any comments necessary for explaining the 'why'.
 
 ## 4. Files to Modify
 

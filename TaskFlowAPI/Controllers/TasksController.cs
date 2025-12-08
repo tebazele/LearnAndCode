@@ -134,6 +134,22 @@ public class TasksController : ControllerBase // Our class 'TasksController' inh
         return CreatedAtAction(nameof(GetOne), new { id = dt.Id }, dt);
     }
 
-    // TODO Week 4 Assignment - Add UPDATE and DELETE methods with GOOD names from the start. Follow the GET and ADD methods above for reference.
-    // don't forget to update the ITaskService interface!
+    // WEEK 4 TODO: Add UpdateTask and DeleteTask action methods
+    //
+    // UpdateTask:
+    //   - Attribute: [HttpPut("{id}")]
+    //   - Method name: UpdateTask
+    //   - Parameters: int id, [FromBody] UpdateTaskRequest request, CancellationToken cancellationToken
+    //   - Call: await _taskService.UpdateTaskAsync(id, request, cancellationToken)
+    //   - Return: NoContent() for HTTP 204 status
+    //
+    // DeleteTask:
+    //   - Attribute: [HttpDelete("{id}")]
+    //   - Method name: DeleteTask
+    //   - Parameters: int id, CancellationToken cancellationToken
+    //   - Call: await _taskService.DeleteTaskAsync(id, cancellationToken)
+    //   - Return: NoContent() for HTTP 204 status (idempotent operation)
+    //
+    // Both methods should follow the same async/await pattern as the Create method above.
+    // After adding, check Swagger UI - you should see PUT /api/tasks/{id} and DELETE /api/tasks/{id} endpoints.
 }

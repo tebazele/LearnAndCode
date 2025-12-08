@@ -1,3 +1,16 @@
+// The current `GenerateProjectSummaryReport` method is responsible for:
+// 1.  Validating the input `projectId`.
+// 2.  Fetching all tasks. 
+// 3.  Filtering tasks for the specified project.
+// 4.  Calculating statistics (total tasks, completed tasks, percentage complete).
+// 5.  Identifying overdue tasks.
+// 6.  Identifying high-priority tasks.
+// 7.  Finding the next upcoming deadline.
+// 8.  Assembling the final `ProjectSummaryDto` response.
+
+// This is a classic example of a function that does more than one thing.
+// Refactor the `GenerateProjectSummaryReport` method by extracting its various responsibilities into several small, well-named private helper methods. The final `GenerateProjectSummaryReport` method should be short and easy to read, delegating all the work to the helper methods you create.
+// You should be able to extract at least **five** distinct helper methods.
 
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -21,9 +34,6 @@ namespace TaskFlowAPI.Controllers
             _taskService = taskService;
         }
 
-        // CODE SMELL: Long Method (Clean Code Ch 17, p. 288)
-        // This method is 95+ lines and does multiple things:
-        // Refactor by: Extract smaller methods for each responsibility (Extract Method pattern).
         [HttpGet("project-summary/{projectId}")]
         public async Task<IActionResult> GenerateProjectSummaryReport(int projectId)
         {
