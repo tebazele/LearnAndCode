@@ -62,7 +62,7 @@ You should be able to extract at least **five** distinct helper methods.
 
 1.  Create a new branch for your work: `week-04/<your-name>`.
 2.  Locate and read the `GenerateProjectSummaryReport` method in `TaskFlowAPI/Controllers/ReportsController.cs`.
-3.  Refactor and extract methods following the single responsibility principle.
+3.  Refactor and extract methods following the principles from Chapter 3 of Clean Code.
 4.  Review your final `GenerateProjectSummaryReport` method. It should now be very short and read like a high-level summary of the steps involved in generating the report.
 5.  Add `UpdateTaskAsync`/`DeleteTaskAsync` to `ITaskService` interface
 6.  Implement `PUT /api/tasks/{id}` and `DELETE /api/tasks/{id}` controller actions
@@ -109,8 +109,6 @@ The endpoint should return a JSON summary that looks something like this:
 
 ## 8. Submission Process
 
-> **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
-
 1.  Create a new branch for your weekly work (e.g., `git checkout -b week-04-submission`).
 2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 4 work"`).
 3.  Push the branch to your forked repository on GitHub.
@@ -129,7 +127,6 @@ The endpoint should return a JSON summary that looks something like this:
 ### Discussion Prep:
 - *Be prepared to share one of the helper functions you created and justify its name and purpose.*
 - *Was there any part of the original function that was difficult to extract? Why?*
-- *How does this exercise relate to the "Single Responsibility Principle" you will learn about later?*
 
 ## 10. Time Estimate
 
