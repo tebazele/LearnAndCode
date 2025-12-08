@@ -9,13 +9,13 @@ This week, we will focus on refactoring techniques and how to identify code smel
 - Apply refactoring techniques to address code smells.
 - Discuss the benefits of addressing code smells in the context of continuous improvement and technical excellence.
 - Identify common smells (long method, duplicate code, shotgun surgery, etc.).
-- Apply targeted refactorings without changing behaviour.
+- Apply targeted refactorings without changing behavior.
 - Document before/after impact for peer review.
 
 ## 2. Reading & Resources (80 min)
 
 - **Clean Code Chapter 17: Smells and Heuristics**.
-- **[Refactoring Guru: Code Smells](https://refactoring.guru/refactoring/smells)** – Catalogue of common smells and refactors.
+- **[Refactoring Guru: Code Smells](https://refactoring.guru/refactoring/smells)** – Catalog of common smells and refactors.
 - **[Clean Code Smells And Heuristics](https://medium.com/@mut_e/clean-code-smells-and-heuristics-9080d9ab67c1)** – Quick reference checklist.
 - **[YouTube: Why Code with Code Smells is Harder to Understand](https://www.youtube.com/watch?v=gkjbWKp4VgM)**
 - **[YouTube: Code Refactoring: Learn Code Smells And Level Up Your Game!](https://www.youtube.com/watch?v=D4auWwMsEnY)**
@@ -74,7 +74,7 @@ dotnet test TaskFlowAPI.sln
   - Refactoring technique applied
   - Before/after code snippet
   - Outcome (tests pass, code cleaner, etc.)
-- Behaviour unchanged (tests pass).
+- behavior unchanged (tests pass).
 - No new smells introduced (e.g., giant helpers).
 - All `// CODE SMELL:` comments removed from fixed code.
 
@@ -94,11 +94,11 @@ dotnet test TaskFlowAPI.sln
 
 ### Journal:
 - *Smell Catalog:* Log the five smells you targeted and the refactor applied.
-- *Regression Safeguards:* Note which tests or checks gave you confidence behaviour stayed the same.
+- *Regression Safeguards:* Note which tests or checks gave you confidence behavior stayed the same.
 
 ### Discussion Prep:
 - *Which smell surprised you most?*
-- *How did you ensure behaviour stayed the same?*
+- *How did you ensure behavior stayed the same?*
 - *What tooling helped you locate smells?*
 - *Where do you still see opportunities for future refactors?*
 

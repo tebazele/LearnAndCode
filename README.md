@@ -41,13 +41,16 @@ By Week 23 you must deliver:
 
 ## Support & Resources
 
-- `Course-Materials/Weekly-Modules/` includes Clean Code chapter summaries, standup prompts, testing instructions, and help paths.
+- `Course-Materials/Weekly-Modules/` includes reading assignments and development tasks (including step-by-step instructions), journal questions and standup discussion prompts, success criteria and testing instructions, and additional resources for further exploration.
 - `TaskFlowAPI.http` contains example requests for Postman or VS Code REST Client.
-- `Course-Materials/Readings/Quality Manifesto.pdf` and `Course-Materials/About TaskFlowAPI/TaskFlowAPI_Project_Overview.md` explain the "why" behind every decision.
+- `Course-Materials/Readings/Quality Manifesto.pdf` explains the "why" behind every decision in this course, and `Course-Materials/About TaskFlowAPI` explains what we will be building for the hands-on project.
 
-## Contributing
+## Repository
 
-This repository is production-ready curriculum. You will merge changes only into your own branch/fork of the repo after the weekly review/discussion. Open a PR only when:
+This repository is production-ready curriculum. We will treat it like a live partner repo. You will merge changes only into your own branch/fork of the repo after the weekly review/discussion. Open a PR only when:
 - You validated the change with `dotnet build` and `dotnet test`.
 - Documentation, TODOs, and time estimates are updated together.
 - You followed the PR template in `.github/pull_request_template.md`.
+
+## Contributing
+- Learn and Code is constantly evolving to meet the needs of our developers. If you have suggestions, complaints, or feedback, please feel free to share so we can continue to improve this course for future cohorts!

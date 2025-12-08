@@ -47,8 +47,8 @@ This week, we are focusing on how developers can leverage AI tools and prompt en
 2. Review `learn-and-code-ai-use-rules.md` to understand AI use policy.
 3. **NEW:** Complete AI-Assisted Refactoring Challenge (see Section 11 below) - 90 minutes
 4. **NEW:** Complete AI Ethics in Practice scenarios (see Section 12 below) - 20 minutes
-5. Summarise outcomes in the Journal section of this doc.
-6. Summarise outcomes in the Journal section of this doc (add a new bullet list under “Learner Notes”).
+5. Summarize outcomes in the Journal section of this doc.
+6. Summarize outcomes in the Journal section of this doc (add a new bullet list under “Learner Notes”).
 
 ## 6. How to Test
 

@@ -14,7 +14,7 @@ This week, we will focus on defining and managing boundaries in code, connecting
 
 ## 2. Reading & Resources (60 min)
 
-- **Clean Code Chapter 5: Formatting (pp. 77-96)** – emphasise readability, vertical openness, and logical grouping.
+- **Clean Code Chapter 5: Formatting (pp. 77-96)** – emphasize readability, vertical openness, and logical grouping.
 - **Clean Code Chapter 8 (Boundaries)** – Refresh boundary management concepts.
 - **[Designing Software with Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)** – Uncle Bob on modular architectures.
 - **[Reading Clean Code: Boundaries](https://medium.com/codex/reading-clean-code-week-5-boundaries-aba7fbefb861)** – Commentary on chapter application.
@@ -57,7 +57,7 @@ dotnet test TaskFlowAPI.sln
 
 - Directory structure reflects modules (`Controllers`, `Services/Tasks/…`, `Validators`, etc.).
 - No circular namespace dependencies.
-- DI registrations centralised via extension method.
+- DI registrations centralized via extension method.
 - Build/tests succeed; `git diff` shows moves not rewrites (use `git mv`).
 
 ## 8. Submission Process

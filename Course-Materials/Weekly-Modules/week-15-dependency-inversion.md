@@ -44,7 +44,7 @@ Note (optional):
 3. Implement `UtcSystemClock : ISystemClock` returning `DateTime.UtcNow`.
 4. Inject `ISystemClock` where `DateTime.UtcNow` is currently used (entity factory, business rules, service logging timestamps).
 5. Update DI: `builder.Services.AddSingleton<ISystemClock, UtcSystemClock>();`
-6. In tests, create fake clock for deterministic behaviour.
+6. In tests, create fake clock for deterministic behavior.
 7. Audit constructors for any other concrete types (e.g., `TaskRepository` uses `TaskFlowDbContext`—acceptable). Replace direct instantiations with DI where needed.
 8. Build/tests.
 
@@ -54,7 +54,7 @@ Note (optional):
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
 ```
-- Ensure tests use fake clock to verify behaviours that depend on time.
+- Ensure tests use fake clock to verify behaviors that depend on time.
 
 ## 7. Success Criteria
 

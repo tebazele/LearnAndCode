@@ -2,11 +2,11 @@
 
 **Purpose:** Reference document for Week 18 students to understand intentional code smells added to the codebase.
 
-**Total Smells:** 24  
+**Total Smells:** 32  
 **Difficulty Distribution:**
-- Easy: 10 smells
-- Medium: 10 smells
-- Hard: 4 smells
+- Easy: 18 smells
+- Medium: 12 smells
+- Hard: 2 smells
 
 **How to Use:**
 1. Search codebase for `// CODE SMELL:` comments
@@ -110,7 +110,7 @@ Replace with Priority enum with behavior or Strategy pattern.
 **Location:** `TaskFlowAPI/Helpers/TaskHelper.cs`, line 35  
 **Type:** Long Method (Clean Code Ch 17, p. 288)  
 **Severity:** Medium  
-**Difficulty:** Easy
+**Difficulty:** Medium
 
 **Description:**
 The `CalculateDueDate` method is 25+ lines and does multiple things:
@@ -831,7 +831,7 @@ public DueDateTaskFilter(DateRange dateRange) { /* ... */ }
 **Location:** `TaskFlowAPI/Validators/UpdateTaskValidator.cs`, entire class  
 **Type:** Duplicate Code (Clean Code Ch 17, p. 289)  
 **Severity:** Medium  
-**Difficulty:** Easy
+**Difficulty:** Medium
 
 **Description:**
 The `UpdateTaskValidator` will likely have similar rule definitions (property validation chains) as `CreateTaskValidator`. For example, both validate Title length, Priority range, and DueDate validity. Only the conditions (required vs. optional) differ.
@@ -872,10 +872,9 @@ RuleFor(x => x.Priority).ValidatePriority();
 ## Smell #32: Abbreviations & Unclear Names - TasksController
 
 **Location:** `TaskFlowAPI/Controllers/TasksController.cs`, entire class  
-**Type:** Abbreviations & Unclear Names (Clean Code Ch 2, pp. 17-48)  
-**Severity:** Medium  
-**Difficulty:** Easy
-
+**Type:** Abbreviations & Unclear Names (Clean Code Ch 2, pp. 17-48)
+**Severity:** Medium
+**Difficulty:** Medium
 **Description:**
 The controller uses multiple abbreviations and unclear names:
 - Field: `svc` (should be `taskService`)
@@ -930,40 +929,43 @@ public async Task<IActionResult> CreateTask([FromBody] CreateTaskRequest createR
 
 ## Summary by Difficulty
 
-### Easy (10 smells - 5-20 minutes each)
+### Easy (18 smells)
 - Smell #3: Switch Statements
+- Smell #5: Duplicate Code (Validation)
+- Smell #7: Feature Envy
 - Smell #9: Dead Code
 - Smell #10: Comments (TaskHelper)
 - Smell #11: Lazy Class
 - Smell #12: Speculative Generality
+- Smell #14: Duplicate Code (Filtering)
 - Smell #15: Magic Numbers (Percentage)
 - Smell #16: Magic Numbers (Priority)
 - Smell #17: Magic Numbers (Decimal)
+- Smell #18: Feature Envy (Mapping)
+- Smell #19: Duplicate Code (Mapping)
 - Smell #22: Comments (Validator)
-- Smell #25: Comments (Tests)
+- Smell #24: Obscure Test - Test Name
+- Smell #25: Comments (Redundant Test Comments)
 - Smell #26: Magic Numbers (Tests)
-- Smell #27: (Magic Strings)
+- Smell #27: Magic Strings (Configuration Keys)
 
-### Medium (10 smells - 20-45 minutes each)
+### Medium (12 smells)
 - Smell #1: Large Class
 - Smell #2: Primitive Obsession (Priority)
 - Smell #4: Long Method (CalculateDueDate)
-- Smell #5: Duplicate Code (Validation)
 - Smell #6: Long Parameter List
-- Smell #7: Feature Envy
 - Smell #8: Data Clumps (Date Range)
 - Smell #13: Long Method (Report)
-- Smell #14: Duplicate Code (Filtering)
-- Smell #18: Feature Envy (Mapping)
-- Smell #19: Duplicate Code (Mapping)
-- Smell #28: (Data Class - ProjectEntity)
-- Smell #29: (Feature Envy - ProjectEntity)
-- Smell #31: (Duplicate Code - Validators)
-- Smell #32: (Abbreviations - TasksController)
+- Smell #20: Data Class - TaskDto
+- Smell #21: Data Clumps (Date Range)
+- Smell #28: Data Class - ProjectEntity
+- Smell #29: Feature Envy - ProjectEntity Name Property
+- Smell #31: Duplicate Code - UpdateTaskValidator vs CreateTaskValidator
+- Smell #32: Abbreviations & Unclear Names - TasksController
 
-### Hard (2 smells - 45-90 minutes each)
-- Smell #23: (Primitive Obsession - TaskId)
-- Smell #30: (Primitive Obsession - DateRange)
+### Hard (2 smells)
+- Smell #23: Primitive Obsession - Task ID
+- Smell #30: Primitive Obsession - DueDateTaskFilter Date Range
 
 ---
 

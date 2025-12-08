@@ -84,7 +84,10 @@ dotnet test TaskFlowAPI.sln
 - 15 min – Testing + PR/issue.
 **Total:** ~75 minutes.
 
-## 11. Comment Examples
+## 11. Additional Resources
+
+---
+*** Comment Examples ***
 
 ### BEFORE (Delete These):
 
@@ -145,5 +148,4 @@ var dateString = response.ToString();
 4. **Outdated Comments**: No longer match the code
 5. **Redundant Headers**: "Constructor", "Properties" sections
 6. **Journal Comments**: Change history (use git log)
-
-## 12. Additional Resources
+---
