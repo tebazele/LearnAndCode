@@ -21,9 +21,10 @@ Before you can set up anything, you need your own copy of the project code.
 
 "Forking" creates your own personal copy of the project on GitHub.
 
-1. Go to the main project repository (your instructor will provide the link)
-2. Click the **"Fork"** button in the top-right corner of the page
-3. GitHub will create a copy under your account: `github.com/YOUR-USERNAME/LearnAndCode-2.1`
+1. Log into your github account
+2. Go to the main project repository: ([Learn and Code 2.1](https://github.com/In-Time-Tec/LearnAndCode-2.1))
+3. Click the **"Fork"** button in the top-right corner of the page
+4. GitHub will create a copy under your account: `github.com/YOUR-USERNAME/LearnAndCode-2.1`
 
 ### Step 2: Open Your Fork in Codespaces
 
@@ -45,7 +46,7 @@ You only need to do this setup once per Codespace.
 
 First, you need to open the terminal panel where you'll type commands.
 
-- **How to open it:** Look at the top menu bar in VS Code and click `Terminal` → `New Terminal`
+- **How to open it:** Look at the top menu bar in VS Code and click `Terminal` → `New Terminal` (or press 'CTRL + `')
 - A panel should appear at the bottom of the screen
 - You'll see a blinking cursor with a prompt like `@username ➜ /workspaces/LearnAndCode-2.1 $`
 
