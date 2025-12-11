@@ -106,7 +106,8 @@ dotnet test TaskFlowAPI.sln
 - 15 min – Read Code Smells Catalog (Section 11).
 - 15 min – Identify smells (search for `// CODE SMELL:` comments).
 - 75 min – Refactor (approx. 5x ~15 min each, mix of easy/medium).
-- 15 min – Tests + documentation.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~200 minutes (3.3 hours).
 
 ## 11. Code Smell Scavenger Hunt

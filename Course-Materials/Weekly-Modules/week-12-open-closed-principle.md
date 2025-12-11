@@ -88,7 +88,8 @@ dotnet test TaskFlowAPI.sln
 - 45 min – Reading.
 - 10 min – Design filters.
 - 50 min – Implement filters, factory, controller updates.
-- 15 min – Manual verification + PR/issue.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~120 minutes.
 
 ## 11. "Before OCP" Anti-Pattern (NEW - Learn What NOT To Do)

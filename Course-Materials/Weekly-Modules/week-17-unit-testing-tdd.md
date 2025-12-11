@@ -94,7 +94,9 @@ dotnet test TaskFlowAPI.sln /p:CollectCoverage=true /p:CoverletOutputFormat=lcov
 
 - 60 min – Reading.
 - 45 min – Tests + implementation.
-- 15 min – Coverage run + PR/issue.
+- 15 min – Coverage run.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~120 minutes.
 
 ## 11. Fix Broken Tests First Exercise (NEW - Start Here)

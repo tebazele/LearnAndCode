@@ -89,9 +89,9 @@ dotnet test TaskFlowAPI.sln
 
 - 55 min – Reading.
 - 35 min – Refactoring and compile checks
-- 20 min – Journalling + discussion prep.
-- 10 min – Review + PR/issue.
-**Total:** ~2 hours.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
+**Total:** ~2 hours 5 minutes.
 
 ## 11. Additional Resources
 

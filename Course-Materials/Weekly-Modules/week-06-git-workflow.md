@@ -79,11 +79,12 @@ No testing this week.
 
 ## 10. Time Estimate
 
-- 10 min – Complete Git tutorial (if not already done).
+- 60 min – Complete Git tutorial (if not already done).
 - **20 min – Part A: Meaningful code change (validation extraction) - NEW**
 - **15 min – Part B: Git recovery scenarios (amend, cherry-pick) - NEW**
 - **15 min – Part C: Conflict resolution practice - NEW**
-- 10 min – Part D: PR + review response.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~70 minutes (increased, but teaches real git skills).
 
 ## 11. Git Recovery Commands Reference (NEW)

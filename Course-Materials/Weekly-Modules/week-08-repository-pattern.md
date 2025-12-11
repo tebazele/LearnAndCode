@@ -175,7 +175,8 @@ dotnet test TaskFlowAPI.sln
 
 - 60 min – Reading + plan queries.
 - 50 min – Implement methods + guard clauses.
-- 10 min – Build/test + PR/issue.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~120 minutes.
 
 ## 11. Testing Your Repository Without Running the Full App (NEW)

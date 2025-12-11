@@ -87,7 +87,8 @@ dotnet test TaskFlowAPI.sln
 - 60 min – Reading.
 - 10 min – Plan folder structure.
 - 35 min – Move files + update namespaces/DI.
-- 15 min – Build/test + PR/issue.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~60 minutes.
 
 ## 11. Additional Resources

@@ -90,7 +90,8 @@ dotnet test TaskFlowAPI.sln
 - 50 min – Reading.
 - 15 min – Design caching strategy.
 - 45 min – Implement cache + async audit.
-- 15 min – Testing/log verification + PR/issue.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~125 minutes.
 
 ## 11. Caching Examples & Patterns

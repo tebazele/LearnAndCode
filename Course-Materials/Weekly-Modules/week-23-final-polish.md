@@ -90,6 +90,8 @@ Discussion Prep:
 - 20 min – Build/test cleanup.
 - 30 min – Documentation + retro.
 - 30 min – Record/demo + upload.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~95 minutes.
 
 ## 11. Demo Script Template (NEW)

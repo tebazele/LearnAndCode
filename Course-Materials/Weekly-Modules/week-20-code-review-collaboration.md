@@ -139,7 +139,8 @@ Discussion Prep:
 - 30 min – Review PR #1.
 - 30 min – Review PR #2.
 - 30 min – Review PR #3 (solo learners).
-- 10 min – Respond to comments on your PR + documentation.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~120-150 minutes (spread through the week).
 
 ## 11. Comment Quality Examples

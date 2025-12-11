@@ -104,8 +104,8 @@ dotnet test TaskFlowAPI.sln
 - 10 min – Fork + clone repo.
 - 10 min – Environment setup + build/test verification.
 - 15 min – Code Smell Scavenger Hunt (Section 12)
-- 20 min – Journal + discussion prep
-- 10 min – Create PR/issue.
+- 20 min – Journal + discussion prep.
+- 10 min – Create PR and merge.
 **Total:** ~2 hours 5 minutes.
 
 ## 11. Architecture Overview

@@ -99,15 +99,16 @@ dotnet run --project TaskFlowAPI
 - *Was there any part of the original function that was difficult to extract? Why?*
 - *How did your refactor compare to the example? What did you do differently and why?*
 - *Which extraction decision are you most uncertain about? (Bring for group feedback)*
+- *Is the 'Functions should do one thing' rule always the best rule to make code readable? when might you consciously choose to disobey this rule?*
 
 ## 10. Time Estimate
 
-- 50 min – Reading Clean Code Chapter 3.
-- 45 min – Refactoring GenerateProjectSummaryReport.
-- 20 min – Adding UPDATE/DELETE endpoints (interface + controller stubs).
-- 10 min – Comparing with example and documenting differences.
-- 15 min – Testing and creating pull request.
-**Total:** ~2 hours 20 minutes.
+- 50 min – Reading.
+- 25 min – Refactoring Assignment.
+- 25 min – Adding UPDATE/DELETE endpoints (interface + controller stubs).
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
+**Total:** ~2 hours 25 minutes.
 
 ## 11. Additional Resources
 
@@ -115,6 +116,8 @@ dotnet run --project TaskFlowAPI
 - **[Clean Code Functions Summary](https://dipta007.com/clean-code-functions/)**
 - **[The Art of Writing Small and Plain Functions](https://dmitripavlutin.com/the-art-of-writing-small-and-plain-functions/)**
 - **[Optional: Systematic Method Extraction Guide](../Examples/MethodExtractionFramework.md)** – For students who want a structured approach
+
+---
 
 ### Quick Refactoring Tips
 

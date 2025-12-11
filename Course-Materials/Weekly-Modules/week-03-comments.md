@@ -79,10 +79,11 @@ dotnet test TaskFlowAPI.sln
 
 ## 10. Time Estimate
 
-- 35 min – Reading & comment inventory.
+- 35 min – Reading.
 - 25 min – Code/document updates.
-- 15 min – Testing + PR/issue.
-**Total:** ~75 minutes.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
+**Total:** ~95 minutes.
 
 ## 11. Additional Resources
 
