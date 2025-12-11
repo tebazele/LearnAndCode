@@ -110,8 +110,6 @@ This week, we are focusing on the importance of code review in creating high-qua
 
 ## 8. Submission Process
 
-> **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
-
 1.  Create a new branch for your weekly work (e.g., `git checkout -b week-20-submission`).
 2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 20 work"`).
 3.  Push the branch to your forked repository on GitHub.
