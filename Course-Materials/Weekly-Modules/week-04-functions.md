@@ -35,7 +35,7 @@ This week we will practice refactoring code with a focus on improving function s
 
 ## 5. Step-by-Step Instructions
 
-1. Create branch `week-04/<your-name>`.
+1. Create branch `week-04-submission`.
 2. Read the `GenerateProjectSummaryReport` method in `TaskFlowAPI/Controllers/ReportsController.cs`.
 3. Identify logical blocks that can be extracted into private helper methods. Look for code with comments, nested logic (≥2 levels), or blocks you can describe in 3-4 words.
 4. Extract methods bottom-up to avoid compiler errors:
@@ -60,6 +60,7 @@ Manual testing (optional):
 ```bash
 dotnet run --project TaskFlowAPI
 ```
+
 - Test the refactored report endpoint: `GET https://localhost:5001/api/Reports/project-summary/1`
 - Verify new endpoints appear in Swagger: `PUT /api/tasks/{id}` and `DELETE /api/tasks/{id}`
 - Calling the new endpoints will return 500 errors (NotImplementedException) - this is expected until Week 9.
@@ -78,63 +79,68 @@ dotnet run --project TaskFlowAPI
 
 > **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
 
-1.  Create a new branch for your weekly work (e.g., `git checkout -b week-04-submission`).
-2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 4 work"`).
-3.  Push the branch to your forked repository on GitHub.
-4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
-5.  Review, approve, and merge your own Pull Request.
+1. Create a new branch for your weekly work (e.g., `git checkout -b week-04-submission`).
+2. Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 4 work"`).
+3. Push the branch to your forked repository on GitHub.
+4. On GitHub, create a Pull Request from your new branch to your `main` branch.
+5. Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 
 (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
 ### Journal:
-- *Function Size:* Describe the most significant function you extracted. Why did you choose to separate it? What naming strategy did you use to make its purpose clear?
-- *Readability:* How did applying the "Stepdown Rule" change the way you read and understand the `GenerateProjectSummaryReport` function?
-- *Testability:* How might these smaller functions be easier to unit test than the original, large function?
-- *Abstraction Levels:* Did you find any places where you mixed high-level and low-level operations in the same method? How did you resolve this?
+
+- *Function Size: Describe the most significant function you extracted. Why did you choose to separate it? What naming strategy did you use to make its purpose clear?*
+- *Readability: How did applying the "Stepdown Rule" change the way you read and understand the `GenerateProjectSummaryReport` function?*
+- *Testability: How might these smaller functions be easier to unit test than the original, large function?*
+- *Abstraction Levels: Did you find any places where you mixed high-level and low-level operations in the same method? How did you resolve this?*
 
 ### Discussion Prep:
+
 - *Be prepared to share one of the helper functions you created and justify its name and purpose.*
 - *Was there any part of the original function that was difficult to extract? Why?*
 - *How did your refactor compare to the example? What did you do differently and why?*
-- *Which extraction decision are you most uncertain about? (Bring for group feedback)*
-- *Is the 'Functions should do one thing' rule always the best rule to make code readable? when might you consciously choose to disobey this rule?*
+- *Which extraction decision are you most uncertain about? (Bring for group feedback.)*
+- *Is the 'Functions should do one thing' rule always the best rule to make code readable? When might you consciously choose to disobey this rule?*
 
 ## 10. Time Estimate
 
 - 50 min – Reading.
-- 25 min – Refactoring Assignment.
-- 25 min – Adding UPDATE/DELETE endpoints (interface + controller stubs).
-- 20 min - Journal + discussion prep.
-- 15 min – Test => PR => Review => Merge.
-**Total:** ~2 hours 25 minutes.
+- 25 min – Refactoring assignment.
+- 25 min – Adding UPDATE/DELETE endpoints (interface and controller stubs).
+- 20 min – Journal and discussion prep.
+- 15 min – Test, create PR, and merge.
+
+**Total:** ~2 hours 15 minutes.
 
 ## 11. Additional Resources
 
-- **[Function Refactor Example](../Examples/FunctionRefactor.cs)** – Review after completing your refactor
+### Examples
+
+- **[Function Refactor Example](../Examples/FunctionRefactor.cs)** – Review after completing your refactor.
+- **[Optional: Systematic Method Extraction Guide](../Examples/MethodExtractionFramework.md)** – For students who want a structured approach.
+
+### External Resources
+
 - **[Clean Code Functions Summary](https://dipta007.com/clean-code-functions/)**
 - **[The Art of Writing Small and Plain Functions](https://dmitripavlutin.com/the-art-of-writing-small-and-plain-functions/)**
-- **[Optional: Systematic Method Extraction Guide](../Examples/MethodExtractionFramework.md)** – For students who want a structured approach
-
----
 
 ### Quick Refactoring Tips
 
 **When to Extract:**
-- Code block has a comment explaining what it does → Extract with that comment as the method name
-- Logic is nested ≥2 levels → Extract to reduce complexity
-- You can describe it in 3-4 words → That's your method name
+- Code block has a comment explaining what it does → Extract with that comment as the method name.
+- Logic is nested ≥2 levels → Extract to reduce complexity.
+- You can describe it in 3-4 words → That's your method name.
 
 **When NOT to Extract:**
-- Method would be ≤2 lines with no nested logic
-- Only used once AND doesn't improve clarity
-- Name would be longer than the code itself
+- Method would be ≤2 lines with no nested logic.
+- Only used once AND doesn't improve clarity.
+- Name would be longer than the code itself.
 
 **Extraction Order Matters:**
-Extract from bottom-up to avoid compiler errors:
-1. Leaf operations (no dependencies): `CountCompleted()`, `CountOverdue()`
-2. Mid-level operations: `CalculatePercentage()`
-3. Coordinator: `AssembleSummary()`
 
----
+Extract from bottom-up to avoid compiler errors:
+1. Leaf operations (no dependencies): `CountCompleted()`, `CountOverdue()`.
+2. Mid-level operations: `CalculatePercentage()`.
+3. Coordinator: `AssembleSummary()`.
