@@ -4,29 +4,29 @@ This assignment has two main components:
 1. **AI Practical Assessment** - Compare AI-generated code to your manual Week 4 work
 2. **AI Ethics Journal** - Reflect on professional responsibility and AI use
 
-**Estimated Time:** 80 minutes total (50 min practical + 30 min ethics)
+**Estimated Time:** 60 minutes total (40 min practical + 20 min ethics)
 
 ---
 
-## Part 1: AI Practical Assessment (50 minutes)
+## Part 1: AI Practical Assessment (40 minutes)
 
 ### Task Overview
 Use an AI agent to complete the same assignments you did manually in Week 4, then critically analyze the differences.
 
 ### Step-by-Step Instructions
 
-#### 1. Select Your AI Tool (5 min)
+#### 1. Select Your AI Tool (2 min)
 
-Choose one of the following:
-- **GitHub Copilot Chat** (recommended - built-in to Codespaces and has best access to your code)
+**Recommended: GitHub Copilot Chat** (built-in to Codespaces, has best access to your code, requires no additional setup)
 
-*If you use any of the below options, you will need to either upload your files individually, or give the LLM access to your GitHub fork:*
-- Claude (claude.ai)
-- ChatGPT (chat.openai.com)
+*Alternative options if Copilot is unavailable:*
 - Cursor (corporate license available via [Freshrealm Cursor Subscription Request](https://intimetec.freshservice.com/support/catalog/items/118))
-- Perplexity AI
-- Gemini
-- Any other LLM-based coding assistant
+- Other LLM-based coding assistant such as:
+   - Perplexity AI
+   - Claude (claude.ai)
+   - ChatGPT (chat.openai.com)
+   - Gemini
+*Note: Alternative tools will require you to upload files or grant access to your GitHub fork.*
 
 #### 2. Create New Branch for AI Work (2 min)
 
@@ -40,9 +40,12 @@ git checkout -b week-05-ai-test
 
 #### 3. AI-Assisted Refactoring (20 min)
 
-Ask your chosen AI tool to complete the Week 4 assignments:
+Use your chosen AI tool to complete the Week 4 assignments:
+- Refactor `GenerateProjectSummaryReport` method in `ReportsController.cs`
+- Add `UpdateTaskAsync` and `DeleteTaskAsync` method signatures to `ITaskService`
+- Implement controller actions for `PUT /api/tasks/{id}` and `DELETE /api/tasks/{id}`
 
-**Prompt Template:**
+**Example prompt for GitHub Copilot Chat:**
 ```
 I need to refactor the GenerateProjectSummaryReport method in ReportsController.cs 
 according to Clean Code principles. The method should:
@@ -50,16 +53,12 @@ according to Clean Code principles. The method should:
 - Extract logical blocks into private helper methods with clear names
 - Follow the Stepdown Rule
 
-[Paste the current GenerateProjectSummaryReport method]
+[Paste or reference the current GenerateProjectSummaryReport method]
 
 Please provide the refactored code with extracted helper methods.
 ```
-
-**Additional Prompts:**
-- Request `UpdateTaskAsync` and `DeleteTaskAsync` method signatures for `ITaskService`
-- Request controller actions for `PUT /api/tasks/{id}` and `DELETE /api/tasks/{id}`
-
-#### 4. Test AI-Generated Code (10 min)
+**Continue to prompt for the rest of the week 4 tasks**
+#### 4. Test AI-Generated Code (5 min)
 
 ```bash
 dotnet build TaskFlowAPI.sln
@@ -75,184 +74,121 @@ dotnet run --project TaskFlowAPI
 - Verify new endpoints in Swagger: `PUT /api/tasks/{id}` and `DELETE /api/tasks/{id}`
 - Note: New endpoints will return 500 errors (NotImplementedException) - this is expected
 
-#### 5. Document Your Comparison (13 min)
+#### 5. Document Your Comparison (11 min)
 
-Create `docs/week-05-ai-comparison.md` in your repository with the following analysis:
+Create `docs/week-05-ai-comparison.md` with your analysis:
 
 ```markdown
 # Week 5: AI Tools Comparison
 
 ## AI Tool Used
 - Tool: [Name]
-- Version/Model: [if applicable]
 - Date: [Date]
 
-## Code Quality Analysis
+## Build and Runtime Results
 
-### Build Results
-- [ ] Compiles without errors
-- [ ] Compiles with warnings: [list warnings]
-- [ ] Fails to compile: [error message]
+Did the AI-generated code compile and run correctly?
+- [Your answer - what worked, what didn't]
 
-### Runtime Testing
-- Manual test via Swagger (projectId=1): [Pass/Fail]
-- Expected results returned: [Yes/No]
-- Runtime errors: [List or "None"]
+## Comparison Analysis
 
-### Extracted Methods Comparison
+Compare your Week 4 manual refactoring to the AI-generated version:
 
-**Methods in common:**
-- [List methods both you and AI extracted]
+### What did AI do better than you?
+- [Your analysis]
 
-**AI extracted but you didn't:**
-- [Method name] - Analysis: [Why did AI extract this? Was it a good decision?]
+### What did AI do worse than you?
+- [Your analysis]
 
-**You extracted but AI didn't:**
-- [Method name] - Analysis: [Why did you extract this? Should AI have extracted it?]
+### What surprised you most about the AI's approach?
+- [Your analysis]
 
-### Naming Quality Comparison
+### Specific Examples
 
-**Example where AI naming was better:**
-- AI name: `___`
-- Your name: `___`
-- Why AI's is better: ___
+Give at least one concrete example comparing your code to AI's:
+- Method extraction decisions: [Compare a specific extraction]
+- Naming quality: [Compare specific names]
+- Code organization: [Compare structure]
 
-**Example where your naming was better:**
-- Your name: `___`
-- AI name: `___`
-- Why yours is better: ___
+## Trust and Verification
 
-### Boundary Decisions
+### Would you trust this code in production?
+- [Yes/No/Partially] - Why: ___
 
-Did AI extract the same logical boundaries as you, or different chunking?
-- [Your analysis here]
-
-### Surprising Extractions
-
-Did AI suggest extracting something you didn't think of? Was it a good idea?
-- [Your analysis here]
-
-### Final Verdict
-
-- [ ] Ready to use as-is
-- [ ] Needs minor tweaks: [list changes needed]
-- [ ] Completely broken: [explain why]
-
-### Key Takeaways
-
-**When should I trust AI-generated code?**
-- [Your answer]
-
-**What checks should you ALWAYS do before using AI code?**
+### What checks did you perform before deciding?
 1. [Check 1]
 2. [Check 2]
 3. [Check 3]
 
-**How does this relate to professional responsibility (Week 1)?**
-- [Your reflection]
-
-### Agent Quality Assessment
+### Agent Quality
 
 Did the AI agent:
 - Provide clear explanations? [Yes/No] - Notes: ___
 - Miss any obvious issues? [List them or "None"]
 - Hallucinate non-existent problems? [List them or "None"]
-- Follow Clean Code principles from Week 4? [Yes/No/Partially]
 
-### What signals tell you to stop iterating with AI and switch to manual investigation?
-- [Your answer based on this experience]
+### Key Takeaway
+
+What's the most important lesson about using AI for code generation?
+- [Your reflection - how does this relate to professional responsibility from Week 1?]
 ```
 
 ---
 
-## Part 2: AI Ethics Journal (30 minutes)
+## Part 2: AI Ethics Journal (20 minutes)
 
-Reflect on three professional scenarios involving AI use. Document your answers in the same `docs/week-05-ai-comparison.md` file.
+Reflect on three professional scenarios involving AI use. Add these to the end of your `docs/week-05-ai-comparison.md` file.
 
-### Scenario 1: AI-Generated Code in PRs (10 min)
+### Scenario 1: Disclosure and Responsibility (~7 min)
 
 **Situation:**
 You used GitHub Copilot to generate a `CalculateCompletionPercentage` method for Week 4. It works perfectly. The PR is ready to merge.
 
-**Questions:**
-
-1. **Disclosure:** Should you disclose to your team that AI wrote this code? Why or why not?
-
-2. **Responsibility:** If the code has a subtle bug discovered 6 months later (e.g., division by zero when no tasks exist), who is responsible?
-   - [ ] You (the developer who merged it)
-   - [ ] GitHub (the AI provider)
-   - [ ] The team (for not catching it in code review)
-   - [ ] Shared responsibility - explain: ___
-
-3. **Professional Context:** If this was partner code (client paying $200/hour for your expertise), does your answer change?
+**Core Question:**
+Should you disclose to your team that AI wrote this code? If the code has a bug discovered 6 months later (e.g., division by zero when no tasks exist), who is responsible? Does your answer change if this is partner code where the client is paying $200/hour for your expertise?
 
 **Your Position:**
-_____________
+[Write your reflection here]
 
 ---
 
-### Scenario 2: AI-Assisted Learning (10 min)
+### Scenario 2: Learning vs. Copying (~7 min)
 
 **Situation:**
-It's Week 8. Your `TaskRepository.GetByIdAsync` implementation returns an error you don't understand:
+It's Week 8. Your `TaskRepository.GetByIdAsync` implementation returns an error:
 ```
 System.InvalidOperationException: Sequence contains no matching element
 ```
 
 You ask AI: "Why am I getting this error?" AI immediately shows you the fix: change `Single()` to `SingleOrDefault()`.
 
-**Questions:**
-
-1. **Learning vs Copying:** If you copy the fix without understanding WHY, did you actually learn anything?
-
-2. **The Line:** What's the difference between "AI helping you learn" vs. "AI doing your homework"?
-   - Acceptable: ___
-   - Unacceptable: ___
-
-3. **Your Policy:** Where is YOUR personal line?
-   - I will use AI for: ___
-   - I will NOT use AI for: ___
-   - I will disclose AI usage when: ___
+**Core Question:**
+What's the difference between "AI helping you learn" vs. "AI doing your homework"? Where is YOUR personal line for using AI in this course?
 
 **Your Reflection:**
-_____________
+[Write your answer here - include: what you WILL use AI for, what you WON'T use AI for, and when you'll disclose AI usage]
 
 ---
 
-### Scenario 3: Intellectual Property & Training Data (10 min)
+### Scenario 3: Intellectual Property (~6 min)
 
 **Situation:**
 GitHub Copilot was trained on millions of public GitHub repositories, including some with restrictive licenses. When you ask it to generate a "task priority algorithm," it produces code that looks suspiciously similar to code you've seen in an open-source project.
 
-**Questions:**
-
-1. **Originality:** Is AI-generated code "original" if the AI was trained on existing code?
-   - Your stance: ___
-
-2. **Ownership:** If AI produces code similar to someone's copyrighted work (but you didn't know), who owns the code you ship?
-   - [ ] You (you wrote the prompt)
-   - [ ] The original author (AI copied their pattern)
-   - [ ] The AI company (their model generated it)
-   - [ ] Public domain (can't prove direct copying)
-
-3. **Partner Risk:** Should you use AI in partner codebases? What risks exist?
-   - Legal risks: ___
-   - Reputation risks: ___
-   - Mitigation strategies: ___
+**Core Question:**
+Is AI-generated code "original"? Should you use AI in partner codebases? What legal, reputation, and quality risks exist?
 
 **Your Answer:**
-_____________
+[Write your reflection here]
 
 ---
 
-### Final Reflection: My AI Use Principles
+### My AI Use Principles
 
-Add this section to the end of your `docs/week-05-ai-comparison.md`:
+Based on these scenarios and your practical experience this week:
 
 ```markdown
 ## My AI Use Principles
-
-Based on these scenarios and my practical experience this week, I commit to:
 
 **1. Disclosure:**
 I will disclose AI usage when ___
@@ -267,7 +203,7 @@ I will use AI to enhance (not replace) learning by ___
 In partner projects, I will ___
 
 **5. Quality Manifesto Alignment:**
-The ITT Quality Manifesto value that most applies to AI use is ___ because ___
+The ITT Quality Manifesto value that most applies to responsible AI use is ___ because ___
 
 ---
 
@@ -288,15 +224,11 @@ Once you've completed both parts:
 ## Why This Assignment Matters
 
 **Practical Skills:**
-- Hands-on experience with YOUR actual code (not abstract examples)
-- Experience AI failures directly (hallucinations, logic errors)
-- Builds healthy skepticism ("trust but verify")
-- Comparison teaches evaluation skills
-- Prepares you for real workplace AI use
+- Experience AI's real capabilities and limitations with YOUR code.
+- Learn to critically evaluate AI output (not just accept it).
+- Build "trust but verify" habits for professional work.
 
 **Professional Ethics:**
-- Makes abstract ethics CONCRETE (you have to take a stance)
-- Prepares you for real workplace scenarios (clients WILL ask about AI)
-- Aligns with ITT professional responsibility values
-- Forces you to articulate YOUR boundaries (not just follow rules)
-- Creates accountability (you've stated your principles in writing)
+- Articulate YOUR boundaries for AI use (not just follow rules).
+- Prepare for real client conversations about AI-generated code.
+- Align AI use with ITT values and professional responsibility.
