@@ -28,42 +28,53 @@ Read at least one of the following:
 
 ## 3. This Week's Work
 
-- Create a new fork of the original [L&C Repo](https://github.com/In-Time-Tec/LearnAndCode-2.1) for AI experimentation.
-- Use an AI agent to complete Week 4 assignments (refactor `GenerateProjectSummaryReport`, add UPDATE/DELETE endpoints).
-- Compare AI-generated work to your manual Week 4 solution.
-- Complete AI Practical Assessment and Ethics Journal (see `Week-05-AI-Assignment.md`).
-- Optionally bring AI-generated improvements to your main branch with proper attribution.
+- Create a test branch from your Week 3 work (before Week 4 changes) for AI assignment.
+- Use an AI agent to complete Week 4 assignments on the test branch (refactor `GenerateProjectSummaryReport`, add UPDATE/DELETE endpoints).
+- Complete the AI Tools Assignment by filling out `Course-Materials/Examples/Week-05-AI-Assignment.md` as you work.
+- Copy completed assignment file to your submission branch.
+- Optionally bring AI-generated improvements to your submission branch with proper attribution.
 
 ## 4. Files to Modify
 
-**AI changes should be done on a separate branch (`week-05-ai-test`)!**
+**AI changes should be done on the `week-05-ai-test` branch (created from `week-03-submission`)!**
 
-**Don't make the following changes on the AI branch or you will lose them:**
-- `docs/week-05-ai-comparison.md` (create new) - Complete AI assignment deliverable.
+**Files to modify on your `week-05-submission` branch:**
+- `Course-Materials/Examples/Week-05-AI-Assignment.md` (copy completed assignment here).
 - This file (`Course-Materials/Weekly-Modules/week-05-ai-tools.md`) – append your journal and discussion prompt responses.
 - `WEEKLY_PROGRESS.md`
 - (Optional) Any files modified by agentic AI that you would like to bring over to enhance your manual work from last week.
 
 ## 5. Step-by-Step Instructions
 
+**Important:** Complete the AI assignment (steps 4-6) BEFORE making any notes in the Journal section (Section 9) of this file. You'll be switching branches during the AI work, and any uncommitted changes to this weekly file may be lost.
+
 1. Create branch `week-05-submission`.
 2. Review `learn-and-code-ai-use-rules.md` to understand AI use policy.
-3. Complete all reading and video resources (Section 2).
-4. Create a new fork of the original L&C repository for AI experimentation.
-5. Follow the detailed instructions in `Course-Materials/Examples/Week-05-AI-Assignment.md`:
-   - Part 1: AI Practical Assessment (50 min)
-   - Part 2: AI Ethics Journal (30 min)
-6. Create `docs/week-05-ai-comparison.md` with your analysis and ethics reflections.
-7. Test AI-generated code and document any issues in your comparison file.
-8. If desired, bring select AI improvements to your `week-05-submission` branch with clear attribution comments.
-9. Complete Journal section in this file.
-10. Update `WEEKLY_PROGRESS.md`.
+3. Complete all reading resources (Section 2).
+4. Create AI test branch from Week 3: `git checkout week-03-submission` then `git checkout -b week-05-ai-test`.
+5. Open `Course-Materials/Examples/Week-05-AI-Assignment.md` and follow the instructions:
+   - Part 1: AI Practical Assessment (40 min) - Fill out answers as you work on the AI test branch.
+   - Part 2: AI Ethics Journal (20 min) - Complete all three scenarios.
+   - Fill out the assignment file directly on the `week-05-ai-test` branch.
+6. Test AI-generated code on your `week-05-ai-test` branch.
+7. Switch back to `week-05-submission` branch:
+   ```bash
+   git checkout week-05-submission
+   ```
+8. Copy your completed `Week-05-AI-Assignment.md` from the AI test branch with this command:
+   ```bash
+   git checkout week-05-ai-test -- Course-Materials/Examples/Week-05-AI-Assignment.md
+   ```
+9. If desired, bring select AI improvements to your `week-05-submission` branch with clear attribution comments.
+10. Complete Journal section (Section 9) in this file.
+11. Update `WEEKLY_PROGRESS.md`.
 
 ## 6. How to Test
 
-Test AI-generated changes on the AI fork first:
+Test AI-generated changes on the AI test branch:
 ```bash
-# On week-05-ai-test branch
+# On week-05-ai-test branch (branched from week-03-submission)
+git checkout week-05-ai-test
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
 dotnet run --project TaskFlowAPI
@@ -71,15 +82,17 @@ dotnet run --project TaskFlowAPI
 
 If you bring any changes to your submission branch:
 ```bash
-# On week-05-submission branch
+# Switch to submission branch
+git checkout week-05-submission
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
 ```
 
 ## 7. Success Criteria
 
-- Completed Week 4 assignments using AI assistance on separate branch.
-- `docs/week-05-ai-comparison.md` completed with:
+- Created `week-05-ai-test` branch from `week-03-submission` (before Week 4 changes).
+- Completed Week 4 assignments using AI assistance on the AI test branch.
+- `Course-Materials/Examples/Week-05-AI-Assignment.md` completed with:
   - Code quality analysis and comparison.
   - All three ethics scenarios answered.
   - Personal AI use principles documented.
@@ -120,7 +133,7 @@ dotnet test TaskFlowAPI.sln
 
 ## 10. Time Estimate
 
-- 45 min – Reading and video resources.
+- 45 min – Reading resources.
 - 40 min – AI Practical Assessment (see assignment document).
 - 20 min – AI Ethics Journal (see assignment document).
 - 20 min – Journal and discussion prep.
@@ -144,15 +157,13 @@ dotnet test TaskFlowAPI.sln
 - **[MarsCode](https://www.marscode.com/)** - AI IDE.
 - **[PearAI](https://trypear.ai/)** - AI IDE.
 
-### External Resources
-
 ### Video Resources
 
-- **[Introduction to Prompt Engineering](https://www.youtube.com/watch?v=dOxUroR57xs)** (1 hour)
-- **[ITT Tech Forum with Brad Frazier on the Legal Implications of AI](https://drive.google.com/file/d/1XTgfkLuSGeU3LP4hgDL7u_HM3gbmRI1L/view?usp=sharing)** (1 hour)
+- **[Introduction to Prompt Engineering](https://www.youtube.com/watch?v=dOxUroR57xs)** (1 hour).
+- **[ITT Tech Forum with Brad Frazier on the Legal Implications of AI](https://drive.google.com/file/d/1XTgfkLuSGeU3LP4hgDL7u_HM3gbmRI1L/view?usp=sharing)** (1 hour).
 
 ### Optional Deep Dives
 
-- **[AI Safety Course Information and Signup](https://www.alignmentforum.org/posts/Zmwkz2BMvuFFR8bi3/agi-safety-fundamentals-curriculum-and-application)** (third party educational course)
-- **[Prompt Engineering Guide](https://www.promptingguide.ai/)** - Comprehensive guide to effective prompting. (massive and immersive guide)
-- **[AI Code Ethics Discussion](https://www.youtube.com/results?search_query=ai+code+ethics)** - Various perspectives on ethical AI use. (Youtube subject search)
+- **[AI Safety Course Information and Signup](https://www.alignmentforum.org/posts/Zmwkz2BMvuFFR8bi3/agi-safety-fundamentals-curriculum-and-application)** - Third party educational course.
+- **[Prompt Engineering Guide](https://www.promptingguide.ai/)** - Comprehensive guide to effective prompting (massive and immersive guide).
+- **[AI Code Ethics Discussion](https://www.youtube.com/results?search_query=ai+code+ethics)** - Various perspectives on ethical AI use (YouTube subject search).

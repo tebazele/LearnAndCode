@@ -1,5 +1,7 @@
 # Week 5: AI Tools Assignment
 
+**Complete this assignment file as you work, then copy it to your main fork's `Course-Materials/Examples/` folder for submission.**
+
 This assignment has two main components:
 1. **AI Practical Assessment** - Compare AI-generated code to your manual Week 4 work
 2. **AI Ethics Journal** - Reflect on professional responsibility and AI use
@@ -28,15 +30,21 @@ Use an AI agent to complete the same assignments you did manually in Week 4, the
    - Gemini
 *Note: Alternative tools will require you to upload files or grant access to your GitHub fork.*
 
-#### 2. Create New Branch for AI Work (2 min)
+**AI Tool I Used:** ___________________
+
+#### 2. Create AI Test Branch from Week 3 (1 min)
+
+**Important:** We need AI to work on the ORIGINAL messy code (before your Week 4 changes) so you can fairly compare AI's approach to your manual work.
 
 ```bash
-git checkout main
-git pull origin main
+# Start from your Week 3 submission (before Week 4 refactoring)
+git checkout week-03-submission
 git checkout -b week-05-ai-test
 ```
 
-**Important:** Keep this separate from your Week 4 work!
+**Verify:** Open `ReportsController.cs` - the `GenerateProjectSummaryReport` method should still be 100+ lines (messy). If it's already refactored, you're on the wrong branch.
+
+**Note:** This keeps your Week 4 work safe while giving AI the same starting point you had.
 
 #### 3. AI-Assisted Refactoring (20 min)
 
@@ -57,7 +65,12 @@ according to Clean Code principles. The method should:
 
 Please provide the refactored code with extracted helper methods.
 ```
-**Continue to prompt for the rest of the week 4 tasks**
+
+**Prompts I used:**
+1. ___________________
+2. ___________________
+3. ___________________
+
 #### 4. Test AI-Generated Code (5 min)
 
 ```bash
@@ -74,70 +87,75 @@ dotnet run --project TaskFlowAPI
 - Verify new endpoints in Swagger: `PUT /api/tasks/{id}` and `DELETE /api/tasks/{id}`
 - Note: New endpoints will return 500 errors (NotImplementedException) - this is expected
 
-#### 5. Document Your Comparison (11 min)
+**Test Results:**
+- Did it compile? ___________________
+- Did it run correctly? ___________________
+- Any errors or warnings? ___________________
 
-Create `docs/week-05-ai-comparison.md` with your analysis:
+**Final Verdict:**
 
-```markdown
-# Week 5: AI Tools Comparison
+- [ ] Ready to use as-is
 
-## AI Tool Used
-- Tool: [Name]
-- Date: [Date]
+- [ ] Needs minor tweaks: [list changes needed]
 
-## Build and Runtime Results
+- [ ] Completely broken: [explain why]
 
-Did the AI-generated code compile and run correctly?
-- [Your answer - what worked, what didn't]
-
-## Comparison Analysis
+#### 5. Document Your Comparison Analysis (11 min)
 
 Compare your Week 4 manual refactoring to the AI-generated version:
 
-### What did AI do better than you?
-- [Your analysis]
+**What did AI do better than you?**
+___________________
 
-### What did AI do worse than you?
-- [Your analysis]
+**What did AI do worse than you?**
+___________________
 
-### What surprised you most about the AI's approach?
-- [Your analysis]
+**What surprised you most about the AI's approach?**
+___________________
 
-### Specific Examples
+**Specific Examples - Give at least one concrete example comparing your code to AI's:**
 
-Give at least one concrete example comparing your code to AI's:
-- Method extraction decisions: [Compare a specific extraction]
-- Naming quality: [Compare specific names]
-- Code organization: [Compare structure]
+*Method extraction decisions:*
+___________________
 
-## Trust and Verification
+*Naming quality:*
+___________________
 
-### Would you trust this code in production?
-- [Yes/No/Partially] - Why: ___
+*Code organization:*
+___________________
 
-### What checks did you perform before deciding?
-1. [Check 1]
-2. [Check 2]
-3. [Check 3]
+### Trust and Verification
 
-### Agent Quality
+**Would you trust this code in production?**
+- [ ] Yes
+- [ ] No
+- [ ] Partially
 
-Did the AI agent:
-- Provide clear explanations? [Yes/No] - Notes: ___
-- Miss any obvious issues? [List them or "None"]
-- Hallucinate non-existent problems? [List them or "None"]
+**Why?** ___________________
 
-### Key Takeaway
+**What checks did you perform before deciding?**
+1. ___________________
+2. ___________________
+3. ___________________
 
-What's the most important lesson about using AI for code generation?
-- [Your reflection - how does this relate to professional responsibility from Week 1?]
-```
+### Agent Quality Assessment
+
+**Did the AI agent:**
+- Provide clear explanations? [ ] Yes [ ] No - Notes: ___________________
+- Miss any obvious issues? ___________________
+- Hallucinate non-existent problems? ___________________
+
+**Key Takeaway:**
+
+What's the most important lesson about using AI for code generation, and how does this relate to professional responsibility from Week 1?
+
+___________________
 
 ---
 
 ## Part 2: AI Ethics Journal (20 minutes)
 
-Reflect on three professional scenarios involving AI use. Add these to the end of your `docs/week-05-ai-comparison.md` file.
+Reflect on these three professional scenarios involving AI use.
 
 ### Scenario 1: Disclosure and Responsibility (~7 min)
 
@@ -148,7 +166,8 @@ You used GitHub Copilot to generate a `CalculateCompletionPercentage` method for
 Should you disclose to your team that AI wrote this code? If the code has a bug discovered 6 months later (e.g., division by zero when no tasks exist), who is responsible? Does your answer change if this is partner code where the client is paying $200/hour for your expertise?
 
 **Your Position:**
-[Write your reflection here]
+
+___________________
 
 ---
 
@@ -166,7 +185,15 @@ You ask AI: "Why am I getting this error?" AI immediately shows you the fix: cha
 What's the difference between "AI helping you learn" vs. "AI doing your homework"? Where is YOUR personal line for using AI in this course?
 
 **Your Reflection:**
-[Write your answer here - include: what you WILL use AI for, what you WON'T use AI for, and when you'll disclose AI usage]
+
+*I WILL use AI for:*
+___________________
+
+*I will NOT use AI for:*
+___________________
+
+*I will disclose AI usage when:*
+___________________
 
 ---
 
@@ -179,7 +206,8 @@ GitHub Copilot was trained on millions of public GitHub repositories, including 
 Is AI-generated code "original"? Should you use AI in partner codebases? What legal, reputation, and quality risks exist?
 
 **Your Answer:**
-[Write your reflection here]
+
+___________________
 
 ---
 
@@ -187,37 +215,44 @@ Is AI-generated code "original"? Should you use AI in partner codebases? What le
 
 Based on these scenarios and your practical experience this week:
 
-```markdown
-## My AI Use Principles
-
 **1. Disclosure:**
-I will disclose AI usage when ___
+I will disclose AI usage when ___________________
 
 **2. Verification:**
-I will always verify AI code by ___
+I will always verify AI code by ___________________
 
 **3. Learning:**
-I will use AI to enhance (not replace) learning by ___
+I will use AI to enhance (not replace) learning by ___________________
 
 **4. Professional Integrity:**
-In partner projects, I will ___
+In partner projects, I will ___________________
 
 **5. Quality Manifesto Alignment:**
-The ITT Quality Manifesto value that most applies to responsible AI use is ___ because ___
+The ITT Quality Manifesto value that most applies to responsible AI use is ___________________ because ___________________
 
 ---
 
-**Signature:** [Your name], Week 5, [Date]
-```
+**Signature:** _________________, Week 5, _________________
 
 ---
 
-## Submission
+## Submission Instructions
 
-Once you've completed both parts:
-1. Save your `docs/week-05-ai-comparison.md` file
-2. Commit it to your `week-05-submission` branch (NOT the `week-05-ai-test` branch)
-3. Continue with the standard Week 5 submission process
+**Once you've completed this assignment:**
+
+1. Switch back to your submission branch:
+   ```bash
+   git checkout week-05-submission
+   ```
+
+2. Copy this completed assignment file to your submission branch:
+   ```bash
+   git checkout week-05-ai-test -- Course-Materials/Examples/Week-05-AI-Assignment.md
+   git add Course-Materials/Examples/Week-05-AI-Assignment.md
+   git commit -m "feat: Complete Week 5 AI assignment"
+   ```
+
+3. Continue with the remaining steps in the Week 5 module (Journal section, etc.).
 
 ---
 
