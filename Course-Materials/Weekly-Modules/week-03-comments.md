@@ -6,21 +6,21 @@ This week, we are focusing on the importance of comments in code, and how they c
 
 - Audit existing comments and documentation for clarity and necessity.
 - Replace redundant comments with expressive names introduced in Week 2.
-- Document “why” with comments only when the code cannot express intent.
+- Document "why" with comments only when the code cannot express intent.
 
 ## 2. Reading & Resources (35 min)
 
 - **Clean Code – Chapter 4: Comments (pp. 59-76)**.
-  - Focus on “explain yourself in code,” good vs. bad comments, and warning comments.
+  - Focus on "explain yourself in code," good vs. bad comments, and warning comments.
 - **In Time Tec Quality Manifesto – Documentation sections**.
   - Revisit expectations for professional communication.
 
-## 3. This Week’s Work
+## 3. This Week's Work
 
 - Review `TasksController`, `ITaskService`, and `TaskService` for lingering comments and XML docs.
 - Delete comments that repeat what the code now communicates; rewrite ones that capture intent or trade-offs.
-- Add/upsert doc comments only where the reader cannot deduce intent (e.g., public API contracts, exceptional behavior).
-- **ONGOING** Throughout the `TaskFlowAPI` files there are MANY comments describing the files and code. Each week you will encounter more of these files and comments. Starting today you will DELETE these comments when you have read them and understand the function of the code (the 'what') You may leave any comments necessary for explaining the 'why'.
+- Add/update doc comments only where the reader cannot deduce intent (e.g., public API contracts, exceptional behavior).
+- **ONGOING**: Throughout the `TaskFlowAPI` files there are MANY comments describing the files and code. Each week you will encounter more of these files and comments. Starting today you will DELETE these comments when you have read them and understand the function of the code (the 'what'). You may leave any comments necessary for explaining the 'why'.
 
 ## 4. Files to Modify
 
@@ -32,10 +32,10 @@ This week, we are focusing on the importance of comments in code, and how they c
 
 ## 5. Step-by-Step Instructions
 
-1. Branch `week-03/<your-name>`.
+1. Create branch `week-03-submission`.
 2. Skim the targeted files and list every comment/XML doc.
 3. For each comment decide: delete, reword to communicate intent, or move content into code (rename method, extract variable, etc.).
-4. Add “why” comments where side effects, performance workarounds, or partner-facing constraints are not obvious.
+4. Add "why" comments where side effects, performance workarounds, or partner-facing constraints are not obvious.
 5. Run `dotnet build TaskFlowAPI.sln` to ensure no removed XML docs were required for compiler directives.
 6. Update `README.md` (optional) with a short note on documentation principles adopted this week.
 
@@ -45,33 +45,36 @@ This week, we are focusing on the importance of comments in code, and how they c
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
 ```
-- Optional: run `dotnet format --verify-no-changes` to ensure no whitespace regressions after deletions.
+
+Optional: Run `dotnet format --verify-no-changes` to ensure no whitespace regressions after deletions.
 
 ## 7. Success Criteria
 
 - Every remaining comment explains intent, warns of side effects, or references an external constraint.
-- No `TODOs` or redundant “what the code does” comments linger in the targeted files.
-- Build/tests succeed with no new warnings.
+- No completed `TODOs` or redundant "what the code does" comments linger in the targeted files.
+- Build and tests succeed with no new warnings.
 
 ## 8. Submission Process
 
 > **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
 
-1.  Create a new branch for your weekly work (e.g., `git checkout -b week-03-submission`).
-2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 3 work"`).
-3.  Push the branch to your forked repository on GitHub.
-4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
-5.  Review, approve, and merge your own Pull Request.
+1. Create a new branch for your weekly work (e.g., `git checkout -b week-03-submission`).
+2. Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 3 work"`).
+3. Push the branch to your forked repository on GitHub.
+4. On GitHub, create a Pull Request from your new branch to your `main` branch.
+5. Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 
 (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
 ### Journal:
+
 - *Comment Debt: Which comment deletions felt risky, and how did you mitigate the loss of context?*
 - *Documentation Mindset: Capture one scenario where written documentation (`README.md`, journal, ticket) communicates intent better than inline comments.*
 
 ### Discussion Prep:
+
 - *Share an example where you transformed a noisy comment into expressive code.*
 - *When are warning comments acceptable in production code?*
 - *How will you keep documentation updated as the `TaskFlowAPI` changes?*
@@ -79,17 +82,18 @@ dotnet test TaskFlowAPI.sln
 
 ## 10. Time Estimate
 
-- 35 min – Reading & comment inventory.
-- 25 min – Code/document updates.
-- 15 min – Testing + PR/issue.
-**Total:** ~75 minutes.
+- 35 min – Reading.
+- 25 min – Code and document updates.
+- 20 min – Journal and discussion prep.
+- 15 min – Test, create PR, and merge.
+
+**Total:** ~1 hour 35 minutes.
 
 ## 11. Additional Resources
 
----
-*** Comment Examples ***
+### Comment Examples
 
-### BEFORE (Delete These):
+#### BEFORE (Delete These):
 
 ```csharp
 // This method adds two numbers together ❌ Obvious from code
@@ -109,7 +113,7 @@ foreach (var task in tasks)
 var user = GetUser(userId);
 ```
 
-### AFTER (Keep These):
+#### AFTER (Keep These):
 
 ```csharp
 // Fallback to 0 when no user preference exists ✓ Explains why
@@ -131,21 +135,20 @@ const int BatchSize = 100;
 var dateString = response.ToString();
 ```
 
-### When to Keep Comments:
+#### When to Keep Comments:
 
-1. **Legal/Copyright Headers**: Required by organization
-2. **Public API Documentation**: XML docs for consumers
-3. **Warning Comments**: Alert about consequences
-4. **TODO Comments**: Track future work with context
-5. **Explanation of Intent**: When code alone cannot express "why"
-6. **Workarounds**: Temporary fixes with removal plan
+1. **Legal/Copyright Headers**: Required by organization.
+2. **Public API Documentation**: XML docs for consumers.
+3. **Warning Comments**: Alert about consequences.
+4. **TODO Comments**: Track future work with context.
+5. **Explanation of Intent**: When code alone cannot express "why."
+6. **Workarounds**: Temporary fixes with removal plan.
 
-### When to Delete Comments:
+#### When to Delete Comments:
 
-1. **Obvious "What"**: Comment repeats what code does
-2. **Noise Words**: "Get", "Set", "Process" without value
-3. **Commented-Out Code**: Use version control instead
-4. **Outdated Comments**: No longer match the code
-5. **Redundant Headers**: "Constructor", "Properties" sections
-6. **Journal Comments**: Change history (use git log)
----
+1. **Obvious "What"**: Comment repeats what code does.
+2. **Noise Words**: "Get", "Set", "Process" without value.
+3. **Commented-Out Code**: Use version control instead.
+4. **Outdated Comments**: No longer match the code.
+5. **Redundant Headers**: "Constructor", "Properties" sections.
+6. **Journal Comments**: Change history (use git log).

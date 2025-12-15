@@ -89,7 +89,8 @@ dotnet test TaskFlowAPI.sln
 - 55 min – Reading.
 - 10 min – Pattern review + design.
 - 40 min – Implement factory + service/test updates.
-- 15 min – Build/test + PR/issue.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~120 minutes.
 
 ## 11. Why Factory Pattern?

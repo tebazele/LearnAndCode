@@ -155,7 +155,8 @@ dotnet test TaskFlowAPI.sln --filter TaskRepositoryContractTests
 - **20 min – Stage 3: Reflection (NEW)**
   - 10 min: Red flags comparison
   - 10 min: Reflection questions
-- 10 min – Final PR/issue.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 
 **Total:** ~2 hours 30 minutes (increased from 2h, but FAR better retention and understanding)
 

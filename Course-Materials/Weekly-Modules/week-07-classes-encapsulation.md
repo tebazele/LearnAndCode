@@ -204,14 +204,15 @@ dotnet test TaskFlowAPI.sln
 ## 10. Time Estimate
 
 **Phase 1 (Core - REQUIRED):**
-- 40 min – Reading Clean Code chapter.
+- 40 min – Reading.
 - 10 min – Review Encapsulation Decision Framework (NEW)
 - 15 min – Choose and implement encapsulation approach (init vs private field)
 - 20 min – Add constructor, factory, Complete() method
 - 15 min – EF Core parameterless constructor + understanding why
 - 20 min – Update seed data and fix compilation errors
 - 10 min – Test and verify database updates
-- 15 min – Journal and discussion prep.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Phase 1 Total:** ~2 hours 25 minutes (more realistic for juniors)
 
 **Phase 2 (Optional Extension):**

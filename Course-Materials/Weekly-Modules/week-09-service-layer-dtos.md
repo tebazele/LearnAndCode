@@ -204,8 +204,8 @@ Discussion Prep:
 - 20 min – Step 2: Implement Get with checkpoint
 - 25 min – Step 3: Implement Add with checkpoint
 - 10 min – Step 4: Update mapping helpers
-- 10 min – Build/test + manual verification
-- 20 min – Journal + discussion.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~3 hours (more realistic for juniors, includes reflection time).
 
 ---

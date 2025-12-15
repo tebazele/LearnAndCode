@@ -85,7 +85,8 @@ Discussion Prep:
 ## 10. Time Estimate
 - 80 min – Reading + rule design.
 - 25 min – Implement validators, exceptions, middleware.
-- 15 min – Manual testing + PR/issue.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~120 minutes.
 
 ## 11. Additional Resources

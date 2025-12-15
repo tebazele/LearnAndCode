@@ -206,7 +206,8 @@ dotnet test TaskFlowAPI.sln
 - 70 min – Reading
 - 10 min – Identify responsibilities + plan.
 - 45 min – Extract classes + DI updates.
-- 15 min – Test + PR/issue.
+- 20 min - Journal + discussion prep.
+- 15 min – Test => PR => Review => Merge.
 **Total:** ~140 minutes.
 
 ## 11. SRP Smell Detector Framework (NEW)
