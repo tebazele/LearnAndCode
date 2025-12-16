@@ -36,8 +36,9 @@ This week, we are focusing on the importance of meaningful names in code, and ho
 2. Refactor `ITaskService` interface FIRST (note compilation errors - this is learning!).
 3. Refactor `TaskService` implementation to match interface.
 4. Refactor `TasksController` to use new names.
-5. Update XML comments and `nameof` references to match new names.
-6. Run `dotnet build TaskFlowAPI.sln` to catch any missed references.
+5. Update XML comments and nameof references to match new names.**Pro Tip:** Do not manually backspace and retype variable names\! Use the **Rename Symbol** feature. In Codespaces, simply right-click the name and select **Rename Symbol** (or press F2). This ensures all references, comments, and nameof calls are updated safely in one click.  
+6. Run dotnet build TaskFlowAPI.sln to catch any missed references.  
+
 7. Stage your changes and inspect diff for any missed renames.
 
 ## 6. How to Test

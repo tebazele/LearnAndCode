@@ -93,8 +93,8 @@ dotnet run --project TaskFlowAPI
 
 - *Function Size: Describe the most significant function you extracted. Why did you choose to separate it? What naming strategy did you use to make its purpose clear?*
 - *Readability: How did applying the "Stepdown Rule" change the way you read and understand the `GenerateProjectSummaryReport` function?*
-- *Testability: How might these smaller functions be easier to unit test than the original, large function?*
 - *Abstraction Levels: Did you find any places where you mixed high-level and low-level operations in the same method? How did you resolve this?*
+- *Testability (Critical Thinking):* *Now that you've extracted logic like CalculatePercentage into private methods inside the Controller, how would you write a unit test for JUST that calculation? Is it easier or harder than testing the original function?* **Hint:** If you find it hard (or impossible) to test a private method in a Controller, what does that tell you about WHERE that logic belongs? (We will solve this architectural puzzle in Week 9).
 
 ### Discussion Prep:
 
