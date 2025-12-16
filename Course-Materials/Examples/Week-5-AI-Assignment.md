@@ -144,6 +144,7 @@ ___________________
 - Provide clear explanations? [ ] Yes [ ] No - Notes: ___________________
 - Miss any obvious issues? ___________________
 - Hallucinate non-existent problems? ___________________
+- Did the AI try to use a library (like AutoMapper or a different JSON serializer) that isn't installed in our project? ___________________
 
 **Key Takeaway:**
 
