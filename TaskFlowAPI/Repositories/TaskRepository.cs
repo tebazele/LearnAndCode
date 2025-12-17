@@ -21,6 +21,11 @@ namespace TaskFlowAPI.Repositories;
 /// </summary>
 public class TaskRepository : ITaskRepository
 {
+    // TODO Week 14 (ISP):
+    // Update this class to also implement ITaskReader and ITaskWriter.
+    // Keep ITaskRepository for backwards compatibility during the migration.
+
+
     // A private, readonly field to hold the database context.
     // The DbContext is the primary gateway for interacting with the database.
     private readonly TaskFlowDbContext _dbContext;

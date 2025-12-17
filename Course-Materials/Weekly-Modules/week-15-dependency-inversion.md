@@ -10,43 +10,43 @@ This week, we are focusing on the Dependency Inversion Principle (DIP) and how i
 
 ## 2. Reading & Resources (45 min)
 
-- **[Dependency Inversion Principle - Wikipedia](https://en.wikipedia.org/wiki/Dependency_inversion_principle)** - Original definition and comprehensive explanation of high-level and low-level module relationships.
-- **[DIP in Practice - Principles.dev](https://principles.dev/p/dependency-inversion-principle/)** - Practical implementation guide with detailed architectural examples.
-- **[Understanding DIP - Dev.to](https://dev.to/tamerlang/understanding-solid-principles-dependency-inversion-1b0f)** - Clear breakdown of concepts with modern implementation examples.
-- **[DIP Implementation - Stackify](https://stackify.com/dependency-inversion-principle/)** - Practical applications and best practices for software design.
-- Optional: **[DIP Design Patterns - OODesign](https://www.oodesign.com/dependency-inversion-principle)** - Advanced patterns and implementation strategies with code examples.
+- **[Dependency Inversion Principle - Wikipedia](https://en.wikipedia.org/wiki/Dependency_inversion_principle)** (10 min) - Original definition and comprehensive explanation of high-level and low-level module relationships.
+- **[DIP in Practice - Principles.dev](https://principles.dev/p/dependency-inversion-principle/)** (10 min) - Practical implementation guide with detailed architectural examples.
+- **[Understanding DIP - Dev.to](https://dev.to/tamerlang/understanding-solid-principles-dependency-inversion-1b0f)** (10 min) - Clear breakdown of concepts with modern implementation examples.
+- **[DIP Implementation - Stackify](https://stackify.com/dependency-inversion-principle/)** (10 min) - Practical applications and best practices for software design.
+- Optional: **[DIP Design Patterns - OODesign](https://www.oodesign.com/dependency-inversion-principle)** (5 min) - Advanced patterns and implementation strategies with code examples.
 
-## 3. This Week’s Work
+## 3. This Week's Work
 
 - Create `ISystemClock` abstraction (with production `UtcSystemClock`).
 - Inject clock into services needing timestamps (e.g., `TaskBusinessRules`, `TaskService`).
 - Audit constructors and replace any direct concrete dependencies with interfaces.
 - Update `Program.cs` DI registrations accordingly.
 
-Note (optional):
-
-- If you prefer all cross-cutting collaborators to be interface-backed, consider adding a small task to create `ITaskBusinessRules` (see Week 11). Creating `ITaskBusinessRules` lets business-rule logic be injected via an interface (like other infra abstractions) and simplifies mocking in tests. Files to modify would be `TaskFlowAPI/Services/Tasks/Rules/ITaskBusinessRules.cs` and making `TaskBusinessRules` implement it; update `Program.cs` to register the interface.
-
 ## 4. Files to Modify
 
-- New: `TaskFlowAPI/Infrastructure/Time/ISystemClock.cs`, `UtcSystemClock.cs`
+- New: `TaskFlowAPI/Infrastructure/Time/ISystemClock.cs`
+- New: `TaskFlowAPI/Infrastructure/Time/UtcSystemClock.cs`
+- New: `TaskFlowAPI.Tests/Fakes/FakeSystemClock.cs`
 - `TaskFlowAPI/Services/Tasks/TaskService.cs`
 - `TaskFlowAPI/Services/Tasks/Rules/TaskBusinessRules.cs`
 - `TaskFlowAPI/Program.cs`
-- Update tests to use fake clock (`TaskFlowAPI.Tests` as needed)
-- This file (`Course-Materials/Weekly-Modules/week-15-dependency-inversion.md`) – append your journal and discussion prompt responses.
+- Update tests as needed (`TaskFlowAPI.Tests`).
+- This file (`Course-Materials/Weekly-Modules/week-15-dependency-inversion.md`) — append your journal and discussion prompt responses.
 - `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 
-1. Branch `week-15/<your-name>`.
-2. Create `ISystemClock` with `DateTime UtcNow { get; }`.
-3. Implement `UtcSystemClock : ISystemClock` returning `DateTime.UtcNow`.
-4. Inject `ISystemClock` where `DateTime.UtcNow` is currently used (entity factory, business rules, service logging timestamps).
-5. Update DI: `builder.Services.AddSingleton<ISystemClock, UtcSystemClock>();`
-6. In tests, create fake clock for deterministic behavior.
-7. Audit constructors for any other concrete types (e.g., `TaskRepository` uses `TaskFlowDbContext`—acceptable). Replace direct instantiations with DI where needed.
-8. Build/tests.
+1. Create branch `week-15-submission`.
+2. Create `ISystemClock` with `DateTime UtcNow { get; }` property (see Section 11 for template).
+3. Implement `UtcSystemClock : ISystemClock` returning `DateTime.UtcNow` (see Section 11 for template).
+4. Create `FakeSystemClock` for tests with `Advance()` and `SetTime()` methods (see Section 11 for template).
+5. Inject `ISystemClock` where `DateTime.UtcNow` is currently used (entity factory, business rules, service logging timestamps).
+6. Update DI in `Program.cs`: `builder.Services.AddSingleton<ISystemClock, UtcSystemClock>();`.
+7. In tests, create fake clock for deterministic behavior.
+8. Audit constructors for any other concrete types (e.g., `TaskRepository` uses `TaskFlowDbContext`—acceptable as infrastructure). Replace direct instantiations with DI where needed.
+9. Run `dotnet build TaskFlowAPI.sln` to verify no compilation errors.
+10. Run `dotnet test TaskFlowAPI.sln` to verify tests pass with fake clock.
 
 ## 6. How to Test
 
@@ -54,55 +54,66 @@ Note (optional):
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
 ```
-- Ensure tests use fake clock to verify behaviors that depend on time.
+
+Manual verification (optional):
+- Create a task via Swagger and verify `CreatedAt` timestamp is set correctly.
+- Tests should use fake clock to verify time-dependent behaviors deterministically.
 
 ## 7. Success Criteria
 
 - No direct `DateTime.UtcNow` usages in business logic (all go through `ISystemClock`).
-- Services depend only on interfaces.
+- Services depend only on interfaces for infrastructure concerns.
 - Tests prove ability to swap clock implementation.
-- Build/tests succeed.
+- `FakeSystemClock` created with `Advance()` method for testing time progression.
+- Build and tests succeed with no warnings.
+- Week 15 checkbox ticked in `WEEKLY_PROGRESS.md`.
 
 ## 8. Submission Process
 
-1.  Create a new branch for your weekly work (e.g., `git checkout -b week-15-submission`).
-2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 15 work"`).
-3.  Push the branch to your forked repository on GitHub.
-4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
-5.  Review, approve, and merge your own Pull Request.
+> **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
+
+1. Create a new branch for your weekly work (e.g., `git checkout -b week-15-submission`).
+2. Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 15 work"`).
+3. Push the branch to your forked repository on GitHub.
+4. On GitHub, create a Pull Request from your new branch to your `main` branch.
+5. Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 
 (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
 ### Journal:
-- *Abstraction Rationale:* Describe one concrete dependency you inverted and the runtime risk it mitigates.
-- *Testing Impact:* How did fake or stub clocks/caches simplify tests this week?
+
+- *Abstraction Rationale: Describe one concrete dependency you inverted this week and the runtime risk it mitigates.*
+- *Testing Impact: How did the fake clock simplify your tests? Give a specific example of a test that would have been flaky without it.*
+- *Constructor Audit: What other concrete dependencies did you find in your constructor audit? Did you invert them, and if not, why?*
 
 ### Discussion Prep:
-- *What other infrastructure components might need abstractions (caching, email, etc.)?*
-- *How does DIP reduce coupling to external time or frameworks?*
-- *Did any parts remain concrete by choice? Explain why.*
-- *How will you ensure new abstractions don’t become leaky or over-engineered?*
+
+- *What other infrastructure components might need abstractions (caching, email, file system)?*
+- *How does DIP reduce coupling to external frameworks like `DateTime`?*
+- *Did any dependencies remain concrete by choice? Explain your reasoning.*
+- *Share an example where inverting a dependency made a test significantly easier to write.*
 
 ## 10. Time Estimate
 
-- 60 min – Reading.
-- 10 min – Identify concrete dependencies.
-- 35 min – Implement clock abstraction + inject.
-- 20 min - Journal + discussion prep.
-- 15 min – Test => PR => Review => Merge.
-**Total:** ~120 minutes.
+- 45 min — Reading.
+- 10 min — Identify concrete dependencies.
+- 35 min — Implement clock abstraction and inject.
+- 20 min — Journal and discussion prep.
+- 15 min — Test, create PR, and merge.
+
+**Total:** ~2 hours 5 minutes.
 
 ## 11. Why Abstract System Time?
 
-### Problem with `DateTime.UtcNow`:
+### Problem with `DateTime.UtcNow`
 
 **Hard to Test:**
-- Cannot control time in tests
-- Tests break if time-sensitive logic fails
-- Cannot test "created 5 minutes ago" scenarios
-- Every test run produces different timestamps
+- Cannot control time in tests.
+- Tests break if time-sensitive logic fails.
+- Cannot test "created 5 minutes ago" scenarios.
+- Every test run produces different timestamps.
 
 **Example of the problem:**
 
@@ -137,7 +148,7 @@ public async Task CreateTask_SetsCreatedAt()
 }
 ```
 
-### Solution: Invert the dependency
+### Solution: Invert the Dependency
 
 **AFTER (Abstraction - Easy to Test):**
 
@@ -179,12 +190,12 @@ public async Task CreateTask_SetsCreatedAt()
 }
 ```
 
-### Benefits:
+### Benefits
 
-1. **Deterministic tests** - Always returns same time
-2. **Test time-based logic** - Can advance time in tests
-3. **No race conditions** - Time is controlled
-4. **Test edge cases** - Easily test past/future scenarios
+1. **Deterministic tests** - Always returns same time.
+2. **Test time-based logic** - Can advance time in tests.
+3. **No race conditions** - Time is controlled.
+4. **Test edge cases** - Easily test past/future scenarios.
 
 **Advanced testing example:**
 
@@ -303,14 +314,14 @@ public class FakeSystemClock : ISystemClock
 }
 ```
 
-### DI Registration (Program.cs):
+### DI Registration (Program.cs)
 
 ```csharp
 // Register clock as singleton (same time for entire application lifetime per instance)
 builder.Services.AddSingleton<ISystemClock, UtcSystemClock>();
 ```
 
-### Usage in Services:
+### Usage in Services
 
 ```csharp
 public class TaskBusinessRules
@@ -332,7 +343,7 @@ public class TaskBusinessRules
 }
 ```
 
-### Usage in Tests:
+### Usage in Tests
 
 ```csharp
 [Fact]
@@ -356,4 +367,17 @@ public void IsOverdue_WhenDueDateInPast_ReturnsTrue()
 
 ## 13. Additional Resources
 
-- **[Dependency Inversion Example](../Examples/DependencyInversion.ts)**
+### Examples
+
+- **[Dependency Inversion Example](../Examples/DependencyInversion.ts)** - Review for additional patterns.
+
+### External Resources
+
+- **[Martin Fowler on Dependency Injection](https://martinfowler.com/articles/injection.html)** - Classic article on DI patterns.
+- **[C# Dependency Injection Best Practices](https://docs.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines)** - Microsoft's official guidance.
+- **[TimeProvider in .NET 8](https://learn.microsoft.com/en-us/dotnet/api/system.timeprovider)** - Built-in abstraction (note: we're building our own for learning).
+
+### Optional Deep Dives
+
+- **[SOLID Principles in C#](https://www.pluralsight.com/courses/csharp-solid-principles)** - Comprehensive SOLID course.
+- **[Clean Architecture by Uncle Bob](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)** - Architectural patterns and DIP.
