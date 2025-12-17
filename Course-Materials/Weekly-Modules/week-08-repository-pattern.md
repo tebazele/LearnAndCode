@@ -7,15 +7,15 @@ This week, we will focus on the principles of organizing systems, emphasizing ho
 - Implement repository methods using EF Core best practices.
 - Apply async patterns (`await`, `CancellationToken`) consistently.
 - Understand how repositories isolate data access from services.
-- Understand the principles systems and system organization for modularity and maintainability.
+- Understand the principles of systems and system organization for modularity and maintainability.
 - Refactor your project's system architecture to improve modularity and maintainability.
 
 ## 2. Reading & Resources (45 min)
 
-- **Clean Code Chapter 11: Systems (pp. 155-174)** – Separate construction from use; keep boundaries clean.
+- **Clean Code Chapter 11: Systems (pp. 155-174)** — Separate construction from use; keep boundaries clean.
 - **[System Design in Software Development](https://medium.com/the-andela-way/system-design-in-software-development-f360ce6fcbb9)**
 
-## 3. This Week’s Work
+## 3. This Week's Work
 
 - Implement all `TODOs` in `TaskRepository`.
 - Use `AsNoTracking` for read operations and include `Project` navigation.
@@ -24,56 +24,51 @@ This week, we will focus on the principles of organizing systems, emphasizing ho
 ## 4. Files to Modify
 
 - `TaskFlowAPI/Repositories/TaskRepository.cs`
-- `TaskFlowAPI/Repositories/Interfaces/ITaskRepository.cs` (doc comments if needed)
+- `TaskFlowAPI/Repositories/Interfaces/ITaskRepository.cs` (doc comments if needed).
 - Optional: `TaskFlowDbContext` if you need helper queries (keep minimal).
-- This file (`Course-Materials/Weekly-Modules/week-08-repository-pattern.md`) – append your journal and discussion prompt responses.
+- This file (`Course-Materials/Weekly-Modules/week-08-repository-pattern.md`) — append your journal and discussion prompt responses.
 - `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 
-### Step 0: Study Example Implementation (10 minutes - NEW)
+1. Create branch `week-08-submission`.
 
-**Before implementing NotImplemented methods, study this WORKING example:**
+2. **Study Example Implementation (10 min)**
+   
+   Before implementing NotImplemented methods, study this WORKING example:
+   
+   **Example: GetAllAsync** (fully implemented pattern to learn from)
+   
+   ```csharp
+   public async Task<List<TaskEntity>> GetAllAsync(CancellationToken cancellationToken = default)
+   {
+       return await _dbContext.Tasks      // 1. Start with DbSet
+           .AsNoTracking()                // 2. Read-only optimization
+           .Include(t => t.Project)       // 3. Load navigation property
+           .OrderBy(t => t.Priority)      // 4. Sort by priority
+           .ThenBy(t => t.DueDate)        // 5. Then by due date
+           .ToListAsync(cancellationToken);  // 6. Execute async
+   }
+   ```
+   
+   **Pattern Breakdown:**
+   1. **`_dbContext.Tasks`** - The table (DbSet<TaskEntity>)
+   2. **`AsNoTracking()`** - "I'm only reading, don't track changes" (performance optimization)
+   3. **`Include(t => t.Project)`** - "Load the Project navigation property too" (eager loading)
+   4. **`OrderBy/ThenBy`** - Sort results (business logic: priority first, then due date)
+   5. **`ToListAsync(cancellationToken)`** - Execute query asynchronously and wait for results
+   
+   **Key Concepts Explained:**
+   - **`await`** - "Wait for database to respond, don't block the thread"
+   - **`CancellationToken`** - "User can cancel if operation is slow"
+   - **`AsNoTracking`** - "I won't call SaveChanges() on these entities, so don't track them"
+   
+   **When to use AsNoTracking:**
+   - ✅ Read-only queries (GET operations)
+   - ❌ NOT for Update/Delete (need tracking to detect changes)
 
-**Example: GetAllAsync** (fully implemented pattern to learn from)
-
-```csharp
-public async Task<List<TaskEntity>> GetAllAsync(CancellationToken cancellationToken = default)
-{
-    return await _dbContext.Tasks      // 1. Start with DbSet
-        .AsNoTracking()                // 2. Read-only optimization
-        .Include(t => t.Project)       // 3. Load navigation property
-        .OrderBy(t => t.Priority)      // 4. Sort by priority
-        .ThenBy(t => t.DueDate)        // 5. Then by due date
-        .ToListAsync(cancellationToken);  // 6. Execute async
-}
-```
-
-**Pattern Breakdown:**
-1. **`_dbContext.Tasks`** - The table (DbSet<TaskEntity>)
-2. **`AsNoTracking()`** - "I'm only reading, don't track changes" (performance optimization)
-3. **`Include(t => t.Project)`** - "Load the Project navigation property too" (eager loading)
-4. **`OrderBy/ThenBy`** - Sort results (business logic: priority first, then due date)
-5. **`ToListAsync(cancellationToken)`** - Execute query asynchronously and wait for results
-
-**Key Concepts Explained:**
-- **`await`** - "Wait for database to respond, don't block the thread"
-- **`CancellationToken`** - "User can cancel if operation is slow"
-- **`AsNoTracking`** - "I won't call SaveChanges() on these entities, so don't track them"
-
-**When to use AsNoTracking:**
-- ✅ Read-only queries (GET operations)
-- ❌ NOT for Update/Delete (need tracking to detect changes)
-
----
-
-### Your Implementation Tasks
-
-Now implement the remaining methods using the pattern above:
-
-1. Branch `week-08/<your-name>`.
-
-2. **Task 1: GetByIdAsync** (15 min)  
+3. **Implement GetByIdAsync (15 min)**
+   
    **Pattern:** Similar to GetAllAsync, but use `.FirstOrDefaultAsync(t => t.Id == id)`
    
    **Self-Check After Implementation:**
@@ -93,7 +88,8 @@ Now implement the remaining methods using the pattern above:
    }
    ```
 
-3. **Task 2: CreateAsync** (15 min)  
+4. **Implement CreateAsync (15 min)**
+   
    **Pattern:** `Add` entity, then `SaveChangesAsync`
    
    **Self-Check After Implementation:**
@@ -111,8 +107,10 @@ Now implement the remaining methods using the pattern above:
    }
    ```
 
-4. **Task 3: UpdateAsync** (20 min)  
-   **Pattern:** `Update` entity, then `SaveChangesAsync`  
+5. **Implement UpdateAsync (20 min)**
+   
+   **Pattern:** `Update` entity, then `SaveChangesAsync`
+   
    **Note:** EF Core must be tracking the entity to detect changes
    
    **Self-Check:**
@@ -120,8 +118,10 @@ Now implement the remaining methods using the pattern above:
    - [ ] Entity is tracked (don't use AsNoTracking for updates)?
    - [ ] Used `cancellationToken`?
 
-5. **Task 4: DeleteAsync** (15 min)  
-   **Pattern:** Find entity, `Remove`, then `SaveChangesAsync`  
+6. **Implement DeleteAsync (15 min)**
+   
+   **Pattern:** Find entity, `Remove`, then `SaveChangesAsync`
+   
    **Important:** Silently succeed if entity doesn't exist (idempotent operation)
    
    **Self-Check:**
@@ -129,9 +129,13 @@ Now implement the remaining methods using the pattern above:
    - [ ] Called `SaveChangesAsync()` only if entity found?
    - [ ] Used `cancellationToken`?
 
-6. **Optional:** Add `cancellationToken.ThrowIfCancellationRequested()` at method start for long operations
+7. **Optional:** Add `cancellationToken.ThrowIfCancellationRequested()` at method start for long operations.
 
-7. Run build/tests: `dotnet build && dotnet test`
+8. Run build and tests:
+   ```bash
+   dotnet build TaskFlowAPI.sln
+   dotnet test TaskFlowAPI.sln
+   ```
 
 ## 6. How to Test
 
@@ -139,47 +143,12 @@ Now implement the remaining methods using the pattern above:
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
 ```
-- (Optional) `dotnet ef database update` followed by manual `GET` via Swagger to ensure repository works (will still hit `NotImplementedException` in service until Week 9, that’s expected).
 
-## 7. Success Criteria
+Optional manual testing:
+- Run `dotnet ef database update` followed by manual `GET` via Swagger to ensure repository works.
+- Note: Will still hit `NotImplementedException` in service until Week 9, that's expected.
 
-- No remaining `NotImplementedException` in `TaskRepository`.
-- All methods use `async/await` and respect `CancellationToken`.
-- Query methods include `AsNoTracking` and navigation properties as needed.
-- Build/tests succeed.
-
-## 8. Submission Process
-
-1.  Create a new branch for your weekly work (e.g., `git checkout -b week-08-submission`).
-2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 8 work"`).
-3.  Push the branch to your forked repository on GitHub.
-4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
-5.  Review, approve, and merge your own Pull Request.
-
-## 9. Journal and Discussion Prep
-
-(Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
-
-### Journal:
-- *Query Design:* Capture one LINQ query decision (ordering, includes) and why it matches business expectations.
-- *Cancellation:* Note where you propagated `CancellationToken` and any gaps you spotted for future work.
-
-### Discussion Prep:
-- *What trade-offs did you consider regarding eager vs. lazy loading?*
-- *How does cancelling a request propagate through repository methods?*
-- *Which helper methods or extension methods might simplify repository code later?*
-- *What additional indexes or database constraints might you add once migrations are in play?*
-- *Discuss the relationship between system organization and the Quality Manifesto's emphasis on technical excellence.*
-
-## 10. Time Estimate
-
-- 60 min – Reading + plan queries.
-- 50 min – Implement methods + guard clauses.
-- 20 min - Journal + discussion prep.
-- 15 min – Test => PR => Review => Merge.
-**Total:** ~120 minutes.
-
-## 11. Testing Your Repository Without Running the Full App (NEW)
+### Testing Your Repository Without Running the Full App
 
 **Why test repositories directly?**
 - ✅ Faster than starting full app + Swagger
@@ -187,7 +156,7 @@ dotnet test TaskFlowAPI.sln
 - ✅ Can test edge cases easily (null scenarios, cancellation)
 - ✅ Prepares you for Week 17 (Unit Testing & TDD)
 
-### Option A: Quick In-Memory Test (5 minutes)
+**Option A: Quick In-Memory Test (5 minutes)**
 
 Create `TaskFlowAPI.Tests/Unit/TaskRepositoryTests.cs`:
 
@@ -297,12 +266,11 @@ public class TaskRepositoryTests
 dotnet test --filter TaskRepositoryTests
 ```
 
-**Expected:**  
-All tests PASS ✅ - if any fail, your repository has a bug!
+**Expected:** All tests PASS ✅ - if any fail, your repository has a bug!
 
 ---
 
-### Option B: Manual Verification (If tests seem complex)
+**Option B: Manual Verification (If tests seem complex)**
 
 Run this in a console app or `dotnet script`:
 
@@ -347,7 +315,7 @@ Console.WriteLine("✅ All repository methods work!");
 
 ---
 
-### Why In-Memory Database?
+**Why In-Memory Database?**
 
 **Pros:**
 - ✅ Fast (no disk I/O)
@@ -360,12 +328,60 @@ Console.WriteLine("✅ All repository methods work!");
 
 **For Week 8:** In-memory is perfect for verifying your LINQ queries and async patterns work!
 
----
+## 7. Success Criteria
 
-## 12. Additional Resources
+- No remaining `NotImplementedException` in `TaskRepository`.
+- All methods use `async/await` and respect `CancellationToken`.
+- Query methods include `AsNoTracking` and navigation properties as needed.
+- Build and tests succeed.
+- Week 8 checkbox ticked in `WEEKLY_PROGRESS.md`.
 
-- **Microsoft Docs: Repository Pattern** – Official guidance with EF Core examples.
-- **Fowler: Service & Repository patterns** – Conceptual background (short article).
-- **Refactoring Guru: Repository Pattern** – Alternative explanations and diagrams.
-- **[EF Core In-Memory Testing](https://docs.microsoft.com/en-us/ef/core/testing/testing-with-the-in-memory-database)** - Official guide
-- Optional: skim `Pro .NET Design Patterns` (Repository chapter) for advanced nuances.
+## 8. Submission Process
+
+1. Create a new branch for your weekly work (e.g., `git checkout -b week-08-submission`).
+2. Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 8 work"`).
+3. Push the branch to your forked repository on GitHub.
+4. On GitHub, create a Pull Request from your new branch to your `main` branch.
+5. Review, approve, and merge your own Pull Request.
+
+## 9. Journal and Discussion Prep
+
+(Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
+
+### Journal:
+
+- *Query Design: Capture one LINQ query decision (ordering, includes) and why it matches business expectations.*
+- *Cancellation: Note where you propagated `CancellationToken` and any gaps you spotted for future work.*
+
+### Discussion Prep:
+
+- *What trade-offs did you consider regarding eager vs. lazy loading?*
+- *How does cancelling a request propagate through repository methods?*
+- *Which helper methods or extension methods might simplify repository code later?*
+- *What additional indexes or database constraints might you add once migrations are in play?*
+- *Discuss the relationship between system organization and the Quality Manifesto's emphasis on technical excellence.*
+
+## 10. Time Estimate
+
+- 45 min — Reading and planning queries.
+- 65 min — Implementing methods and guard clauses.
+- 20 min — Journal and discussion prep.
+- 15 min — Test, create PR, and merge.
+
+**Total:** ~2 hours 25 minutes.
+
+## 11. Additional Resources
+
+### Examples
+
+- **[EF Core In-Memory Testing](https://docs.microsoft.com/en-us/ef/core/testing/testing-with-the-in-memory-database)** - Official guide for testing repositories.
+
+### External Resources
+
+- **[Microsoft Docs: Repository Pattern](https://docs.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design)** — Official guidance with EF Core examples.
+- **[Martin Fowler: Repository Pattern](https://martinfowler.com/eaaCatalog/repository.html)** — Conceptual background.
+- **[Refactoring Guru: Repository Pattern](https://refactoring.guru/design-patterns/repository)** — Alternative explanations and diagrams.
+
+### Optional Deep Dives
+
+- **Pro .NET Design Patterns** (Repository chapter) — Advanced nuances for repository implementation.

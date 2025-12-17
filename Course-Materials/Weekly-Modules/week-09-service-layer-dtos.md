@@ -1,47 +1,51 @@
 # Week 9: Service Layer & DTOs
 
+This week, we will focus on implementing business logic in the service layer and understanding the crucial distinction between domain entities and data transfer objects. This module is based on **Clean Code Chapter 6: Objects and Data Structures** and selected sections from **Chapter 11: Systems**.
+
 ## 1. Learning Objectives
+
 - Implement business logic in the service layer using repository abstractions.
 - Map between entities and DTOs with intentional helpers.
 - Handle not-found and validation errors consistently (pre-FluentValidation).
+- Understand when to use objects (entities) versus data structures (DTOs).
 
 ## 2. Reading & Resources (60 min)
-- **Clean Code Chapter 6: Objects and Data Structures (pp. 89-110)** – Balance data exposure with behavior.
-- **Clean Code Chapter 11 (selected sections)** – Separate policy from implementation.
-- **[Data Structures: A Practical Guide](https://www.freecodecamp.org/news/the-top-data-structures-you-should-know-for-your-next-coding-interview-36af0831f5e3/)** – Conceptual grounding.
-- Optional: **Microsoft Docs: DTO pattern** – When and how to use DTOs in ASP.NET Core.
+
+- **Clean Code Chapter 6: Objects and Data Structures (pp. 89-110)** — Balance data exposure with behavior.
+- **Clean Code Chapter 11 (selected sections)** — Separate policy from implementation.
+- **[Data Structures: A Practical Guide](https://www.freecodecamp.org/news/the-top-data-structures-you-should-know-for-your-next-coding-interview-36af0831f5e3/)** — Conceptual grounding.
+- Optional: **Microsoft Docs: DTO pattern** — When and how to use DTOs in ASP.NET Core.
 - Optional: `MapStruct`/`AutoMapper` docs for ideas on extraction (use judiciously to avoid premature abstraction).
 
-## 3. This Week’s Work
-**REVISED: Guided Implementation with Decision Framework**
+## 3. This Week's Work
 
-- **Step 0:** Understand DTO vs Entity distinctions (see Section 11 below) - 15 min
-- Implement `TaskService` methods (`GetAll`, `Get`, `Add`) using repository + mapping helpers
-- Add temporary guard clauses for create/update until Week 10 validation lands
-- Return `TaskDto` results to controllers
-- Use checkpoints to verify understanding after each method
+- Review the DTO vs Entity Decision Framework (see Additional Resources below).
+- Implement `TaskService` methods (`GetAll`, `Get`, `Add`) using repository and mapping helpers.
+- Add temporary guard clauses for create/update until Week 10 validation lands.
+- Return `TaskDto` results to controllers.
+- Use checkpoints to verify understanding after each method.
 
 ## 4. Files to Modify
 
 - `TaskFlowAPI/Services/Tasks/TaskService.cs`
-- `TaskFlowAPI/Services/Interfaces/ITaskService.cs` (ensure async naming after Week 2/3 refactor)
-- Optional: add/update mapping helpers if you extracted them.
-- This file (`Course-Materials/Weekly-Modules/week-09-service-layer-dtos.md`) – append your journal and discussion prompt responses.
+- `TaskFlowAPI/Services/Interfaces/ITaskService.cs` (ensure async naming after Week 2/3 refactor).
+- Optional: Add/update mapping helpers if you extracted them.
+- This file (`Course-Materials/Weekly-Modules/week-09-service-layer-dtos.md`) — append your journal and discussion prompt responses.
 - `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 
-### Step 0: Understand DTO vs Entity (15 minutes - NEW)
+1. Create branch `week-09-submission`.
 
-**Read Section 11 below** before coding - it explains WHEN to use DTO vs Entity
+2. **Study DTO vs Entity Framework (15 min)**
+   
+   Before coding, read the "DTO vs Entity Decision Framework" in Additional Resources (Section 11). This explains WHEN to use DTO vs Entity and why we need both.
+   
+   **Key Question to Answer:** Why does returning `TaskEntity` directly from a controller API cause problems?
 
----
-
-### Step 1: Implement GetAll (20 minutes)
-
-1. Branch `week-09/<your-name>`.
-
-2. **Implement GetAllAsync in TaskService:**
+3. **Implement GetAllAsync (20 min)**
+   
+   Implement in `TaskService`:
    ```csharp
    public async Task<List<TaskDto>> GetAllAsync(CancellationToken cancellationToken = default)
    {
@@ -55,18 +59,16 @@
        return dtos;
    }
    ```
-
-3. **Checkpoint - Ask yourself:**
+   
+   **Checkpoint - Ask yourself:**
    - [ ] Did I call repository's async method?
    - [ ] Did I pass cancellationToken through?
    - [ ] Did I map ALL entities to DTOs?
-   - [ ] Why return DTO instead of entity? (Hint: See Section 11 decision framework)
+   - [ ] Why return DTO instead of entity? (Hint: See Decision Framework)
 
----
-
-### Step 2: Implement Get (Single Task) (20 minutes)
-
-4. **Implement GetAsync in TaskService:**
+4. **Implement GetAsync (20 min)**
+   
+   Implement single task retrieval:
    ```csharp
    public async Task<TaskDto?> GetAsync(int id, CancellationToken cancellationToken = default)
    {
@@ -84,17 +86,15 @@
        return MapToDto(entity);
    }
    ```
-
-5. **Checkpoint - Ask yourself:**
+   
+   **Checkpoint - Ask yourself:**
    - [ ] What happens if id doesn't exist? (Should return null, not throw)
    - [ ] Did I log the warning?
-   - [ ] Why check null HERE instead of in repository? (Hint: Service handles business logic)
+   - [ ] Why check null HERE instead of in repository? (Service handles business logic)
 
----
-
-### Step 3: Implement Add (Create Task) (25 minutes)
-
-6. **Implement AddAsync in TaskService:**
+5. **Implement AddAsync (25 min)**
+   
+   Implement task creation:
    ```csharp
    public async Task<TaskDto> AddAsync(CreateTaskRequest request, CancellationToken cancellationToken = default)
    {
@@ -121,18 +121,16 @@
        return MapToDto(savedEntity);
    }
    ```
-
-7. **Checkpoint - Ask yourself:**
+   
+   **Checkpoint - Ask yourself:**
    - [ ] Why validate here instead of controller? (Service = business logic layer)
    - [ ] Why use `TaskEntity.Create()` from Week 7? (Factory enforces invariants)
    - [ ] What information is in the log? (Id and Title for traceability)
    - [ ] Why return DTO instead of entity? (API boundary - don't expose domain internals)
 
----
-
-### Step 4: Update Mapping Helpers (10 minutes)
-
-8. **Ensure MapToDto helper includes all properties:**
+6. **Update Mapping Helper (10 min)**
+   
+   Ensure `MapToDto` includes all properties:
    ```csharp
    private TaskDto MapToDto(TaskEntity entity)
    {
@@ -151,74 +149,89 @@
        };
    }
    ```
-
-9. **Checkpoint - Ask yourself:**
+   
+   **Checkpoint - Ask yourself:**
    - [ ] Did I handle `Project` navigation property safely? (null check with `?.`)
    - [ ] Are all Entity properties represented in DTO?
-   - [ ] Why is DTO flat (no nested Project object)? (Hint: API simplicity)
+   - [ ] Why is DTO flat (no nested Project object)? (API simplicity)
 
-10. Run build/tests: `dotnet build && dotnet test`
+7. Run build and tests:
+   ```bash
+   dotnet build TaskFlowAPI.sln
+   dotnet test TaskFlowAPI.sln
+   ```
 
 ## 6. How to Test
+
 ```bash
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
 ```
-  - Optional: run API and test `GET /api/tasks` and `POST /api/tasks` via Swagger (use sample payload). Expect validation to be basic; more in Week 10.
+
+Optional manual testing:
+- Run API and test `GET /api/tasks` and `POST /api/tasks` via Swagger (use sample payload).
+- Expect validation to be basic; more comprehensive validation comes in Week 10.
 
 ## 7. Success Criteria
+
 - No remaining `NotImplementedException` in `TaskService`.
 - Controller endpoints return data instead of throwing.
-- Logging statements added for create + not-found scenarios.
-- Build/tests succeed; manual GET returns seeded tasks.
+- Logging statements added for create and not-found scenarios.
+- Build and tests succeed; manual GET returns seeded tasks.
+- Week 9 checkbox ticked in `WEEKLY_PROGRESS.md`.
 
 ## 8. Submission Process
 
-1.  Create a new branch for your weekly work (e.g., `git checkout -b week-09-submission`).
-2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 9 work"`).
-3.  Push the branch to your forked repository on GitHub.
-4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
-5.  Review, approve, and merge your own Pull Request.
+1. Create a new branch for your weekly work (e.g., `git checkout -b week-09-submission`).
+2. Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 9 work"`).
+3. Push the branch to your forked repository on GitHub.
+4. On GitHub, create a Pull Request from your new branch to your `main` branch.
+5. Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 
 (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
-Journal:
-*Mapping Choices:* Note one DTO vs entity mapping decision you made and why it improves clarity.
+### Journal:
 
-*Guard Rails:* Which inline validation or logging checks did you leave in place for now, and what is your plan for Week 10?
+- *Mapping Choices: Note one DTO vs entity mapping decision you made and why it improves clarity.*
+- *Guard Rails: Which inline validation or logging checks did you leave in place for now, and what is your plan for Week 10?*
+- *DTO Decision Framework: After reading the framework in Additional Resources, explain in your own words why we separate TaskEntity from TaskDto.*
 
-Discussion Prep:
-- How does the service shield controllers from repository details?
-- What validation gaps remain before Week 10?
-- How will you extract mapper/validator in Week 11 without breaking consumers?
-- Where might AutoMapper or manual mappers introduce risk in future refactors?
-- What is the relationship between organizing objects and data structures and the Quality Manifesto's emphasis on technical excellence?
+### Discussion Prep:
+
+- *How does the service shield controllers from repository details?*
+- *What validation gaps remain before Week 10?*
+- *How will you extract mapper/validator in Week 11 without breaking consumers?*
+- *Where might AutoMapper or manual mappers introduce risk in future refactors?*
+- *What is the relationship between organizing objects and data structures and the Quality Manifesto's emphasis on technical excellence?*
 
 ## 10. Time Estimate
 
-- 60 min – Reading.
-- **15 min – DTO vs Entity Decision Framework (NEW)**
-- 20 min – Step 1: Implement GetAll with checkpoint
-- 20 min – Step 2: Implement Get with checkpoint
-- 25 min – Step 3: Implement Add with checkpoint
-- 10 min – Step 4: Update mapping helpers
-- 20 min - Journal + discussion prep.
-- 15 min – Test => PR => Review => Merge.
-**Total:** ~3 hours (more realistic for juniors, includes reflection time).
+- 60 min — Reading.
+- 15 min — Study DTO vs Entity Decision Framework.
+- 20 min — Implement GetAllAsync with checkpoint.
+- 20 min — Implement GetAsync with checkpoint.
+- 25 min — Implement AddAsync with checkpoint.
+- 10 min — Update mapping helpers.
+- 20 min — Journal and discussion prep.
+- 15 min — Test, create PR, and merge.
 
----
+**Total:** ~3 hours 5 minutes.
 
-## 11. DTO vs Entity Decision Framework (NEW - Read BEFORE Coding)
+## 11. Additional Resources
 
-**Why do we have BOTH TaskDto AND TaskEntity?**
+### DTO vs Entity Decision Framework
+
+**Read this section BEFORE implementing service methods.**
+
+#### Why do we have BOTH TaskDto AND TaskEntity?
 
 This is one of the most confusing patterns for juniors. Let's clarify:
 
-### The Problem Without DTOs
+**The Problem Without DTOs:**
 
-**If we return entities directly to API:**
+If we return entities directly to API:
 
 ```csharp
 // ❌ BAD: Returning entity from controller
@@ -230,15 +243,15 @@ public async Task<TaskEntity> Get(int id)
 ```
 
 **Problems:**
-1. **Exposes internal structure** - Clients see database columns, navigation properties
-2. **Coupling** - API changes whenever entity changes
-3. **Over-fetching** - Clients get ALL properties even if they don't need them
-4. **Security risk** - Might expose sensitive fields (passwords, internal IDs)
+1. **Exposes internal structure** - Clients see database columns, navigation properties.
+2. **Coupling** - API changes whenever entity changes.
+3. **Over-fetching** - Clients get ALL properties even if they don't need them.
+4. **Security risk** - Might expose sensitive fields (passwords, internal IDs).
 5. **Circular references** - Entity.Project.Tasks.Project... (JSON serialization breaks!)
 
 ---
 
-### The DTO Solution
+**The DTO Solution:**
 
 **DTO = Data Transfer Object**
 
@@ -255,7 +268,7 @@ public async Task<TaskEntity> Get(int id)
 
 ---
 
-### Decision Framework: When to Use Each
+**Decision Framework: When to Use Each**
 
 **Use Entity when:**
 - ✅ Inside service layer (business logic)
@@ -271,7 +284,7 @@ public async Task<TaskEntity> Get(int id)
 
 ---
 
-### Example: Why Separate?
+**Example: Why Separate?**
 
 **Scenario:** API consumers only need task summary (not full details)
 
@@ -311,7 +324,7 @@ public class TaskSummaryDto  // Different shape for list endpoint
 
 ---
 
-### Common Questions
+**Common Questions:**
 
 **Q: Isn't this duplication? Why not just return Entity?**  
 **A:** It's intentional separation, not duplication. Entity is for domain logic, DTO is for API shape. They can diverge over time.
@@ -327,12 +340,12 @@ public class TaskSummaryDto  // Different shape for list endpoint
 
 ---
 
-### Week 9 Checkpoint
+**Week 9 Checkpoint Questions:**
 
-After implementing service methods, answer:
+After implementing service methods, answer these in your journal:
 
 1. **Mapping Direction:**
-   - Entity → DTO: In which method? (Hint: GetAll, Get - reading data)
+   - Entity → DTO: In which methods? (Hint: GetAll, Get - reading data)
    - Request → Entity: In which method? (Hint: Add - creating entity)
 
 2. **Why Flatten Project?**
@@ -344,12 +357,12 @@ After implementing service methods, answer:
    - Week 11 (SRP) will likely extract mapping into separate class
    - Why? (Hint: TaskService has multiple responsibilities: business logic + mapping)
 
-**Deliverable:** Add answers to Section 9 (Journal)
-
 ---
 
-## 12. Additional Resources
-- **[Objects vs Data Structures](https://medium.com/hackernoon/objects-vs-data-structures-e380b962c1d2)**
-- **[Data Structures: A Practical Guide](https://www.freecodecamp.org/news/the-top-data-structures-you-should-know-for-your-next-coding-interview-36af0831f5e3/)**
-- **[Stackoverflow: Whats the difference between objects and data structures?](https://stackoverflow.com/questions/23406307/whats-the-difference-between-objects-and-data-structures)**
-- **[DTO Pattern Explained](https://martinfowler.com/eaaCatalog/dataTransferObject.html)** - Martin Fowler
+### External Resources
+
+- **[Objects vs Data Structures](https://medium.com/hackernoon/objects-vs-data-structures-e380b962c1d2)** — Core concept explanation.
+- **[Data Structures: A Practical Guide](https://www.freecodecamp.org/news/the-top-data-structures-you-should-know-for-your-next-coding-interview-36af0831f5e3/)** — Conceptual foundation.
+- **[DTO Pattern Explained](https://martinfowler.com/eaaCatalog/dataTransferObject.html)** — Martin Fowler's canonical explanation.
+- **[Stack Overflow: Objects vs Data Structures](https://stackoverflow.com/questions/23406307/whats-the-difference-between-objects-and-data-structures)** — Community discussion.
+- **[Microsoft Docs: DTO Pattern in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/tutorials/first-web-api)** — Official guidance.

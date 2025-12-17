@@ -1,65 +1,54 @@
 # Week 11: Single Responsibility Principle (SRP)
 
-This week, we are focusing on the Single Responsibility Principle (SRP) and how it contributes to writing maintainable, extensible, and testable code, aligning with In Time Tec's emphasis on technical excellence. We will also explore the relationship between the SRP and the Quality Manifesto's focus on technical excellence.
+This week, we are focusing on the Single Responsibility Principle (SRP) and how it contributes to writing maintainable, extensible, and testable code, aligning with In Time Tec's emphasis on technical excellence. We will also explore the relationship between the SRP and the Quality Manifesto's focus on technical excellence. This module is based on **Clean Code Chapter 10: Classes**.
 
 ## 1. Learning Objectives
 
 - Identify and eliminate SRP violations within `TaskService`.
 - Extract mapping, validation, and business-rule logic into focused classes.
 - Update dependency injection to wire new components.
+- Understand how SRP improves testability and maintainability.
 
-## 2. Reading & Resources (70 min)
+## 2. Reading & Resources (60 min)
 
-- **Clean Code Chapter 3 (Functions)** – Revisit the “do one thing” mantra.
-- **[Single Responsibility Principle - Wikipedia](https://en.wikipedia.org/wiki/Single-responsibility_principle)** – Original definition and context.
-- **[Single Responsibility in SOLID Design - GeeksforGeeks](https://www.geeksforgeeks.org/single-responsibility-in-solid-design-principle/)** – Practical examples and pitfalls.
-- **[Making the SRP Practical - HackerNoon](https://hackernoon.com/making-the-single-responsibility-principle-practical)** – Strategies for untangling mixed responsibilities.
-- **[Understanding SOLID: SRP - Dev.to](https://dev.to/ggorantala/solid-single-responsibility-principle-with-examples-h0f)** – Additional code samples and anti-patterns.
-- Optional: **[The Single Responsibility Principle Revisited](https://thevaluable.dev/single-responsibility-principle-revisited/)** – Advanced heuristics for complex domains.
+- **Clean Code Chapter 10: Classes (pp. 137-154)** — Single Responsibility Principle, cohesion, and organizing for change (30 min).
+- **[Single Responsibility Principle - Wikipedia](https://en.wikipedia.org/wiki/Single-responsibility_principle)** — Original definition and context (10 min).
+- **[Single Responsibility in SOLID Design - GeeksforGeeks](https://www.geeksforgeeks.org/single-responsibility-in-solid-design-principle/)** — Practical examples and pitfalls (10 min).
+- **[Making the SRP Practical - HackerNoon](https://hackernoon.com/making-the-single-responsibility-principle-practical)** — Strategies for untangling mixed responsibilities (10 min).
 
-## 3. This Week’s Work
+## 3. This Week's Work
 
-**REVISED: Phased Extraction with SRP Smell Detection**
-
-- **Step 0:** Use SRP Smell Detector to identify violations (see Section 11 below) - 15 min
-- **Step 1:** Extract `TaskMapper` first (isolated, no side effects) - 30 min
-- **Step 2:** Extract `TaskBusinessRules` second (depends on entities) - 30 min
-
-Additional (optional) step:
-
-- Add `ITaskBusinessRules` interface
-
-   - Rationale: to keep business-rule dependencies mockable and aligned with full interface-based DI across the codebase, optionally extract an interface `ITaskBusinessRules` and update DI registration. This is a lightweight addition to Week 11 and will make later TDD and mocking (Week 17) simpler.
-   - Files to Modify: create `TaskFlowAPI/Services/Tasks/Rules/ITaskBusinessRules.cs` and update `TaskFlowAPI/Services/Tasks/Rules/TaskBusinessRules.cs` to implement the interface; register in `Program.cs`.
-- **Step 3:** Verify FluentValidation validators work via DI (no extraction needed) - 10 min
-- Update DI registrations and verify no behavior change
+- Review the SRP Smell Detector Framework in Additional Resources to identify violations.
+- Extract `TaskMapper` class for all entity/DTO mapping logic.
+- Extract `TaskBusinessRules` class for domain validation logic.
+- Verify FluentValidation validators work via DI (no extraction needed).
+- Update DI registrations and verify no behavior change.
 
 ## 4. Files to Modify
 
 - `TaskFlowAPI/Services/Tasks/TaskService.cs`
-- `TaskFlowAPI/Services/Tasks/TaskMapper.cs` (create)
-- `TaskFlowAPI/Services/Tasks/Validation/TaskValidator.cs` (create)
-- `TaskFlowAPI/Services/Tasks/Rules/TaskBusinessRules.cs` (create)
-- `TaskFlowAPI/Program.cs` (add registrations)
-- `TaskFlowAPI.Tests` examples if needed for namespace updates
-- This file (`Course-Materials/Weekly-Modules/week-11-single-responsibility.md`) – append your journal and discussion prompt responses.
+- `TaskFlowAPI/Services/Tasks/TaskMapper.cs` (create).
+- `TaskFlowAPI/Services/Tasks/Rules/TaskBusinessRules.cs` (create).
+- Optional: `TaskFlowAPI/Services/Tasks/Rules/ITaskBusinessRules.cs` (create interface for testability).
+- `TaskFlowAPI/Program.cs` (add registrations).
+- This file (`Course-Materials/Weekly-Modules/week-11-single-responsibility.md`) — append your journal and discussion prompt responses.
+- `WEEKLY_PROGRESS.md`
+
 ## 5. Step-by-Step Instructions
 
-### Step 0: SRP Smell Detection (15 minutes - NEW)
+1. Create branch `week-11-submission`.
 
-**Before extracting anything, identify WHAT to extract using Section 11 below**
+2. **Study SRP Smell Detector Framework (15 min)**
+   
+   Before extracting anything, read the "SRP Smell Detector Framework" in Additional Resources (Section 11). This will help you identify WHAT responsibilities to extract and WHY.
+   
+   Optional: Create `docs/week-11-extraction-plan.md` with your analysis using the framework.
 
-1. Branch `week-11/<your-name>`.
-2. **NEW:** Complete SRP Smell Detector checklist (Section 11)
-3. **NEW:** Create `docs/week-11-extraction-plan.md` with predicted impact matrix
-
----
-
-### Step 1: Extract TaskMapper (30 minutes)
-
-**Why first:** No side effects, pure data transformation
-
-4. Create `Services/Tasks/TaskMapper.cs`:
+3. **Extract TaskMapper (30 min)**
+   
+   **Why first:** No side effects, pure data transformation.
+   
+   Create `Services/Tasks/TaskMapper.cs`:
    ```csharp
    namespace TaskFlowAPI.Services.Tasks;
    
@@ -83,8 +72,8 @@ Additional (optional) step:
        }
    }
    ```
-
-5. Update `TaskService` to use mapper:
+   
+   Update `TaskService` to use mapper:
    ```csharp
    private readonly TaskMapper _mapper;
    
@@ -101,21 +90,19 @@ Additional (optional) step:
    // Replace MapToDto calls:
    return _mapper.ToDto(entity);  // Instead of MapToDto(entity)
    ```
+   
+   Remove old mapping methods from `TaskService`.
+   
+   **Checkpoint:**
+   - [ ] TaskService no longer has mapping methods?
+   - [ ] All MapToDto calls use `_mapper`?
+   - [ ] Does service still compile?
 
-6. Remove old mapping methods from TaskService
-
-**Checkpoint:**
-- [ ] TaskService no longer has mapping methods?
-- [ ] All MapToDto calls use _mapper?
-- [ ] Does service still compile?
-
----
-
-### Step 2: Extract TaskBusinessRules (30 minutes)
-
-**Why second:** May depend on entities, but still isolated logic
-
-7. Create `Services/Tasks/Rules/TaskBusinessRules.cs`:
+4. **Extract TaskBusinessRules (30 min)**
+   
+   **Why second:** May depend on entities, but still isolated logic.
+   
+   Create `Services/Tasks/Rules/TaskBusinessRules.cs`:
    ```csharp
    namespace TaskFlowAPI.Services.Tasks.Rules;
    
@@ -134,35 +121,79 @@ Additional (optional) step:
        }
    }
    ```
-
-8. Update `TaskService`:
+   
+   Update `TaskService`:
    ```csharp
    private readonly TaskBusinessRules _businessRules;
    
    // In Complete() method:
    _businessRules.ValidateCanComplete(task);
    ```
+   
+   **Checkpoint:**
+   - [ ] Business rules extracted from service?
+   - [ ] Service calls `_businessRules` methods?
+   - [ ] Does service still compile?
 
----
-
-### Step 3: Update DI Registrations (10 minutes)
-
-9. Register in `Program.cs`:
+5. **Optional: Create ITaskBusinessRules Interface (10 min)**
+   
+   For improved testability, extract an interface:
    ```csharp
-   builder.Services.AddScoped<TaskMapper>();
-   builder.Services.AddScoped<TaskBusinessRules>();
+   namespace TaskFlowAPI.Services.Tasks.Rules;
+   
+   public interface ITaskBusinessRules
+   {
+       void ValidateCanComplete(TaskEntity task);
+       void ValidateCanReopen(TaskEntity task);
+   }
+   ```
+   
+   Update `TaskBusinessRules` to implement the interface:
+   ```csharp
+   public class TaskBusinessRules : ITaskBusinessRules
+   {
+       // Implementation...
+   }
+   ```
+   
+   Update `TaskService` to depend on interface:
+   ```csharp
+   private readonly ITaskBusinessRules _businessRules;
+   
+   public TaskService(
+       ITaskRepository repository,
+       TaskMapper mapper,
+       ITaskBusinessRules businessRules,  // Interface instead of concrete class
+       ILogger<TaskService> logger)
    ```
 
-10. Build and test: `dotnet build && dotnet test`
+6. **Update DI Registrations (10 min)**
+   
+   Register in `Program.cs`:
+   ```csharp
+   builder.Services.AddScoped<TaskMapper>();
+   builder.Services.AddScoped<ITaskBusinessRules, TaskBusinessRules>();
+   // Or without interface:
+   // builder.Services.AddScoped<TaskBusinessRules>();
+   ```
 
----
+7. **Verify No Behavior Change (5 min)**
+   
+   Build and test:
+   ```bash
+   dotnet build TaskFlowAPI.sln
+   dotnet test TaskFlowAPI.sln
+   ```
+   
+   Manual test via Swagger to verify all endpoints work as before.
 
-### Step 4: Verify No Behavior Change (5 minutes)
-
-11. Manual test via Swagger - verify all endpoints work as before
-6. Update DI in `Program.cs` to register mapper, business rules, and FluentValidation validators.
-7. Ensure service uses new collaborators; logging remains inside service.
-8. Build/tests.
+8. **Verify Service Simplification**
+   
+   Check that `TaskService` is now focused on orchestration only:
+   - Ideally ≤150 lines
+   - No mapping logic
+   - No business rule validation logic
+   - Only orchestrates calls to collaborators
 
 ## 6. How to Test
 
@@ -170,53 +201,77 @@ Additional (optional) step:
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
 ```
-- Manual `GET`/`POST` to verify behavior unchanged.
+
+Manual tests via Swagger:
+- **GET /api/tasks** — Verify mapping still works.
+- **POST /api/tasks** — Verify creation and validation still work.
+- **PUT /api/tasks/{id}** — Verify updates work.
+- **Complete task endpoint** — Verify business rules are enforced.
+
+All functionality should work exactly as before. If anything changed, you have a bug in the extraction.
 
 ## 7. Success Criteria
 
 - `TaskService` focused on orchestration only (≤150 lines ideally).
-- Mapper/business rules classes contain clear, single responsibilities.
+- Mapper and business rules classes contain clear, single responsibilities.
 - Dependency injection updated without circular references.
-- Build/tests succeed.
+- Build and tests succeed.
+- Manual tests confirm no behavior changes.
+- Week 11 checkbox ticked in `WEEKLY_PROGRESS.md`.
 
 ## 8. Submission Process
 
-1.  Create a new branch for your weekly work (e.g., `git checkout -b week-11-submission`).
-2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 11 work"`).
-3.  Push the branch to your forked repository on GitHub.
-4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
-5.  Review, approve, and merge your own Pull Request.
+1. Create a new branch for your weekly work (e.g., `git checkout -b week-11-submission`).
+2. Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 11 work"`).
+3. Push the branch to your forked repository on GitHub.
+4. On GitHub, create a Pull Request from your new branch to your `main` branch.
+5. Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 
 (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
 ### Journal:
-- *Responsibility Audit:* Capture the smell or metric that convinced you a new class was warranted.
-- *Dependency Impact:* Note any DI registration changes and how they affect testability.
+
+- *Responsibility Audit: Capture the smell or metric that convinced you a new class was warranted.*
+- *Dependency Impact: Note any DI registration changes and how they affect testability.*
+- *SRP Application: How did applying the SRP Smell Detector Framework help you identify which responsibilities to extract?*
 
 ### Discussion Prep:
+
 - *What metric indicated `TaskService` was doing too much?*
 - *How did extraction change your approach to future unit tests?*
 - *Were there responsibilities you intentionally kept inside the service? Why?*
 - *What risks do new collaborators introduce (e.g., mapping drift, validation duplication)?*
+- *How does SRP relate to the Quality Manifesto's emphasis on technical excellence?*
 
 ## 10. Time Estimate
 
-- 70 min – Reading
-- 10 min – Identify responsibilities + plan.
-- 45 min – Extract classes + DI updates.
-- 20 min - Journal + discussion prep.
-- 15 min – Test => PR => Review => Merge.
-**Total:** ~140 minutes.
+- 60 min — Reading.
+- 15 min — Study SRP Smell Detector Framework.
+- 30 min — Extract TaskMapper.
+- 30 min — Extract TaskBusinessRules.
+- 10 min — Optional interface creation.
+- 10 min — Update DI registrations.
+- 5 min — Verify no behavior change.
+- 20 min — Journal and discussion prep.
+- 15 min — Test, create PR, and merge.
 
-## 11. SRP Smell Detector Framework (NEW)
+**Total:** ~3 hours 15 minutes.
 
-**Purpose:** Systematic approach to identifying SRP violations before extracting classes
+## 11. Additional Resources
 
-**Time:** 15 minutes
+### SRP Smell Detector Framework
 
-### Step 1: Identify Responsibilities
+**Read this section BEFORE extracting classes.**
+
+**Purpose:** Systematic approach to identifying SRP violations before extracting classes.
+
+**Time:** 15 minutes.
+
+---
+
+#### Step 1: Identify Responsibilities
 
 For each method in `TaskService`, answer these questions:
 
@@ -235,7 +290,9 @@ For each method in `TaskService`, answer these questions:
 3. **Could this method be split into smaller methods?**
    - If yes, list what each extracted method would do
 
-### Step 2: Responsibility Scoring
+---
+
+#### Step 2: Responsibility Scoring
 
 For each responsibility identified, score it (1-5):
 
@@ -252,7 +309,9 @@ For each responsibility identified, score it (1-5):
 - **Score 2-3:** Related concerns that could be extracted but are somewhat related
 - **Score 4-5:** Different concerns that should definitely be extracted
 
-### Step 3: Extraction Decision Matrix
+---
+
+#### Step 3: Extraction Decision Matrix
 
 Create a table for each method:
 
@@ -271,7 +330,9 @@ Create a table for each method:
 - **Score 2:** Extract if it's complex or reusable
 - **Score 1:** Keep in service
 
-### Step 4: Extraction Impact Prediction
+---
+
+#### Step 4: Extraction Impact Prediction
 
 Before extracting, predict the impact:
 
@@ -292,7 +353,9 @@ Before extracting, predict the impact:
 4. **Will this break existing functionality?**
    - Example: No - just moving code, not changing logic
 
-### Step 5: Extraction Order Planning
+---
+
+#### Step 5: Extraction Order Planning
 
 **Recommended order (easiest to hardest):**
 
@@ -317,7 +380,9 @@ Before extracting, predict the impact:
 - Each extraction makes the next one easier
 - Reduces risk of breaking functionality
 
-### Example: TaskService.CreateTaskAsync Analysis
+---
+
+#### Example: TaskService.CreateTaskAsync Analysis
 
 **Method:** `CreateTaskAsync(CreateTaskRequest request, CancellationToken ct)`
 
@@ -340,12 +405,14 @@ Before extracting, predict the impact:
 4. Keep orchestration, repository calls, and logging in service
 
 **Predicted Impact:**
-- Files changed: 3 (TaskService, new TaskMapper, new TaskBusinessRules, Program.cs)
+- Files changed: 4 (TaskService, new TaskMapper, new TaskBusinessRules, Program.cs)
 - Tests updated: Yes (mock mapper and rules)
 - DI updated: Yes (register 2 new services)
 - Risk: Low (pure extraction, no logic changes)
 
-### Checklist: Is This an SRP Violation?
+---
+
+#### Checklist: Is This an SRP Violation?
 
 Answer these questions for each method/class:
 
@@ -363,7 +430,9 @@ Answer these questions for each method/class:
 
 **If you answered "yes" to 2+ questions, it's likely an SRP violation.**
 
-### When NOT to Extract
+---
+
+#### When NOT to Extract
 
 **Don't extract if:**
 - ❌ The responsibility is trivial (1-2 lines)
@@ -385,11 +454,17 @@ private TaskDto MapToDto(TaskEntity entity)
 
 ---
 
-## 12. Additional Resources
+### Examples
 
-- **[Single Responsibility Example](../Examples/SingleResponsibility.cs)**
-- **[Single Responsibility Principle - Wikipedia](https://en.wikipedia.org/wiki/Single-responsibility_principle)** - Comprehensive overview of SRP with Robert C. Martin's original definition.
-- **[Single Responsibility in SOLID Design - GeeksforGeeks](https://www.geeksforgeeks.org/single-responsibility-in-solid-design-principle/)** - Practical examples and implementation details.
-- **[Making the SRP Practical - HackerNoon](https://hackernoon.com/making-the-single-responsibility-principle-practical)** - In-depth analysis of practical applications.
-- **[Understanding SOLID: SRP - Dev.to](https://dev.to/ggorantala/solid-single-responsibility-principle-with-examples-h0f)** - Clear explanations with code examples.
-- **[The Single Responsibility Principle Revisited](https://thevaluable.dev/single-responsibility-principle-revisited/)** - Advanced discussion of SRP implementation.
+- **[Single Responsibility Example](../Examples/SingleResponsibility.cs)** — Code examples showing SRP violations and fixes.
+
+### External Resources
+
+- **[Single Responsibility Principle - Wikipedia](https://en.wikipedia.org/wiki/Single-responsibility_principle)** — Comprehensive overview with Robert C. Martin's original definition.
+- **[Single Responsibility in SOLID Design - GeeksforGeeks](https://www.geeksforgeeks.org/single-responsibility-in-solid-design-principle/)** — Practical examples and implementation details.
+- **[Making the SRP Practical - HackerNoon](https://hackernoon.com/making-the-single-responsibility-principle-practical)** — In-depth analysis of practical applications.
+- **[Understanding SOLID: SRP - Dev.to](https://dev.to/ggorantala/solid-single-responsibility-principle-with-examples-h0f)** — Clear explanations with code examples.
+
+### Optional Deep Dives
+
+- **[The Single Responsibility Principle Revisited](https://thevaluable.dev/single-responsibility-principle-revisited/)** — Advanced discussion of SRP implementation in complex domains.
