@@ -1,20 +1,20 @@
 # Week 15: Dependency Inversion Principle (DIP)
 
-This week, we are focusing on the Dependency Inversion Principle (DIP) and how it contributes to writing maintainable, extensible, and testable code, aligning with In Time Tec's emphasis on technical excellence. We will also explore the relationship between the DIP and the Quality Manifesto's focus on technical excellence.
+This week, we are focusing on the Dependency Inversion Principle (DIP) and how it contributes to writing maintainable, extensible, and testable code, aligning with In Time Tec's emphasis on technical excellence.
 
 ## 1. Learning Objectives
 
 - Invert dependencies so high-level modules depend on abstractions, not concrete implementations.
-- Introduce infrastructure abstractions (e.g., clock, cache) for future enhancements.
+- Introduce infrastructure abstractions (e.g., clock) for deterministic testing.
 - Audit constructors to ensure only interfaces are injected.
 
 ## 2. Reading & Resources (45 min)
 
-- **[Dependency Inversion Principle - Wikipedia](https://en.wikipedia.org/wiki/Dependency_inversion_principle)** (10 min) - Original definition and comprehensive explanation of high-level and low-level module relationships.
-- **[DIP in Practice - Principles.dev](https://principles.dev/p/dependency-inversion-principle/)** (10 min) - Practical implementation guide with detailed architectural examples.
-- **[Understanding DIP - Dev.to](https://dev.to/tamerlang/understanding-solid-principles-dependency-inversion-1b0f)** (10 min) - Clear breakdown of concepts with modern implementation examples.
-- **[DIP Implementation - Stackify](https://stackify.com/dependency-inversion-principle/)** (10 min) - Practical applications and best practices for software design.
-- Optional: **[DIP Design Patterns - OODesign](https://www.oodesign.com/dependency-inversion-principle)** (5 min) - Advanced patterns and implementation strategies with code examples.
+- **[Dependency Inversion Principle - Wikipedia](https://en.wikipedia.org/wiki/Dependency_inversion_principle)** (10 min) - Original definition and comprehensive explanation.
+- **[DIP in Practice - Principles.dev](https://principles.dev/p/dependency-inversion-principle/)** (10 min) - Practical implementation guide.
+- **[Understanding DIP - Dev.to](https://dev.to/tamerlang/understanding-solid-principles-dependency-inversion-1b0f)** (10 min) - Clear breakdown with examples.
+- **[DIP Implementation - Stackify](https://stackify.com/dependency-inversion-principle/)** (10 min) - Practical applications and best practices.
+- Optional: **[DIP Design Patterns - OODesign](https://www.oodesign.com/dependency-inversion-principle)** (5 min) - Advanced patterns.
 
 ## 3. This Week's Work
 
@@ -38,15 +38,18 @@ This week, we are focusing on the Dependency Inversion Principle (DIP) and how i
 ## 5. Step-by-Step Instructions
 
 1. Create branch `week-15-submission`.
-2. Create `ISystemClock` with `DateTime UtcNow { get; }` property (see Section 11 for template).
-3. Implement `UtcSystemClock : ISystemClock` returning `DateTime.UtcNow` (see Section 11 for template).
-4. Create `FakeSystemClock` for tests with `Advance()` and `SetTime()` methods (see Section 11 for template).
-5. Inject `ISystemClock` where `DateTime.UtcNow` is currently used (entity factory, business rules, service logging timestamps).
-6. Update DI in `Program.cs`: `builder.Services.AddSingleton<ISystemClock, UtcSystemClock>();`.
-7. In tests, create fake clock for deterministic behavior.
-8. Audit constructors for any other concrete types (e.g., `TaskRepository` uses `TaskFlowDbContext`—acceptable as infrastructure). Replace direct instantiations with DI where needed.
-9. Run `dotnet build TaskFlowAPI.sln` to verify no compilation errors.
-10. Run `dotnet test TaskFlowAPI.sln` to verify tests pass with fake clock.
+2. Create `ISystemClock` with `DateTime UtcNow { get; }` property.
+3. Implement `UtcSystemClock : ISystemClock` returning `DateTime.UtcNow`.
+4. Create `FakeSystemClock` for tests with `Advance()` and `SetTime()` methods.
+5. Find all `DateTime.UtcNow` usages in business logic:
+   ```bash
+   grep -r "DateTime.UtcNow" TaskFlowAPI/Services/
+   ```
+6. Inject `ISystemClock` where found; replace direct `DateTime.UtcNow` calls with `_clock.UtcNow`.
+7. Update DI in `Program.cs`: `builder.Services.AddSingleton<ISystemClock, UtcSystemClock>();`.
+8. Update tests to use `FakeSystemClock` for deterministic time control.
+9. Audit constructors for any other concrete types (e.g., `TaskRepository` uses `TaskFlowDbContext`—acceptable as infrastructure).
+10. Run `dotnet build TaskFlowAPI.sln` and `dotnet test TaskFlowAPI.sln` to verify.
 
 ## 6. How to Test
 
@@ -258,7 +261,7 @@ public interface ISystemClock
 }
 ```
 
-### Template: UtcSystemClock.cs
+### UtcSystemClock.cs
 
 Create: `TaskFlowAPI/Infrastructure/Time/UtcSystemClock.cs`
 
@@ -274,7 +277,7 @@ public class UtcSystemClock : ISystemClock
 }
 ```
 
-### Template: FakeSystemClock.cs (for tests)
+### FakeSystemClock.cs (for tests)
 
 Create: `TaskFlowAPI.Tests/Fakes/FakeSystemClock.cs`
 
@@ -297,7 +300,6 @@ public class FakeSystemClock : ISystemClock
     
     /// <summary>
     /// Advances the clock by the specified duration.
-    /// Useful for testing time-based behavior.
     /// </summary>
     public void Advance(TimeSpan duration)
     {
@@ -317,11 +319,11 @@ public class FakeSystemClock : ISystemClock
 ### DI Registration (Program.cs)
 
 ```csharp
-// Register clock as singleton (same time for entire application lifetime per instance)
+// Register clock as singleton
 builder.Services.AddSingleton<ISystemClock, UtcSystemClock>();
 ```
 
-### Usage in Services
+### Usage Example
 
 ```csharp
 public class TaskBusinessRules
@@ -343,7 +345,7 @@ public class TaskBusinessRules
 }
 ```
 
-### Usage in Tests
+### Test Example
 
 ```csharp
 [Fact]
@@ -352,10 +354,7 @@ public void IsOverdue_WhenDueDateInPast_ReturnsTrue()
     // Arrange
     var fakeClock = new FakeSystemClock(new DateTime(2025, 1, 20));
     var rules = new TaskBusinessRules(fakeClock);
-    var task = new TaskEntity 
-    { 
-        DueDate = new DateTime(2025, 1, 15) // 5 days ago
-    };
+    var task = new TaskEntity { DueDate = new DateTime(2025, 1, 15) };
     
     // Act
     var result = rules.IsOverdue(task);
@@ -365,7 +364,7 @@ public void IsOverdue_WhenDueDateInPast_ReturnsTrue()
 }
 ```
 
-## 13. Additional Resources
+## 12. Additional Resources
 
 ### Examples
 
