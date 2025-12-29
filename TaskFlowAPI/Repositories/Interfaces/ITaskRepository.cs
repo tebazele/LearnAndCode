@@ -21,6 +21,11 @@ namespace TaskFlowAPI.Repositories.Interfaces;
 /// Week 8 focus: implement this contract in <see cref="TaskRepository"/>.
 /// Week 14: students will segregate this interface into reader/writer variations.
 /// </summary>
+///
+// TODO Week 14: This interface violates ISP - it forces clients to depend on methods they don't use
+// TODO: Add read-only methods to 'ITaskReader' interface
+// TODO: Add write-only methods to 'ITaskWriter' interface
+// TODO: Update TaskRepository to implement both ITaskReader and ITaskWriter
 public interface ITaskRepository
 {
     /// <summary>

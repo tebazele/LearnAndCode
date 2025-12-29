@@ -1,33 +1,43 @@
 # Week 13: Liskov Substitution Principle (LSP)
 
-This week, we are focusing on the Liskov Substitution Principle (LSP) and how it contributes to writing maintainable, extensible, and testable code. You will learn to ensure that different implementations of the same interface can be substituted without breaking consumers, aligning with In Time Tec's emphasis on technical excellence.
+This week is about a real-world problem junior developers hit all the time:
+
+> "My tests pass with a fake… but production behaves differently."
+
+That's an LSP problem. If two implementations share an interface, you should be able to **substitute** one for the other without breaking the calling code's expectations.
 
 ## 1. Learning Objectives
 
-- Understand the Liskov Substitution Principle and why it matters for testing and production code.
-- Ensure repository implementations can be substituted without breaking behavioral contracts.
+- Understand LSP as a **behavioral contract**, not an inheritance debate.
+- Ensure repository implementations can be substituted without breaking consumers.
 - Create contract tests that verify all implementations honor the same rules.
-- Build an in-memory fake repository that behaves identically to the real repository.
+- Build an in-memory fake repository that behaves identically (from a caller's perspective) to the real repository.
 
 ## 2. Reading & Resources (45 min)
 
-- **[LSP by Barbara Liskov - Wikipedia](https://en.wikipedia.org/wiki/Liskov_substitution_principle)** — Original definition and the famous Rectangle/Square problem (15 min).
-- **[Understanding LSP - Dev.to](https://dev.to/extinctsion/solid-the-liskov-substitution-principle-lsp-in-c-1hl9)** — Practical C# examples showing violations and fixes (15 min).
-- **[LSP in Practice - ITU Online](https://www.ituonline.com/tech-definitions/what-is-the-liskov-substitution-principle-lsp/)** — Real-world scenarios and anti-patterns (15 min).
+- **[LSP by Barbara Liskov - Wikipedia](https://en.wikipedia.org/wiki/Liskov_substitution_principle)** — Original definition and the famous Rectangle/Square problem.
+- **[Understanding LSP - Dev.to](https://dev.to/extinctsion/solid-the-liskov-substitution-principle-lsp-in-c-1hl9)** — Practical C# examples showing violations and fixes.
+- **[LSP in Practice - ITU Online](https://www.ituonline.com/tech-definitions/what-is-the-liskov-substitution-principle-lsp/)** — Real-world scenarios and anti-patterns.
+
+**What to pay attention to while reading:**
+- The Rectangle/Square problem is a useful warning sign, but it's not the assignment.
+- The real lesson is this: **if callers have expectations, all implementations must meet them.**
 
 ## 3. This Week's Work
 
-- Add explicit behavioral contracts to `ITaskRepository` using XML documentation.
-- Create `FakeTaskRepository` — an in-memory implementation for testing.
+You will make sure two implementations of `ITaskRepository` can be swapped without changing program correctness:
+- `TaskRepository` (real EF Core repository).
+- `FakeTaskRepository` (in-memory fake used in tests).
 - Write contract tests that verify BOTH implementations honor the same behavioral rules.
+**If the same tests don't pass for both, your fake is lying to you — and LSP is broken.**
 - Fix any discrepancies between real and fake until all contract tests pass for both.
 
 ## 4. Files to Modify
 
 - `TaskFlowAPI/Repositories/Interfaces/ITaskRepository.cs` (add contract documentation).
-- `TaskFlowAPI/Repositories/TaskRepository.cs` (ensure behavior matches documented contract).
-- `TaskFlowAPI.Tests/Unit/FakeTaskRepository.cs` (create — scaffolded with TODOs).
-- `TaskFlowAPI.Tests/Unit/TaskRepositoryContractTests.cs` (create — scaffolded with one example test).
+- `TaskFlowAPI/Repositories/TaskRepository.cs` (ensure behavior matches the documented contract).
+- `TaskFlowAPI.Tests/Unit/FakeTaskRepository.cs` (implement — scaffolded with TODOs).
+- `TaskFlowAPI.Tests/Unit/TaskRepositoryContractTests.cs` (add tests — scaffolded and skipped by default).
 - This file (`Course-Materials/Weekly-Modules/week-13-liskov-substitution.md`) — append your journal and discussion prompt responses.
 - `WEEKLY_PROGRESS.md`
 
@@ -35,160 +45,102 @@ This week, we are focusing on the Liskov Substitution Principle (LSP) and how it
 
 1. Create branch `week-13-submission`.
 
-2. **Read About LSP First (45 min)**
+2. **Read about LSP first (45 min).**
    
-   Complete all reading before writing code. Pay special attention to:
-   - The Rectangle/Square problem (Wikipedia article)
-   - What "behavioral contract" means
-   - How test fakes can lie if they violate LSP
+   Pay special attention to:
+   - What "behavioral contract" means (beyond the method signature).
+   - How fakes can "lie" when they behave differently than production.
+   - The difference between "returns null when missing" vs "throws when missing".
 
-3. **Document Behavioral Contracts (15 min)**
+3. **Document behavioral contracts (10–15 min).**
    
    Open `TaskFlowAPI/Repositories/Interfaces/ITaskRepository.cs` and add explicit contracts to each method's XML documentation.
    
-   **Example for GetByIdAsync:**
+   **Example for `GetByIdAsync`:**
+   
    ```csharp
    /// <summary>
    /// Retrieves a task by its unique ID.
-   /// <para><strong>Contract:</strong> Returns null when task with given ID does not exist. NEVER throws NotFoundException.</para>
+   /// <para><strong>Contract:</strong> Returns null when the task does not exist. Does not throw a "not found" exception.</para>
    /// </summary>
-   Task<TaskEntity?> GetByIdAsync(int id, CancellationToken ct = default);
+   Task<TaskEntity?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
    ```
    
-   **Add contracts for:**
-   - `GetByIdAsync` — Returns null when not found (never throws)
-   - `CreateAsync` — Returns entity with generated ID > 0
-   - `DeleteAsync` — Silently succeeds if ID doesn't exist (idempotent)
-   - `GetAllAsync` — Returns tasks ordered by Priority, then DueDate
+   **Add (or confirm) contracts for:**
+   - `GetByIdAsync` — returns null when not found (never throws "not found").
+   - `CreateAsync` — returns entity with generated `Id > 0`.
+   - `DeleteAsync(TaskEntity entity)` — idempotent; if the entity isn't present, return without throwing.
+   - `GetAllAsync` — returns empty list when there are no tasks (never null).
 
-4. **Create FakeTaskRepository (30 min)**
+4. **Create / implement `FakeTaskRepository` (25–35 min).**
    
-   Open `TaskFlowAPI.Tests/Unit/FakeTaskRepository.cs` (scaffolded with TODOs).
+   Open `TaskFlowAPI.Tests/Unit/FakeTaskRepository.cs` (already scaffolded with TODOs).
    
    **Your job:** Implement an in-memory repository that honors the SAME contracts as `TaskRepository`.
    
    **Key requirements:**
-   - Use `List<TaskEntity>` to store tasks in memory
-   - Generate IDs starting from 1 (increment for each create)
-   - `GetByIdAsync` returns null when not found (don't throw)
-   - `DeleteAsync` silently succeeds when ID doesn't exist
-   - `GetAllAsync` returns tasks in same order as real repo (Priority → DueDate)
+   - Use `List<TaskEntity>` to store tasks in memory.
+   - `GetByIdAsync` returns null when not found (do not throw).
+   - `CreateAsync` generates a new `Id` (> 0) and returns the created entity.
+   - `DeleteAsync(TaskEntity)` does not throw if the entity isn't present (idempotent).
+   - `GetAllAsync` returns an empty list when there are no tasks.
    
-   **Complete all TODOs in the scaffolded file.**
+   **Complete all `TODO Week 13:` items in that file.**
 
-5. **Study the Example Contract Test (10 min)**
+5. **Study the contract test pattern (5–10 min).**
    
    Open `TaskFlowAPI.Tests/Unit/TaskRepositoryContractTests.cs`.
    
-   You'll find ONE complete example test showing the pattern:
-   ```csharp
-   [Theory]
-   [InlineData(typeof(TaskRepository))]
-   [InlineData(typeof(FakeTaskRepository))]
-   public async Task GetByIdAsync_WhenNotFound_ReturnsNull(Type repoType)
-   {
-       // This test runs for BOTH implementations
-       // If behavior differs, the test will fail for one of them
-   }
-   ```
-   
-   **Study how it:**
-   - Tests both implementations with same assertions
-   - Creates repository instances using test helper
-   - Verifies behavioral contract
+   Notice that each test runs against **both** repository kinds with the **same assertions**.
+   There should be no `if (repoKind == Fake)` logic in the asserts.
 
-6. **Write Additional Contract Tests (30 min)**
+6. **Un-skip and run contract tests (5–10 min).**
    
-   Add tests for the remaining contracts (scaffolded with TODOs):
+   In `TaskRepositoryContractTests`, remove the `Skip = ...` part of the `[Theory]` attributes.
    
-   **Test 2: CreateAsync generates ID**
-   - Arrange: Create repository and entity
-   - Act: Call CreateAsync
-   - Assert: `result.Id` should be > 0 for BOTH implementations
-   
-   **Test 3: DeleteAsync is idempotent**
-   - Arrange: Create repository
-   - Act: Call DeleteAsync with non-existent ID (999)
-   - Assert: Should NOT throw for BOTH implementations
-   
-   **Test 4: GetAllAsync ordering**
-   - Arrange: Create repository with 3 tasks (different priorities)
-   - Act: Call GetAllAsync
-   - Assert: Results ordered by Priority first, then DueDate for BOTH implementations
-
-7. **Run Contract Tests (5 min)**
+   Then run:
    
    ```bash
-   dotnet test --filter TaskRepositoryContractTests
+   dotnet test TaskFlowAPI.sln --filter TaskRepositoryContractTests
    ```
    
-   **Expected on first run:** Some tests may FAIL.
-   
-   **Why?** Real and Fake repositories behave differently (LSP violation).
-   
-   **Example failures:**
-   - Fake throws exception when Real returns null
-   - Fake doesn't generate ID when Real does
-   - Fake returns different ordering than Real
+   **Expected on first run:** One or more tests fail because `FakeTaskRepository` is incomplete.
 
-8. **Fix Behavioral Discrepancies (20-30 min)**
+7. **Fix behavioral discrepancies until all contract tests pass (15–30 min).**
    
    For each failing test:
-   1. Identify which implementation is wrong (or if both are)
-   2. Check the documented contract in `ITaskRepository`
-   3. Fix the implementation to match the contract
-   4. Re-run tests
+   1. Identify which implementation violated the contract (fake, real, or the contract itself).
+   2. Check the contract in `ITaskRepository`.
+   3. Fix the behavior (usually the fake).
+   4. Re-run the tests.
    
    **Common fixes:**
-   - Fake: Remove exception throwing, return null instead
-   - Fake: Add ID generation logic
-   - Real: Add ordering to GetAllAsync query
-   
-   **Goal:** ALL contract tests pass for BOTH implementations.
+   - Fake throws exception when real returns null → remove the throw, return null.
+   - Fake returns `Id = 0` after create → generate an Id and return the entity.
+   - Fake delete throws when missing → make delete idempotent (no throw).
 
-9. **Verify Perfect Substitutability (5 min)**
+8. **Stretch goal (optional, 10–15 min): ordering contract**
    
-   Run all tests:
-   ```bash
-   dotnet test TaskFlowAPI.sln
-   ```
-   
-   **Success criteria:**
-   - All contract tests pass
-   - No conditional logic in tests (same assertions for both)
-   - You could swap Real ↔ Fake without breaking anything
-
-10. **Commit and create PR**
-    ```bash
-    git add .
-    git commit -m "feat: add LSP contract tests for TaskRepository"
-    git push origin week-13-submission
-    ```
+   If you want an extra challenge, add a contract test for `GetAllAsync` ordering (Priority → DueDate) and ensure both implementations match it.
 
 ## 6. How to Test
 
 ```bash
-# Run contract tests only
-dotnet test --filter TaskRepositoryContractTests
-
-# Run all tests
-dotnet test TaskFlowAPI.sln
+dotnet test TaskFlowAPI.sln --filter TaskRepositoryContractTests
 ```
-
-**Expected:** All contract tests pass for both `TaskRepository` and `FakeTaskRepository`.
 
 ## 7. Success Criteria
 
-- Interface documentation clearly states behavioral contracts for all methods.
-- `FakeTaskRepository` implements all methods honoring the same contracts as `TaskRepository`.
-- Contract tests pass for BOTH implementations without conditional logic.
-- You can explain in your journal why test fakes must honor LSP.
+- Contract XML docs exist on `ITaskRepository` methods and are specific (not vague).
+- `FakeTaskRepository` honors the same behavioral contract as `TaskRepository`.
+- The same contract tests pass for both implementations (no conditional assertions).
+- Build and tests succeed.
 - Week 13 checkbox ticked in `WEEKLY_PROGRESS.md`.
 
 ## 8. Submission Process
 
 1. Create a new branch for your weekly work (e.g., `git checkout -b week-13-submission`).
-2. Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 13 work"`).
+2. Commit your changes to this branch (e.g., `git commit -m "test: add repository contract tests"`).
 3. Push the branch to your forked repository on GitHub.
 4. On GitHub, create a Pull Request from your new branch to your `main` branch.
 5. Review, approve, and merge your own Pull Request.
@@ -199,31 +151,23 @@ dotnet test TaskFlowAPI.sln
 
 ### Journal:
 
-- *The Contract Violation: Which contract test failed first? What was the behavioral difference between Real and Fake?*
-- *Why It Matters: Imagine your tests all pass using FakeTaskRepository, but production uses TaskRepository. If they behave differently, what goes wrong?*
-- *LSP in 2 Sentences: How would you explain LSP to a teammate who's never heard of it?*
+- *Contract Definition: Write one sentence describing the most important repository contract you made explicit.*
+- *Fake vs Real: What was the first behavior mismatch you found between fake and real?*
+- *Customer Impact: How can a "lying fake" lead to production bugs that customers experience?*
 
 ### Discussion Prep:
 
-- *What other interfaces in TaskFlowAPI might violate LSP (think: ITaskService, ITaskFilter)?*
-- *How will you maintain contract tests as new repository methods are added in future weeks?*
-- *Should all interfaces have contract tests, or only some? What's your criteria?*
-- *How does LSP relate to the "test fake behaves differently than prod" problem you might have experienced before?*
+- *Where else in TaskFlow could LSP break? (Think: service interfaces, filters, validators.)*
+- *What makes a contract test "high value" vs "busy work"?*
 
 ## 10. Time Estimate
 
 - 45 min — Reading.
-- 15 min — Document behavioral contracts in interface.
-- 30 min — Implement FakeTaskRepository.
-- 10 min — Study example contract test pattern.
-- 30 min — Write additional contract tests.
-- 5 min — Run tests (first time, some fail).
-- 20-30 min — Fix discrepancies until all pass.
-- 5 min — Verify and commit.
+- 60–75 min — Implement fake, contract tests, and fix mismatches.
 - 20 min — Journal and discussion prep.
-- 15 min — Create PR and merge.
+- 15 min — Test, create PR, and merge.
 
-**Total:** ~3 hours 15 minutes.
+**Total:** ~2 hours 20 minutes.
 
 ## 11. Additional Resources
 
@@ -324,7 +268,7 @@ Contract tests verify both implementations behave identically. If tests pass wit
 
 ### Examples
 
-- **[Liskov Substitution Example](../Examples/LiskovSubstitution.cs)** — Additional code examples showing LSP violations and fixes.
+- **[Liskov Substitution Example](../Examples/LiskovSubstitution.cs)** — Additional code examples (optional).
 
 ### External Resources
 
@@ -333,5 +277,4 @@ Contract tests verify both implementations behave identically. If tests pass wit
 
 ### Optional Deep Dives
 
-- **[LSP Implementation - Stackify](https://stackify.com/solid-design-liskov-substitution-principle/)** — In-depth design discussion.
 - **[Contract Testing in Practice](https://martinfowler.com/bliki/ContractTest.html)** — Martin Fowler on testing interface contracts.
