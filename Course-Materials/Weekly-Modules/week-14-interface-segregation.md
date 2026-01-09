@@ -1,48 +1,102 @@
 # Week 14: Interface Segregation Principle (ISP)
 
-This week, we are focusing on the Interface Segregation Principle (ISP) and how it contributes to writing maintainable, extensible, and testable code, aligning with In Time Tec's emphasis on technical excellence. We will also explore the relationship between the ISP and the Quality Manifesto's focus on technical excellence.
+This week, we are focusing on the Interface Segregation Principle (ISP) and how it contributes to writing maintainable, extensible, and testable code. You'll learn to split "fat" interfaces into focused contracts so clients only depend on methods they actually use, aligning with In Time Tec's emphasis on technical excellence.
 
 ## 1. Learning Objectives
 
-- Split “fat” interfaces into focused contracts.
+- Split "fat" interfaces into focused contracts.
 - Update implementations and consumers to depend only on what they use.
 - Ensure DI configuration honors the new abstractions.
+- Understand when interface segregation improves testability and flexibility.
 
 ## 2. Reading & Resources (60 min)
 
-- **[Interface Segregation Principle - Wikipedia](https://en.wikipedia.org/wiki/Interface_segregation_principle)** - Original definition and history from Robert C. Martin's work at Xerox.
-- **[ISP in Practice - Dev.to](https://dev.to/paulocappa/solid-i-interface-segregation-principle-isp-385f)** - Comprehensive guide with practical code examples.
-- **[ISP Implementation - ByteHide](https://www.bytehide.com/blog/interface-segregation-principle-in-csharp-solid-principles)** - Detailed examples and best practices in C#.
-- Optional: **[ISP Design Patterns - OODesign](https://www.oodesign.com/interface-segregation-principle)** - Advanced patterns and implementation strategies.
+- **[Interface Segregation Principle - Wikipedia](https://en.wikipedia.org/wiki/Interface_segregation_principle)** — Original definition and history from Robert C. Martin's work at Xerox (20 min).
+- **[ISP in Practice - Dev.to](https://dev.to/paulocappa/solid-i-interface-segregation-principle-isp-385f)** — Comprehensive guide with practical code examples (20 min).
+- **[ISP Implementation - ByteHide](https://www.bytehide.com/blog/interface-segregation-principle-in-csharp-solid-principles)** — Detailed examples and best practices in C# (20 min).
 
-## 3. This Week’s Work
+## 3. This Week's Work
 
 - Create `ITaskReader` and `ITaskWriter` interfaces.
-- Update repository implementation to implement both.
-- Update services/controllers to depend on the appropriate interface(s).
+- Update `TaskRepository` to implement both interfaces (while keeping `ITaskRepository` temporarily for backwards compatibility).
+- Update one real consumer (`TaskService`) to depend on the appropriate interface(s).
+- Register both interfaces in DI pointing to the same underlying concrete implementation.
 
 ## 4. Files to Modify
 
-- `TaskFlowAPI/Repositories/Interfaces/ITaskRepository.cs` (split or replace)
-- New files: `ITaskReader.cs`, `ITaskWriter.cs`
-- `TaskFlowAPI/Repositories/TaskRepository.cs`
-- `TaskFlowAPI/Services/Tasks/TaskService.cs`
-- `TaskFlowAPI/Program.cs`
-- This file (`Course-Materials/Weekly-Modules/week-14-interface-segregation.md`) – append your journal and discussion prompt responses.
+- `TaskFlowAPI/Repositories/Interfaces/ITaskReader.cs` (complete the scaffold).
+- `TaskFlowAPI/Repositories/Interfaces/ITaskWriter.cs` (complete the scaffold).
+- `TaskFlowAPI/Repositories/TaskRepository.cs` (implement both new interfaces).
+- `TaskFlowAPI/Services/Tasks/TaskService.cs` (update constructor to use split interfaces).
+- `TaskFlowAPI/Program.cs` (register both interfaces).
+- `TaskFlowAPI/Repositories/Interfaces/ITaskRepository.cs` (read-only reference; do not delete this week).
+- This file (`Course-Materials/Weekly-Modules/week-14-interface-segregation.md`) — append your journal and discussion prompt responses.
 - `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 
-1. Branch `week-14/<your-name>`.
-2. Create new interfaces:
-   - `ITaskReader`: `GetAllAsync`, `GetByIdAsync`.
-   - `ITaskWriter`: `CreateAsync`, `UpdateAsync`, `DeleteAsync`.
-3. Update `TaskRepository` to implement both interfaces. Remove obsolete combined interface.
-4. Update DI registrations: register concrete type for both reader and writer (scoped).
-5. Update `TaskService` constructor to depend on required interfaces (likely both).
-6. Update controller or other consumers to request only the reader interface when appropriate.
-7. Adjust tests/fakes to mirror new interfaces.
-8. Build/tests.
+1. Create branch `week-14-submission`.
+
+2. **Read About ISP First (60 min)**
+   
+   Pay special attention to:
+   - Why forcing clients to depend on unused methods creates problems.
+   - The difference between "interface pollution" and "focused interfaces".
+   - How ISP improves testability (mock only what you need).
+
+3. **Review the ISP Violation (5 min)**
+   
+   Open `TaskFlowAPI/Repositories/Interfaces/ITaskRepository.cs` and read the TODO Week 14 comments explaining why this interface violates ISP.
+
+4. **Create ITaskReader Interface (10 min)**
+   
+   Open `TaskFlowAPI/Repositories/Interfaces/ITaskReader.cs` (scaffolded with TODOs).
+   
+   **Your job:** Add method signatures for read-only operations:
+   - `GetAllAsync`
+   - `GetByIdAsync`
+   
+   Complete all TODO Week 14 items in the file.
+
+5. **Create ITaskWriter Interface (10 min)**
+   
+   Open `TaskFlowAPI/Repositories/Interfaces/ITaskWriter.cs` (scaffolded with TODOs).
+   
+   **Your job:** Add method signatures for write operations:
+   - `CreateAsync`
+   - `UpdateAsync`
+   - `DeleteAsync`
+   
+   Complete all TODO Week 14 items in the file.
+
+6. **Update TaskRepository to Implement Both (10-15 min)**
+   
+   Open `TaskFlowAPI/Repositories/TaskRepository.cs` and update the class declaration to implement both new interfaces.
+   Your method bodies should not need to change — you're just changing the abstractions it implements.
+   
+   **Important:** Do not delete `ITaskRepository` this week. We are doing a safe migration.
+
+7. **Register Both Interfaces in DI (15 min)**
+   
+   Open `TaskFlowAPI/Program.cs` and register both interfaces to resolve to the same underlying `TaskRepository` instance.
+   
+   (Tip: register the concrete type once, then map both interfaces back to that same instance.)
+
+8. **Update TaskService to Use Split Interfaces (10-15 min)**
+   
+   Open `TaskFlowAPI/Services/Tasks/TaskService.cs`.
+   Update the constructor to depend on `ITaskReader` for reads and `ITaskWriter` for writes.
+   Then update call sites accordingly.
+
+9. **Update tests/fakes (optional, 10-15 min)**
+   
+   If your Week 13 `FakeTaskRepository` exists, update it to implement `ITaskReader` and `ITaskWriter`.
+
+10. Run build and tests:
+    ```bash
+    dotnet build TaskFlowAPI.sln
+    dotnet test TaskFlowAPI.sln
+    ```
 
 ## 6. How to Test
 
@@ -53,147 +107,63 @@ dotnet test TaskFlowAPI.sln
 
 ## 7. Success Criteria
 
-- No files depend on unused repository methods.
-- DI container resolves service with split interfaces.
+- `ITaskReader` and `ITaskWriter` interfaces exist with appropriate methods.
+- `TaskRepository` implements both interfaces.
+- DI container resolves both interfaces to the same underlying `TaskRepository` instance.
+- `TaskService` depends only on the interface(s) it needs.
 - Tests compile and pass with new abstractions.
+- Week 14 checkbox ticked in `WEEKLY_PROGRESS.md`.
 
 ## 8. Submission Process
 
-1.  Create a new branch for your weekly work (e.g., `git checkout -b week-14-submission`).
-2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 14 work"`).
-3.  Push the branch to your forked repository on GitHub.
-4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
-5.  Review, approve, and merge your own Pull Request.
+1. Create a new branch for your weekly work (e.g., `git checkout -b week-14-submission`).
+2. Commit your changes to this branch (e.g., `git commit -m "refactor: split ITaskRepository per ISP"`).
+3. Push the branch to your forked repository on GitHub.
+4. On GitHub, create a Pull Request from your new branch to your `main` branch.
+5. Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 
 (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
 ### Journal:
-- *Interface Audit:* List one consumer and the minimal interface it now depends on.
-- *Dependency Graph:* Sketch how DI registrations changed; note any surprising impacts.
+
+- *Before and After: Look at TaskService's constructor before and after your changes. Which interface(s) does it depend on now? Why is this better than depending on ITaskRepository?*
+- *The DI Pattern: In Program.cs, you registered the same TaskRepository class for both ITaskReader and ITaskWriter. Does this mean TaskService gets two separate repository objects, or the same one? How do you know?*
 
 ### Discussion Prep:
-- *What benefits did you notice after splitting interfaces?*
-- *Could any service depend on only `ITaskReader` now?*
-- *Where else could ISP apply in this codebase?*
-- *What migration steps would be required if you introduced additional specialized writers/readers later?*
+
+- *What surprised you most when splitting the interfaces? Was it easier or harder than you expected?*
+- *Look at TaskService now. If you wanted to test ONLY the read operations, what would you need to mock? Compare that to before the split.*
+- *“ReportsController depends on ITaskService. If we had a read-only service, could it depend only on ITaskReader indirectly?”*
 
 ## 10. Time Estimate
 
-- 60 min – Reading.
-- 10 min – Plan new interfaces.
-- 35 min – Implement + update consumers.
-- 20 min - Journal + discussion prep.
-- 15 min – Test => PR => Review => Merge.
-**Total:** ~120 minutes.
+- 60 min — Reading.
+- 5 min — Review ISP violation.
+- 10 min — Create ITaskReader interface.
+- 10 min — Create ITaskWriter interface.
+- 10-15 min — Update TaskRepository.
+- 15 min — Register both interfaces in DI.
+- 10-15 min — Update TaskService constructor.
+- 10-15 min — Optional: Update tests and fakes.
+- 20 min — Journal and discussion prep.
+- 15 min — Test, create PR, and merge.
 
-## 11. Scaffolding & Templates
+**Total:** ~2 hours 30 minutes.
 
-### TODO Comments (Add to ITaskRepository.cs):
+## 11. Additional Resources
 
-```csharp
-namespace TaskFlowAPI.Repositories.Interfaces;
+### Examples
 
-// TODO Week 14: This interface violates ISP - it forces clients to depend on methods they don't use
-// TODO: Create ITaskReader interface with read-only methods (GetAllAsync, GetByIdAsync)
-// TODO: Create ITaskWriter interface with write-only methods (CreateAsync, UpdateAsync, DeleteAsync)
-// TODO: Update TaskRepository to implement both ITaskReader and ITaskWriter
+- **[Interface Segregation Example](../Examples/InterfaceSegregation.cs)** — Code examples showing ISP violations and fixes.
 
-public interface ITaskRepository
-{
-    Task<List<TaskEntity>> GetAllAsync();        // Read
-    Task<TaskEntity?> GetByIdAsync(int id);      // Read
-    Task<TaskEntity> CreateAsync(TaskEntity e);  // Write
-    Task UpdateAsync(TaskEntity entity);         // Write
-    Task DeleteAsync(TaskEntity entity);         // Write
-}
-```
+### External Resources
 
-### Template: ITaskReader.cs
+- **[Interface Segregation Principle - Wikipedia](https://en.wikipedia.org/wiki/Interface_segregation_principle)** — Comprehensive overview and history.
+- **[ISP in Practice - Dev.to](https://dev.to/paulocappa/solid-i-interface-segregation-principle-isp-385f)** — Practical implementations.
+- **[CQRS Pattern](https://martinfowler.com/bliki/CQRS.html)** — Command Query Responsibility Segregation (advanced ISP application).
 
-```csharp
-namespace TaskFlowAPI.Repositories.Interfaces;
+### Optional Deep Dives
 
-/// <summary>
-/// Read-only operations for querying tasks.
-/// Use for: Reports, dashboards, query services, read-only APIs
-/// </summary>
-public interface ITaskReader
-{
-    Task<List<TaskEntity>> GetAllAsync();
-    Task<TaskEntity?> GetByIdAsync(int id);
-}
-```
-
-### Template: ITaskWriter.cs
-
-```csharp
-namespace TaskFlowAPI.Repositories.Interfaces;
-
-/// <summary>
-/// Write operations for modifying tasks.
-/// Use for: Create/Update/Delete services, import jobs, admin operations
-/// </summary>
-public interface ITaskWriter
-{
-    Task<TaskEntity> CreateAsync(TaskEntity entity);
-    Task UpdateAsync(TaskEntity entity);
-    Task DeleteAsync(TaskEntity entity);
-}
-```
-
-### Registering One Class as Two Interfaces
-
-In `Program.cs` or `ServiceCollectionExtensions.cs`:
-
-```csharp
-// Register concrete class once
-builder.Services.AddScoped<TaskRepository>();
-
-// Register as ITaskReader (factory delegates to same instance)
-builder.Services.AddScoped<ITaskReader>(sp => 
-    sp.GetRequiredService<TaskRepository>());
-
-// Register as ITaskWriter (factory delegates to same instance)
-builder.Services.AddScoped<ITaskWriter>(sp => 
-    sp.GetRequiredService<TaskRepository>());
-```
-
-**Why this pattern?**
-
-1. **One concrete instance** (efficient) - Only one `TaskRepository` object created per scope
-2. **Two interface registrations** (flexible) - Clients can request either `ITaskReader` or `ITaskWriter`
-3. **Factory delegation** - Both interfaces resolve to the same underlying `TaskRepository` instance
-
-**How it works:**
-
-```csharp
-// When TaskService requests both interfaces:
-public class TaskService
-{
-    public TaskService(ITaskReader reader, ITaskWriter writer)
-    {
-        // Both parameters reference THE SAME TaskRepository instance
-        // reader == writer (in terms of object identity)
-    }
-}
-
-// DI container flow:
-// 1. Create ONE TaskRepository instance (scoped)
-// 2. When ITaskReader requested → return that instance
-// 3. When ITaskWriter requested → return that same instance
-// Result: Both injections point to same object
-```
-
-### Benefits:
-
-- Clients only depend on methods they use
-- Easy to test (mock only needed interface)
-- Can swap implementations per interface later (advanced)
-- Clear separation of concerns
-
-## 12. Additional Resources
-
-- **[Interface Segregation Example](../Examples/InterfaceSegregation.cs)**
-- **[Interface Segregation in TypeScript - LinkedIn](https://www.linkedin.com/pulse/interface-segregation-principle-typescript-dhananjay-kumar)** - Modern implementation with TypeScript.
+- **[ISP Design Patterns - OODesign](https://www.oodesign.com/interface-segregation-principle)** — Advanced patterns and implementation strategies.

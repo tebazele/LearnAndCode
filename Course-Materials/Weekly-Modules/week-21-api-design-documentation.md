@@ -7,28 +7,20 @@ This week focuses on helping junior developers understand REST API fundamentals 
 - Understand fundamental REST API principles and conventions.
 - Identify common HTTP methods and status codes.
 - Read and understand API documentation.
-- Recognize REST API best practices and common pitfalls.
-- Work with existing APIs effectively.
 - Polish RESTful design (status codes, resource names, pagination).
 - Document API using Swagger annotations and XML comments.
 - Introduce API versioning and response shaping.
 
 ## 2. Reading & Resources (50 min)
 
-- **[RESTful Web API Design](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)**
-- **[REST API Tutorial](https://restfulapi.net/)**
-- **[Best Practices for REST API Design](https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/)**
-- **Microsoft REST API Guidelines** – Resource naming, versioning, pagination.
-- **REST API Tutorial (restfulapi.net)** – Core concepts and terminology.
-- **Stack Overflow Blog: Best Practices for REST API Design** – Common pitfalls.
-- **Swagger/OpenAPI Best Practices** (cohort wiki) – Documentation focus.
-- Optional: Review public API docs (GitHub, Stripe, Twitter) for inspiration.
-- Optional videos: REST API Concepts & Examples, REST API Design Best Practices.
+- **[RESTful Web API Design](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design)** (20 min) - Microsoft's comprehensive REST guidelines.
+- **[REST API Tutorial](https://restfulapi.net/)** (15 min) - Core concepts and terminology.
+- **[Best Practices for REST API Design](https://stackoverflow.blog/2020/03/02/best-practices-for-rest-api-design/)** (15 min) - Common pitfalls and solutions.
 
-## 3. This Week’s Work
+## 3. This Week's Work
 
 - Add pagination support (`page`, `pageSize`) to task listing.
-- Configure `Swashbuckle` for XML comments + operation summaries.
+- Configure `Swashbuckle` for XML comments and operation summaries.
 - Add API versioning (`v1` default) using `Microsoft.AspNetCore.Mvc.Versioning` package.
 - Update `README.md` with API endpoint overview.
 
@@ -36,23 +28,31 @@ This week focuses on helping junior developers understand REST API fundamentals 
 
 - `TaskFlowAPI/Controllers/TasksController.cs`
 - `TaskFlowAPI/Services/Tasks/TaskService.cs`
-- `TaskFlowAPI/DTOs/Responses/PagedResponse.cs`
-- `TaskFlowAPI/Program.cs` (Swagger + versioning)
-- `TaskFlowAPI/TaskFlowAPI.csproj` (add XML documentation output)
-- This file (`Course-Materials/Weekly-Modules/week-21-api-design-documentation.md`) – append your journal and discussion prompt responses.
+- New: `TaskFlowAPI/DTOs/Responses/PagedResponse.cs`
+- `TaskFlowAPI/Program.cs` (Swagger and versioning configuration).
+- `TaskFlowAPI/TaskFlowAPI.csproj` (add XML documentation output).
+- `README.md` (add API endpoints section).
+- This file (`Course-Materials/Weekly-Modules/week-21-api-design-documentation.md`) — append your journal and discussion prompt responses.
 - `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 
-1. Branch `week-21/<your-name>`.
+1. Create branch `week-21-submission`.
 2. Enable XML comments in `csproj`: `<GenerateDocumentationFile>true</GenerateDocumentationFile>`.
-3. Install `Microsoft.AspNetCore.Mvc.Versioning` and configure `options.AssumeDefaultVersionWhenUnspecified = true`.
-4. Update controller route to include version (e.g., `[Route("api/v{version:apiVersion}/tasks")]`).
-5. Modify `GetTasks` action to accept `page`/`pageSize` query parameters and return `PagedResponse<TaskDto>`.
-6. Update service to apply pagination after filters.
-7. Add Swagger configuration to include XML comments and tags.
-8. Update `README.md` “What You Will Build” with API endpoints overview.
-9. Build/tests and hit Swagger to confirm docs show summaries + version.
+3. Install `Microsoft.AspNetCore.Mvc.Versioning`:
+   ```bash
+   dotnet add TaskFlowAPI package Microsoft.AspNetCore.Mvc.Versioning
+   ```
+4. Configure API versioning in `Program.cs` (see Section 11 for template).
+5. Update controller route to include version: `[Route("api/v{version:apiVersion}/tasks")]`.
+6. Create `PagedResponse<T>` DTO with page metadata (see Section 11 for template).
+7. Modify `GetTasks` action to accept `page`/`pageSize` query parameters and return `PagedResponse<TaskDto>`.
+8. Update service to apply pagination after filters using `Skip()` and `Take()`.
+9. Add XML doc comments to controller actions (see Section 11 for examples).
+10. Configure Swagger to include XML comments in `Program.cs`.
+11. Update `README.md` with API endpoints overview.
+12. Run `dotnet build TaskFlowAPI.sln` and verify no XML comment warnings.
+13. Test pagination via Swagger: `GET /api/v1/tasks?page=1&pageSize=10`.
 
 ## 6. How to Test
 
@@ -60,32 +60,50 @@ This week focuses on helping junior developers understand REST API fundamentals 
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
 ```
-- Manual: `GET /api/v1/tasks?page=1&pageSize=10` expecting paged metadata.
+
+Manual testing:
+```bash
+# Start API
+dotnet run --project TaskFlowAPI
+
+# Test pagination
+curl "https://localhost:5001/api/v1/tasks?page=1&pageSize=10"
+
+# Verify Swagger docs
+# Navigate to https://localhost:5001/swagger
+```
 
 ## 7. Success Criteria
 
 - API responds with paged payload containing metadata (page, pageSize, totalCount, totalPages).
 - Swagger UI displays operation summaries and parameter descriptions.
-- Versioned route works; old route removed or redirected.
-- `README.md` documents major endpoints and query params.
+- Versioned route works (`/api/v1/tasks`).
+- `README.md` documents major endpoints and query parameters.
+- XML documentation warnings suppressed or resolved.
+- Week 21 checkbox ticked in `WEEKLY_PROGRESS.md`.
 
 ## 8. Submission Process
 
-1.  Create a new branch for your weekly work (e.g., `git checkout -b week-21-submission`).
-2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 21 work"`).
-3.  Push the branch to your forked repository on GitHub.
-4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
-5.  Review, approve, and merge your own Pull Request.
+> **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
+
+1. Create a new branch for your weekly work (e.g., `git checkout -b week-21-submission`).
+2. Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 21 work"`).
+3. Push the branch to your forked repository on GitHub.
+4. On GitHub, create a Pull Request from your new branch to your `main` branch.
+5. Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 
 (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
 ### Journal:
-- *Documentation Update:* Record the most significant addition you made to `README.md` or swagger descriptions.
-- *Versioning Choice:* Note why you selected your versioning strategy and any migrations required later.
+
+- *Documentation Update: Record the most significant addition you made to `README.md` or Swagger descriptions.*
+- *Versioning Choice: Note why you selected your versioning strategy and any migrations required later.*
+- *Pagination Defaults: Document your choice of default page size and maximum limit, and the reasoning behind it.*
 
 ### Discussion Prep:
+
 - *How did you choose default page size and limits?*
 - *What versioning strategy did you implement and why?*
 - *How can clients discover available filters/pagination from docs?*
@@ -93,32 +111,30 @@ dotnet test TaskFlowAPI.sln
 
 ## 10. Time Estimate
 
-- 45 min – Reading.
-- 15 min – Planning.
-- 45 min – Pagination + versioning + docs updates.
-- 20 min - Journal + discussion prep.
-- 15 min – Test => PR => Review => Merge.
-**Total:** ~120 minutes.
+- 50 min — Reading.
+- 15 min — Planning and package installation.
+- 45 min — Pagination, versioning, and docs updates.
+- 20 min — Journal and discussion prep.
+- 15 min — Test, create PR, and merge.
 
-## 11. Configuration Examples
+**Total:** ~2 hours 25 minutes.
 
-### Step 3: Configure API Versioning
+## 11. Implementation Templates
+
+### API Versioning Configuration
 
 In `Program.cs`, add after `AddControllers()`:
 
 ```csharp
-// Install package first (if not already installed):
-// dotnet add package Microsoft.AspNetCore.Mvc.Versioning
-
 builder.Services.AddApiVersioning(options =>
 {
     options.DefaultApiVersion = new ApiVersion(1, 0);
     options.AssumeDefaultVersionWhenUnspecified = true;
-    options.ReportApiVersions = true;  // Adds "api-supported-versions" header to responses
+    options.ReportApiVersions = true;
 });
 ```
 
-**Update Controller Route:**
+Update controller route:
 
 ```csharp
 [ApiController]
@@ -130,20 +146,20 @@ public class TasksController : ControllerBase
 }
 ```
 
-### Step 7: Configure Swagger for XML Comments
+### Swagger Configuration with XML Comments
 
-**1. Enable XML documentation in .csproj:**
+Enable XML documentation in `TaskFlowAPI.csproj`:
 
 ```xml
 <PropertyGroup>
   <TargetFramework>net8.0</TargetFramework>
   <Nullable>enable</Nullable>
   <GenerateDocumentationFile>true</GenerateDocumentationFile>
-  <NoWarn>$(NoWarn);1591</NoWarn> <!-- Suppress warning for missing XML comments -->
+  <NoWarn>$(NoWarn);1591</NoWarn>
 </PropertyGroup>
 ```
 
-**2. Update AddSwaggerGen() in Program.cs:**
+Update `AddSwaggerGen()` in `Program.cs`:
 
 ```csharp
 using System.Reflection;
@@ -157,14 +173,13 @@ builder.Services.AddSwaggerGen(c =>
         Description = "Task management API for Learn and Code curriculum"
     });
     
-    // Include XML comments
     var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
     var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
     c.IncludeXmlComments(xmlPath);
 });
 ```
 
-**3. Add XML comments to controllers:**
+### XML Documentation Example
 
 ```csharp
 /// <summary>
@@ -184,59 +199,20 @@ public async Task<ActionResult<PagedResponse<TaskDto>>> GetTasks(
     [FromQuery] int pageSize = 20,
     [FromQuery] bool? status = null)
 {
-    // Implementation
-}
-```
-
-### Pagination Defaults (Industry Standards)
-
-```csharp
-public class PaginationParams
-{
-    private const int MaxPageSize = 100;
-    private int _pageSize = 20;  // Default: 20 items per page
-    
-    /// <summary>
-    /// Page number (1-based). Default: 1
-    /// </summary>
-    public int Page { get; set; } = 1;
-    
-    /// <summary>
-    /// Items per page. Default: 20, Max: 100
-    /// </summary>
-    public int PageSize
-    {
-        get => _pageSize;
-        set => _pageSize = (value > MaxPageSize) ? MaxPageSize : value;
-    }
-}
-```
-
-**Why these defaults?**
-
-- **Default page size: 20** - Balances data transfer vs number of requests
-- **Maximum page size: 100** - Prevents abuse and performance issues
-- **Default page: 1** - Intuitive for most users (first page)
-- **Validation:** page >= 1, pageSize >= 1 && pageSize <= max
-
-**Validation example:**
-
-```csharp
-public async Task<ActionResult<PagedResponse<TaskDto>>> GetTasks(
-    [FromQuery] int page = 1,
-    [FromQuery] int pageSize = 20)
-{
     if (page < 1)
         return BadRequest("Page must be >= 1");
         
     if (pageSize < 1 || pageSize > 100)
         return BadRequest("PageSize must be between 1 and 100");
     
-    // ... pagination logic
+    var result = await _service.GetAllTasksAsync(page, pageSize, status);
+    return Ok(result);
 }
 ```
 
-### PagedResponse Template
+### PagedResponse DTO
+
+Create: `TaskFlowAPI/DTOs/Responses/PagedResponse.cs`
 
 ```csharp
 namespace TaskFlowAPI.DTOs.Responses;
@@ -283,7 +259,7 @@ public class PagedResponse<T>
 }
 ```
 
-### Pagination Implementation Example
+### Pagination Implementation
 
 ```csharp
 public async Task<PagedResponse<TaskDto>> GetAllTasksAsync(int page, int pageSize)
@@ -311,16 +287,27 @@ public async Task<PagedResponse<TaskDto>> GetAllTasksAsync(int page, int pageSiz
 }
 ```
 
+### Pagination Defaults (Industry Standards)
+
+- **Default page size: 20** - Balances data transfer vs number of requests.
+- **Maximum page size: 100** - Prevents abuse and performance issues.
+- **Default page: 1** - Intuitive for most users (first page).
+- **Validation:** page >= 1, pageSize >= 1 && pageSize <= 100.
+
 ## 12. Additional Resources
 
-- **[Documentation Example](../Examples/Documentation.md)**
+### Examples
 
-### Video Tutorials:
-- **[REST API Concepts and Examples](https://www.youtube.com/watch?v=7YcW25PHnAA)**
-- **[REST API Design Best Practices](https://www.youtube.com/watch?v=MF9qGE2oPnE)**
-- **[What is a REST API?](https://www.youtube.com/watch?v=lsMQRaeKNDk)**
+- **[Documentation Example](../Examples/Documentation.md)** - Review for API documentation patterns.
 
-### Documentation Examples:
-- **[GitHub REST API Documentation](https://docs.github.com/en/rest)**
-- **[Twitter API Documentation](https://developer.twitter.com/en/docs/api-reference-index)**
-- **[Stripe API Documentation](https://stripe.com/docs/api)**
+### External Resources
+
+- **[GitHub REST API Documentation](https://docs.github.com/en/rest)** - Example of excellent API docs.
+- **[Stripe API Documentation](https://stripe.com/docs/api)** - Gold standard for developer experience.
+- **[OpenAPI Specification](https://swagger.io/specification/)** - Complete Swagger/OpenAPI reference.
+
+### Optional Deep Dives
+
+- **[REST API Concepts and Examples](https://www.youtube.com/watch?v=7YcW25PHnAA)** (15 min) - Visual walkthrough.
+- **[REST API Design Best Practices](https://www.youtube.com/watch?v=MF9qGE2oPnE)** (12 min) - Common patterns.
+- **[What is a REST API?](https://www.youtube.com/watch?v=lsMQRaeKNDk)** (8 min) - Quick primer.

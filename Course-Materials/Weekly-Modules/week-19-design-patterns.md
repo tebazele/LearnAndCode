@@ -7,45 +7,43 @@ This week, we will explore various design patterns and their applications in sof
 - Understand the purpose and benefits of design patterns in software development.
 - Identify and differentiate between various design patterns.
 - Apply appropriate design patterns to your project to improve code quality and maintainability.
-- Discuss the relationship between design patterns and the Quality Manifesto's emphasis on well-structured code.
 - Implement Factory pattern for creating tasks with context-aware defaults.
 - Review and solidify Strategy pattern usage (filters) and Repository pattern.
 - Document when each pattern is appropriate within `TaskFlowAPI`.
 
 ## 2. Reading & Resources (50 min)
 
-- **[Patterns.dev](https://www.patterns.dev/posts)** – Browse sections on creational and behavioral patterns.
-- **[Refactoring Guru: Design Patterns](https://refactoring.guru/design-patterns)** – Reference implementations and UML diagrams.
-- **[Sourcemaking: Design Patterns](https://sourcemaking.com/design_patterns)** – Additional explanations with variations.
-- **[Tutorialspoint Design Patterns Overview](https://www.tutorialspoint.com/design_pattern/design_pattern_overview.htm)** – Quick refresher on categories.
-- **[YouTube: 10 Design Patterns Explained in 10 Minutes](https://www.youtube.com/watch?v=tv-_1er1mWI)** – High-level tour.
-- Focus on Factory & Strategy sections as they align with this week’s work.
+- **[Refactoring Guru: Design Patterns](https://refactoring.guru/design-patterns)** (20 min) - Focus on Factory and Strategy patterns.
+- **[Patterns.dev - Creational Patterns](https://www.patterns.dev/posts)** (15 min) - Modern pattern implementations.
+- **[Sourcemaking: Design Patterns](https://sourcemaking.com/design_patterns)** (15 min) - Additional explanations with variations.
 
-## 3. This Week’s Work
+## 3. This Week's Work
 
 - Create `TaskFactory` responsible for constructing `TaskEntity` instances based on request type (default due dates, priority rules).
-- Update `TaskService` to use factory instead of `MapToEntity` for creation.
-- Document existing Strategy usage for filters and ensure it’s extensible (no direct instantiation in service).
+- Update `TaskService` to use factory instead of direct entity construction.
+- Document existing Strategy usage for filters and ensure it's extensible (no direct instantiation in service).
 
 ## 4. Files to Modify
 
-- `TaskFlowAPI/Services/Tasks/TaskFactory.cs` (new)
+- New: `TaskFlowAPI/Services/Tasks/TaskFactory.cs`
 - `TaskFlowAPI/Services/Tasks/TaskService.cs`
-- `TaskFlowAPI/Services/Tasks/Mapping/TaskMapper.cs` (adjust to rely on factory)
-- Update DI registration (`Program.cs` or `ServiceCollectionExtensions`)
-- `docs/` add short explanation snippet if relevant
-- This file (`Course-Materials/Weekly-Modules/week-19-design-patterns.md`) – append your journal and discussion prompt responses.
+- `TaskFlowAPI/Services/Tasks/Mapping/TaskMapper.cs` (adjust to rely on factory).
+- `TaskFlowAPI/Extensions/ServiceCollectionExtensions.cs` or `Program.cs` (DI registration).
+- This file (`Course-Materials/Weekly-Modules/week-19-design-patterns.md`) — append your journal and discussion prompt responses.
 - `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
 
-1. Branch `week-19/<your-name>`.
-2. Design `TaskFactory` with methods like `CreateNewTask(CreateTaskRequest request, ISystemClock clock)` returning a fully initialized entity.
+1. Create branch `week-19-submission`.
+2. Design `TaskFactory` with method `CreateNewTask(CreateTaskRequest request)` returning a fully initialized entity.
 3. Move creation logic (default priority, `CreatedAt`) from mapper/business rules into factory.
-4. Update `TaskService` to call factory before saving; ensure tests updated to mock factory.
-5. Review filter strategy registration—ensure service receives filters via abstraction (no `new` in service). Refactor if needed.
-6. Add XML doc or inline comments summarising when to use each pattern.
-7. Update tests to use fake factory as needed.
+4. Inject `ISystemClock` into factory for timestamp generation.
+5. Update `TaskService` to call factory before saving.
+6. Review filter strategy registration—ensure service receives filters via abstraction (no `new` in service). Refactor if needed.
+7. Register factory in DI: `services.AddScoped<TaskFactory>();`.
+8. Update tests to inject fake clock into factory.
+9. Add XML doc comments summarizing when to use each pattern.
+10. Run `dotnet build TaskFlowAPI.sln` and `dotnet test TaskFlowAPI.sln` to verify.
 
 ## 6. How to Test
 
@@ -53,32 +51,42 @@ This week, we will explore various design patterns and their applications in sof
 dotnet build TaskFlowAPI.sln
 dotnet test TaskFlowAPI.sln
 ```
-- Ensure unit tests mocking factory still reach 80% coverage.
+
+Manual verification (optional):
+- Create a task via Swagger and verify defaults are applied correctly.
+- Ensure unit tests using factory still reach 80% coverage.
 
 ## 7. Success Criteria
 
 - `TaskService` no longer constructs entities directly; factory handles creation.
+- Factory uses injected `ISystemClock` for timestamps.
 - Strategy pattern remains intact with DI-based filter registration.
-- Tests updated to use factory mock.
-- Build/tests succeed.
+- Tests updated to use factory with fake dependencies.
+- Build and tests succeed with no warnings.
+- Week 19 checkbox ticked in `WEEKLY_PROGRESS.md`.
 
 ## 8. Submission Process
 
-1.  Create a new branch for your weekly work (e.g., `git checkout -b week-19-submission`).
-2.  Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 19 work"`).
-3.  Push the branch to your forked repository on GitHub.
-4.  On GitHub, create a Pull Request from your new branch to your `main` branch.
-5.  Review, approve, and merge your own Pull Request.
+> **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
+
+1. Create a new branch for your weekly work (e.g., `git checkout -b week-19-submission`).
+2. Commit your changes to this branch (e.g., `git commit -m "feat: Complete Week 19 work"`).
+3. Push the branch to your forked repository on GitHub.
+4. On GitHub, create a Pull Request from your new branch to your `main` branch.
+5. Review, approve, and merge your own Pull Request.
 
 ## 9. Journal and Discussion Prep
 
 (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
 ### Journal:
-- *Pattern Selection:* Document why you chose factory vs. keeping logic in mapper/business rules.
-- *Future Pattern Ideas:* Note one additional pattern you considered and whether it fits the current scope.
+
+- *Pattern Selection: Document why you chose factory vs. keeping logic in mapper/business rules.*
+- *Separation of Concerns: How does the factory clarify the difference between creation and conversion?*
+- *Future Pattern Ideas: Note one additional pattern you considered and whether it fits the current scope.*
 
 ### Discussion Prep:
+
 - *How did the factory improve creation logic clarity?*
 - *What trade-offs exist when adding more patterns?*
 - *Which future features could reuse this factory?*
@@ -86,131 +94,176 @@ dotnet test TaskFlowAPI.sln
 
 ## 10. Time Estimate
 
-- 55 min – Reading.
-- 10 min – Pattern review + design.
-- 40 min – Implement factory + service/test updates.
-- 20 min - Journal + discussion prep.
-- 15 min – Test => PR => Review => Merge.
-**Total:** ~120 minutes.
+- 50 min — Reading.
+- 10 min — Pattern review and design.
+- 40 min — Implement factory, update service and tests.
+- 20 min — Journal and discussion prep.
+- 15 min — Test, create PR, and merge.
 
-## 11. Why Factory Pattern?
+**Total:** ~2 hours 15 minutes.
 
-### Current Problem:
+## 11. Factory Pattern Implementation
 
-**Mixing Concerns in TaskMapper:**
-```csharp
-// TaskMapper currently does BOTH conversion AND creation:
-public class TaskMapper
-{
-    public TaskDto ToDto(TaskEntity entity) { ... }      // ✓ Conversion (Entity → DTO)
-    public TaskEntity ToEntity(CreateTaskRequest req);  // ❌ Creation, not conversion!
-}
-```
+### TaskFactory Template
 
-**Issues:**
-1. **Unclear Responsibility:** Is mapper for conversion or creation?
-2. **No Context-Aware Logic:** Where do we add user-specific defaults?
-3. **Scattered Creation:** Entity creation logic mixed with mapping logic
-
-### Factory Solution:
-
-**Separation of Concerns:**
-- **Factory** = Creates NEW entities (domain object creation)
-- **Mapper** = Converts BETWEEN representations (DTO ↔ Entity)
-
-**Benefits:**
-1. **Extensibility:** Easy to add context-aware defaults (user role, tenant, etc.)
-2. **Testability:** Creation logic tested separately from mapping
-3. **Clarity:** Clear responsibility - factory creates, mapper converts
-
-### Example Use Cases:
-
-**Future enhancements that factories enable:**
+Create: `TaskFlowAPI/Services/Tasks/TaskFactory.cs`
 
 ```csharp
+namespace TaskFlowAPI.Services.Tasks;
+
+/// <summary>
+/// Factory for creating TaskEntity instances with context-aware defaults.
+/// </summary>
 public class TaskFactory
 {
     private readonly ISystemClock _clock;
-    private readonly IUserContext _userContext;  // Future: User info
     
+    public TaskFactory(ISystemClock clock)
+    {
+        _clock = clock;
+    }
+    
+    /// <summary>
+    /// Creates a new task entity from a request with appropriate defaults.
+    /// </summary>
     public TaskEntity CreateNewTask(CreateTaskRequest request)
     {
-        return new TaskEntity
-        {
-            Title = request.Title,
-            Priority = request.Priority ?? GetDefaultPriority(),  // Context-aware!
-            ProjectId = request.ProjectId ?? _userContext.DefaultProjectId,
-            CreatedAt = _clock.UtcNow,
-            CreatedBy = _userContext.CurrentUserId,  // Future
-            IsComplete = false
-        };
+        return TaskEntity.Create(
+            title: request.Title!,
+            projectId: request.ProjectId ?? 0,
+            description: request.Description,
+            priority: request.Priority ?? GetDefaultPriority(),
+            dueDate: request.DueDate,
+            createdAt: _clock.UtcNow
+        );
     }
     
     private int GetDefaultPriority()
     {
-        // Business logic: Managers get priority 1, others get priority 3
-        return _userContext.IsManager ? 1 : 3;
+        // Default priority logic (can be extended with user context)
+        return 2; // Medium priority
     }
 }
 ```
 
-### Factory vs Mapper
+### Updated TaskService Usage
 
 ```csharp
-// TaskMapper: Converts BETWEEN representations
-public TaskDto ToDto(TaskEntity entity) { ... }      // Entity → DTO
-public TaskEntity ToEntity(CreateTaskRequest req);  // ❌ This is creation, not conversion!
-
-// TaskFactory: Creates NEW entities
-public TaskEntity CreateNewTask(CreateTaskRequest req) { ... } // ✓ Clear responsibility
-
-// Both exist; different purposes:
-// - Factory: Request → Entity (domain creation with defaults)
-// - Mapper: Entity ↔ DTO (presentation layer conversion)
+public class TaskService : ITaskService
+{
+    private readonly ITaskRepository _repository;
+    private readonly TaskFactory _factory;
+    private readonly TaskMapper _mapper;
+    
+    public TaskService(
+        ITaskRepository repository,
+        TaskFactory factory,
+        TaskMapper mapper)
+    {
+        _repository = repository;
+        _factory = factory;
+        _mapper = mapper;
+    }
+    
+    public async Task<TaskDto> CreateTaskAsync(CreateTaskRequest request)
+    {
+        // Factory creates entity with defaults
+        var entity = _factory.CreateNewTask(request);
+        
+        // Repository saves
+        var created = await _repository.CreateAsync(entity);
+        
+        // Mapper converts to DTO
+        return _mapper.ToDto(created);
+    }
+}
 ```
 
-### Before Factory (Week 11-18):
+### Factory vs Mapper Responsibilities
+
+**TaskFactory (Creates):**
+- Request → Entity (with defaults).
+- Applies business rules for creation.
+- Context-aware initialization.
+
+**TaskMapper (Converts):**
+- Entity → DTO.
+- DTO → Entity (for updates only, not creation).
+- Pure conversion, no defaults.
+
+### DI Registration
 
 ```csharp
-// Creation logic scattered in mapper
-var entity = _mapper.ToEntity(request);  // Mapper doing creation
-var createdEntity = await _taskWriter.CreateAsync(entity);
-return _mapper.ToDto(createdEntity);     // Mapper doing conversion
+// ServiceCollectionExtensions.cs
+public static IServiceCollection AddTaskFlowServices(this IServiceCollection services)
+{
+    services.AddScoped<TaskFactory>();
+    services.AddScoped<ITaskService, TaskService>();
+    services.AddScoped<TaskMapper>();
+    // ... other services
+    
+    return services;
+}
 ```
 
-**Problems:**
-- Mapper has two responsibilities (creation + conversion)
-- No clear place for context-aware defaults
-- Hard to add business rules to creation
-
-### After Factory (Week 19):
+### Test Example
 
 ```csharp
-// Clear separation
-var entity = _factory.CreateNewTask(request);  // Factory creates with defaults
-var createdEntity = await _taskWriter.CreateAsync(entity);
-return _mapper.ToDto(createdEntity);            // Mapper converts
+[Fact]
+public async Task CreateTaskAsync_UsesFactory()
+{
+    // Arrange
+    var fakeClock = new FakeSystemClock(new DateTime(2025, 1, 15));
+    var factory = new TaskFactory(fakeClock);
+    var fakeRepo = new FakeTaskRepository();
+    var service = new TaskService(fakeRepo, factory, new TaskMapper());
+    
+    var request = new CreateTaskRequest { Title = "Test Task" };
+    
+    // Act
+    var result = await service.CreateTaskAsync(request);
+    
+    // Assert
+    result.CreatedAt.Should().Be(new DateTime(2025, 1, 15));
+}
 ```
 
-**Benefits:**
-- Each class has one responsibility
-- Easy to add context-aware defaults to factory
-- Mapper only does conversion
-- Creation logic centralized and testable
+## 12. Patterns Review
 
-### When to Use Factory Pattern:
+### Patterns Already in TaskFlowAPI
 
-**Use Factory when:**
-- Object creation has complex initialization
-- Need context-aware defaults (user, tenant, environment)
-- Creation logic needs to be tested independently
-- Multiple ways to create same object type
+**Repository Pattern (Week 8):**
+- Abstracts data access.
+- `ITaskRepository` hides EF Core details.
 
-**Don't use Factory when:**
-- Simple objects with no special creation logic
-- DTOs or data containers (no behavior)
-- Creation is truly trivial (one constructor call)
+**Strategy Pattern (Week 12):**
+- Encapsulates algorithms (filtering).
+- `ITaskFilter` implementations injected via DI.
 
-## 12. Additional Resources
+**Factory Pattern (Week 19):**
+- Encapsulates object creation.
+- `TaskFactory` handles entity initialization.
 
-- **[Design Patterns Example](../Examples/DesignPatterns.md)**
+### When to Use Each Pattern
+
+| Pattern | Use When | Example in TaskFlowAPI |
+|---------|----------|------------------------|
+| Factory | Complex object creation with defaults | `TaskFactory.CreateNewTask()` |
+| Strategy | Algorithm selection at runtime | `ITaskFilter` implementations |
+| Repository | Abstract data access layer | `ITaskRepository` |
+
+## 13. Additional Resources
+
+### Examples
+
+- **[Design Patterns Example](../Examples/DesignPatterns.md)** - Review for pattern implementations.
+
+### External Resources
+
+- **[Refactoring Guru: Factory Pattern](https://refactoring.guru/design-patterns/factory-method)** - Detailed pattern explanation.
+- **[C# Design Patterns](https://www.dofactory.com/net/design-patterns)** - .NET-specific implementations.
+
+### Optional Deep Dives
+
+- **[YouTube: 10 Design Patterns Explained in 10 Minutes](https://www.youtube.com/watch?v=tv-_1er1mWI)** (10 min) - High-level tour.
+- **[Tutorialspoint Design Patterns Overview](https://www.tutorialspoint.com/design_pattern/design_pattern_overview.htm)** - Quick refresher on categories.

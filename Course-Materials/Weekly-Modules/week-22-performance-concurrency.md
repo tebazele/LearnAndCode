@@ -13,9 +13,9 @@ We are intentionally **not** doing caching this week, and we are skipping Clean 
 
 ## 2. Reading & Resources (60 min)
 
-- **[Async/Await Best Practices in Asynchronous Programming](https://learn.microsoft.com/en-us/archive/msdn-magazine/2013/march/async-await-best-practices-in-asynchronous-programming)** by Stephen Cleary (20 min) — The canonical async/await best-practices primer. Covers "async all the way", avoiding `async void`, and common deadlock/performance footguns.
-- **[ConfigureAwait FAQ](https://devblogs.microsoft.com/dotnet/configureawait-faq/)** by Stephen Toub (15 min) — Explains context capturing and when `ConfigureAwait(false)` helps (and when it's unnecessary).
-- **[Performance Best Practices in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/performance/performance-best-practices)** (25 min) — Official Microsoft guidance for high-signal performance decisions in web apps. Emphasizes async I/O, cancellation, and avoiding thread pool starvation.
+- **[Async/Await Best Practices in Asynchronous Programming](https://learn.microsoft.com/en-us/archive/msdn-magazine/2013/march/async-await-best-practices-in-asynchronous-programming)** (20 min) - Stephen Cleary's canonical async/await primer.
+- **[ConfigureAwait FAQ](https://devblogs.microsoft.com/dotnet/configureawait-faq/)** (15 min) - When ConfigureAwait(false) helps (and when it's unnecessary).
+- **[Performance Best Practices in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/performance/performance-best-practices)** (25 min) - Official Microsoft guidance for async I/O and cancellation.
 
 ## 3. This Week's Work
 
@@ -28,7 +28,7 @@ We are intentionally **not** doing caching this week, and we are skipping Clean 
 ## 4. Files to Modify
 
 - `TaskFlowAPI/Controllers/ReportsController.cs`
-- This file (`Course-Materials/Weekly-Modules/week-22-performance-caching.md`) — append your journal and discussion prompt responses.
+- This file (`Course-Materials/Weekly-Modules/week-22-async-best-practices.md`) — append your journal and discussion prompt responses.
 - `WEEKLY_PROGRESS.md`
 
 ## 5. Step-by-Step Instructions
@@ -38,20 +38,20 @@ We are intentionally **not** doing caching this week, and we are skipping Clean 
 2. **Read the async articles first (60 min).**
    
    Do not start "fixing code" until you understand what patterns to look for. Pay special attention to:
-   - Stephen Cleary's "Async All the Way" principle
-   - When `.Result` and `.Wait()` cause problems
-   - How cancellation tokens flow through async call chains
-   - When `Task.Run` is appropriate (hint: rarely in ASP.NET Core)
+   - Stephen Cleary's "Async All the Way" principle.
+   - When `.Result` and `.Wait()` cause problems.
+   - How cancellation tokens flow through async call chains.
+   - When `Task.Run` is appropriate (hint: rarely in ASP.NET Core).
 
 3. **Locate the anti-patterns (10 min).**
    
    Open `TaskFlowAPI/Controllers/ReportsController.cs` and find all `// TODO Week 22:` comments.
    
    You should find **4 distinct anti-patterns** to fix:
-   - Creating empty cancellation tokens
-   - Using `.Result` to block on async operations
-   - Unnecessary `Task.Run` wrapper
-   - Fire-and-forget async call
+   - Creating empty cancellation tokens.
+   - Using `.Result` to block on async operations.
+   - Unnecessary `Task.Run` wrapper.
+   - Fire-and-forget async call.
 
 4. **Task A: Fix Cancellation Token Propagation (20 min)**
    
@@ -63,18 +63,18 @@ We are intentionally **not** doing caching this week, and we are skipping Clean 
    ```
    
    **What's Wrong:**
-   - Creates a token that can never be cancelled
-   - Ignores the HTTP request's cancellation token (when user closes browser, etc.)
-   - Wastes resources on abandoned requests
+   - Creates a token that can never be cancelled.
+   - Ignores the HTTP request's cancellation token (when user closes browser, etc.).
+   - Wastes resources on abandoned requests.
    
    **Fix:**
-   - ASP.NET Core automatically binds `CancellationToken cancellationToken` parameter to `HttpContext.RequestAborted`
-   - Replace `new CancellationToken()` with the `cancellationToken` parameter
-   - This allows the operation to be cancelled if the client disconnects
+   - ASP.NET Core automatically binds `CancellationToken cancellationToken` parameter to `HttpContext.RequestAborted`.
+   - Replace `new CancellationToken()` with the `cancellationToken` parameter.
+   - This allows the operation to be cancelled if the client disconnects.
    
    **Checkpoint:**
-   - [ ] No `new CancellationToken()` calls remain in request handlers
-   - [ ] Method parameter `cancellationToken` is passed to all async framework calls
+   - [ ] No `new CancellationToken()` calls remain in request handlers.
+   - [ ] Method parameter `cancellationToken` is passed to all async framework calls.
 
 5. **Task B: Remove Sync-Over-Async Pattern (25 min)**
    
@@ -86,20 +86,20 @@ We are intentionally **not** doing caching this week, and we are skipping Clean 
    ```
    
    **What's Wrong:**
-   - Blocks a thread pool thread waiting for I/O
-   - Can cause thread pool starvation under load
-   - Makes the async method pointless (you're not actually async anymore)
-   - This specific example also duplicates work (calling GetAll twice!)
+   - Blocks a thread pool thread waiting for I/O.
+   - Can cause thread pool starvation under load.
+   - Makes the async method pointless (you're not actually async anymore).
+   - This specific example also duplicates work (calling GetAll twice!).
    
    **Fix:**
-   - Remove the entire redundant call
-   - Use the already-awaited `allTasks` variable instead
-   - If you needed this call, you would `await` it instead of using `.Result`
+   - Remove the entire redundant call.
+   - Use the already-awaited `allTasks` variable instead.
+   - If you needed this call, you would `await` it instead of using `.Result`.
    
    **Checkpoint:**
-   - [ ] No `.Result` calls remain in the method
-   - [ ] No `.Wait()` calls remain
-   - [ ] No `.GetAwaiter().GetResult()` calls remain
+   - [ ] No `.Result` calls remain in the method.
+   - [ ] No `.Wait()` calls remain.
+   - [ ] No `.GetAwaiter().GetResult()` calls remain.
 
 6. **Task C: Fix Unnecessary Task.Run (20 min)**
    
@@ -116,13 +116,13 @@ We are intentionally **not** doing caching this week, and we are skipping Clean 
    ```
    
    **What's Wrong:**
-   - `Task.Run` is for offloading work to background threads (useful in UI apps)
+   - `Task.Run` is for offloading work to background threads (useful in UI apps).
    - In ASP.NET Core request handlers, you're already on a thread pool thread!
-   - This adds overhead (queuing work, context switching) for no benefit
-   - Then blocking with `.Result` defeats any potential benefit anyway
-   - This is CPU-bound work that's fast — no need for async at all
+   - This adds overhead (queuing work, context switching) for no benefit.
+   - Then blocking with `.Result` defeats any potential benefit anyway.
+   - This is CPU-bound work that's fast — no need for async at all.
    
-   **Fix Option 1 (Recommended):** Make it synchronous
+   **Fix (Recommended):** Make it synchronous
    ```csharp
    var completedTasks = CountCompletedTasks(projectTasks);
    
@@ -132,21 +132,10 @@ We are intentionally **not** doing caching this week, and we are skipping Clean 
    }
    ```
    
-   **Fix Option 2 (If keeping async):** Remove `Task.Run` and await properly
-   ```csharp
-   var completedTasks = await CountCompletedTasksAsync(projectTasks, cancellationToken);
-   
-   private Task<int> CountCompletedTasksAsync(List<TaskDto> tasks, CancellationToken ct)
-   {
-       // Still questionable - this is CPU work, not I/O
-       return Task.FromResult(tasks.Count(t => t.IsCompleted));
-   }
-   ```
-   
    **Checkpoint:**
-   - [ ] No `Task.Run` in request handler code
-   - [ ] CPU-bound work that's fast (< 50ms) is synchronous
-   - [ ] No `.Result` blocking on async methods
+   - [ ] No `Task.Run` in request handler code.
+   - [ ] CPU-bound work that's fast (< 50ms) is synchronous.
+   - [ ] No `.Result` blocking on async methods.
 
 7. **Task D: Fix Fire-and-Forget (20 min)**
    
@@ -160,10 +149,10 @@ We are intentionally **not** doing caching this week, and we are skipping Clean 
    ```
    
    **What's Wrong:**
-   - If `SimulateAuditLogWriteAsync` throws an exception, it's lost
-   - No guarantee the audit log is written before response is sent
-   - The `_` discard makes it look intentional, but it's still wrong
-   - The HTTP response might return before the work completes
+   - If `SimulateAuditLogWriteAsync` throws an exception, it's lost.
+   - No guarantee the audit log is written before response is sent.
+   - The `_` discard makes it look intentional, but it's still wrong.
+   - The HTTP response might return before the work completes.
    
    **Fix:**
    ```csharp
@@ -173,26 +162,26 @@ We are intentionally **not** doing caching this week, and we are skipping Clean 
    ```
    
    **When is fire-and-forget acceptable?**
-   - Almost never in request handler code
-   - If you truly need background work, use proper background service patterns
-   - You must have explicit exception handling and lifetime management
+   - Almost never in request handler code.
+   - If you truly need background work, use proper background service patterns.
+   - You must have explicit exception handling and lifetime management.
    
    **Checkpoint:**
-   - [ ] No discarded tasks (`_ = SomeAsyncCall()`) in request handlers
-   - [ ] All async operations are awaited or explicitly handled
+   - [ ] No discarded tasks (`_ = SomeAsyncCall()`) in request handlers.
+   - [ ] All async operations are awaited or explicitly handled.
 
 8. **Verify Your Fixes (10 min)**
    
    After fixing all anti-patterns, use this checklist:
    
    **Code Review Checklist:**
-   - [ ] `GenerateProjectSummaryReport` method signature includes `CancellationToken cancellationToken`
-   - [ ] All calls to `_taskService.GetAll()` pass the `cancellationToken` parameter
-   - [ ] No redundant calls to `GetAll` (should only call it once)
-   - [ ] No `.Result`, `.Wait()`, or `.GetAwaiter().GetResult()` calls
-   - [ ] `CountCompletedTasksAsync` is either synchronous or properly awaited (no `Task.Run`)
-   - [ ] `SimulateAuditLogWriteAsync` is awaited, not discarded
-   - [ ] Method compiles with no warnings
+   - [ ] `GenerateProjectSummaryReport` method signature includes `CancellationToken cancellationToken`.
+   - [ ] All calls to `_taskService.GetAll()` pass the `cancellationToken` parameter.
+   - [ ] No redundant calls to `GetAll` (should only call it once).
+   - [ ] No `.Result`, `.Wait()`, or `.GetAwaiter().GetResult()` calls.
+   - [ ] `CountCompletedTasksAsync` is either synchronous or properly awaited (no `Task.Run`).
+   - [ ] `SimulateAuditLogWriteAsync` is awaited, not discarded.
+   - [ ] Method compiles with no warnings.
 
 9. Run build and tests:
    
@@ -202,10 +191,10 @@ We are intentionally **not** doing caching this week, and we are skipping Clean 
    ```
    
    Optional manual verification:
-   - Run the API: `dotnet run --project TaskFlowAPI`
-   - Hit the endpoint: `GET https://localhost:5001/api/Reports/project-summary/1`
-   - Verify it returns valid JSON with project statistics
-   - Check logs for any async-related warnings
+   - Run the API: `dotnet run --project TaskFlowAPI`.
+   - Hit the endpoint: `GET https://localhost:5001/api/Reports/project-summary/1`.
+   - Verify it returns valid JSON with project statistics.
+   - Check logs for any async-related warnings.
 
 ## 6. How to Test
 
@@ -234,6 +223,8 @@ Expected: Valid JSON response with project statistics, no errors/warnings in log
 - Week 22 checkbox ticked in `WEEKLY_PROGRESS.md`.
 
 ## 8. Submission Process
+
+> **Reminder:** For your weekly submission, please follow the fork-and-PR workflow outlined in the `SETUP.MD` guide. You will create a Pull Request on your **own fork**, not the main curriculum repository, and then approve and merge it yourself.
 
 1. Create a new branch for your weekly work (e.g., `git checkout -b week-22-submission`).
 2. Commit your changes to this branch (e.g., `git commit -m "refactor: fix async anti-patterns in ReportsController"`).
@@ -276,15 +267,15 @@ Expected: Valid JSON response with project statistics, no errors/warnings in log
 
 ### Examples
 
-- **[Async/Await Anti-Patterns](../Examples/AsyncAntiPatterns.md)** — Common mistakes and how to fix them (if this example exists).
+- **[Async/Await Anti-Patterns](../Examples/AsyncAntiPatterns.md)** - Common mistakes and how to fix them.
 
 ### External Resources
 
-- **[Stephen Cleary's Blog](https://blog.stephencleary.com/)** — Deep dives on async/await patterns and pitfalls.
-- **[Microsoft Docs: Cancellation in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/request-features)** — How request cancellation works in ASP.NET Core.
-- **[David Fowler's ASP.NET Core Performance Tips](https://github.com/davidfowl/AspNetCoreDiagnosticScenarios/blob/master/AsyncGuidance.md)** — Practical async guidance from ASP.NET Core architect.
+- **[Stephen Cleary's Blog](https://blog.stephencleary.com/)** - Deep dives on async/await patterns and pitfalls.
+- **[Microsoft Docs: Cancellation in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/request-features)** - How request cancellation works.
+- **[David Fowler's ASP.NET Core Performance Tips](https://github.com/davidfowl/AspNetCoreDiagnosticScenarios/blob/master/AsyncGuidance.md)** - Practical async guidance from ASP.NET Core architect.
 
 ### Optional Deep Dives
 
-- **[There Is No Thread](https://blog.stephencleary.com/2013/11/there-is-no-thread.html)** — Stephen Cleary's classic explanation of async/await.
-- **[ConfigureAwait FAQ](https://devblogs.microsoft.com/dotnet/configureawait-faq/)** — When and why to use ConfigureAwait(false) (rarely needed in ASP.NET Core apps).
+- **[There Is No Thread](https://blog.stephencleary.com/2013/11/there-is-no-thread.html)** - Stephen Cleary's classic explanation of async/await.
+- **[ConfigureAwait FAQ](https://devblogs.microsoft.com/dotnet/configureawait-faq/)** - When and why to use ConfigureAwait(false).
