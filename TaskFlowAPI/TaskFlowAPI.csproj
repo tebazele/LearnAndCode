@@ -10,8 +10,8 @@
     The PropertyGroup contains high-level project settings.
   -->
   <PropertyGroup>
-    <!-- Specifies the target framework for the application. `net8.0` means we are using .NET 8. -->
-    <TargetFramework>net8.0</TargetFramework>
+    <!-- Specifies the target framework for the application. `net10.0` means we are using .NET 10. -->
+    <TargetFramework>net10.0</TargetFramework>
     <!-- Enables nullable reference types. This helps prevent null reference exceptions by making the compiler warn you about potential nulls. -->
     <Nullable>enable</Nullable>
     <!-- Enables implicit global usings. The compiler will automatically generate a file with common `using` statements (like `System`, `System.Linq`, etc.) so you don't have to add them to every file. -->
@@ -32,10 +32,10 @@
     <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
     
     <!-- Support for OpenAPI (Swagger) documentation. -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.21" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
 
     <!-- Middleware for compressing HTTP responses. -->
-    <PackageReference Include="Microsoft.AspNetCore.ResponseCompression" Version="2.3.0" />
+    <PackageReference Include="Microsoft.AspNetCore.ResponseCompression" Version="10.0.0" />
 
     <!-- 
       Entity Framework Core design-time tools. 
@@ -43,19 +43,19 @@
       The `PrivateAssets` and `IncludeAssets` tags control how this dependency is used and published.
       `PrivateAssets="all"` means this package is only for development and won't be published with the final application.
     -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.10">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.1">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     
     <!-- The EF Core database provider for SQLite. -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.1" />
     
     <!-- Serilog: A structured logging library for .NET. -->
     <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
     
     <!-- Swashbuckle: The library that generates the Swagger UI for our API. -->
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.2.0" />
   </ItemGroup>
 
 </Project>
