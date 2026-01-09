@@ -34,8 +34,11 @@
     <!-- Support for OpenAPI (Swagger) documentation. -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
 
-    <!-- Middleware for compressing HTTP responses. -->
-    <PackageReference Include="Microsoft.AspNetCore.ResponseCompression" Version="10.0.0" />
+    <!-- 
+      NOTE: Microsoft.AspNetCore.ResponseCompression is now built into ASP.NET Core 10.0
+      and no longer needs to be referenced as a separate package.
+      Response compression functionality is still available - it's just part of the framework now.
+    -->
 
     <!-- 
       Entity Framework Core design-time tools. 
