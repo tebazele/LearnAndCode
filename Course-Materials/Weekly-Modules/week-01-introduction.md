@@ -218,3 +218,13 @@ Before exploring the codebase, review these architecture diagrams to understand 
 - Team chat `#_____` for quick questions.
 - Mentor: `_____`.
 - Schedule 1:1 with mentor or L&C leadership if still blocked after chat/office hours.
+
+# Journal Entry
+Install ef 8.0.11 `dotnet tool install --global dotnet-ef --version 8.0.11`
+Update model for migration: 
+```
+dotnet ef migrations add UpdateModel
+dotnet ef database update
+```
+Swagger is set up on port 5000 (make public?)
+https://opulent-computing-machine-x54v96r9qg5q2pxp9-5000.app.github.dev/swagger/index.html
