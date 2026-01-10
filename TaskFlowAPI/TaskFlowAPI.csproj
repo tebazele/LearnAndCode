@@ -57,8 +57,8 @@
     <!-- Serilog: A structured logging library for .NET. -->
     <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
     
-    <!-- Swashbuckle: The library that generates the Swagger UI for our API. -->
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.2.0" />
+    <!-- Scalar: The library that generates the Swagger UI for our API. -->
+    <PackageReference Include="Scalar.AspNetCore" Version="1.2.42" />
   </ItemGroup>
 
 </Project>

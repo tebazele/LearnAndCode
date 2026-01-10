@@ -40,7 +40,7 @@ builder.Services.AddControllers(); // Adds the services required for controllers
 
 // These two lines set up Swagger, a tool for generating interactive API documentation.
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddOpenApi();
 
 // Here we register our `TaskFlowDbContext` with the DI container.
 // We configure it to use SQLite as the database provider and get the connection string from our configuration file.
@@ -93,8 +93,8 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     // If so, we enable the Swagger UI, which provides a helpful, interactive page for testing the API.
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 // This is our custom global exception handler, defined in the `ExceptionMiddlewareExtensions` file.
