@@ -229,3 +229,12 @@ dotnet ef database update
 Swagger is set up on port 5000 (make public? Not necessary)
 https://opulent-computing-machine-x54v96r9qg5q2pxp9-5000.app.github.dev/swagger/index.html
 
+In codespaces, github only forwards the primary port and handles https redirection so you can comment out `app.UseHttpsRedirection();`
+
+Locally, both 5000 and 5001 are configured. Looks like this: 
+```
+Local:     Browser → https://localhost:5001 → Your API (direct HTTPS)
+
+Codespaces: Browser → https://...github.dev:5000 → GitHub Proxy (HTTPS) → http://container:5000 → Your API (HTTP)
+```
+
