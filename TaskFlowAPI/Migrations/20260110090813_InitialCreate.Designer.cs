@@ -11,14 +11,14 @@ using TaskFlowAPI.Data;
 namespace TaskFlowAPI.Migrations
 {
     [DbContext(typeof(TaskFlowDbContext))]
-    [Migration("20251030171854_InitialCreate")]
+    [Migration("20260110090813_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "9.0.10");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.1");
 
             modelBuilder.Entity("TaskFlowAPI.Entities.ProjectEntity", b =>
                 {
@@ -43,7 +43,7 @@ namespace TaskFlowAPI.Migrations
                         new
                         {
                             Id = 1,
-                            Description = "Seed data used during the course. Feel free to replace after Week 4.",
+                            Description = "Seed data used during the course. Feel free to replace after Week 6.",
                             Name = "Sample Project"
                         });
                 });
