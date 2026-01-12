@@ -2,7 +2,7 @@
 // In modern .NET applications, `Program.cs` is where the application is configured and launched.
 // It sets up all the necessary services, configures the HTTP request pipeline, and starts the web server.
 // This file uses the "minimal hosting model" introduced in .NET 6, which simplifies the startup process.
-
+using Scalar.AspNetCore;
 using FluentValidation.AspNetCore; // Integrates FluentValidation with ASP.NET Core.
 using Microsoft.EntityFrameworkCore; // Provides Entity Framework Core functionality.
 using Serilog; // Imports the Serilog logging library.
@@ -102,11 +102,24 @@ app.UseTaskFlowExceptionHandler();
 
 app.UseSerilogRequestLogging(); // Adds a middleware that logs details about each incoming request.
 app.UseResponseCompression(); // Compresses responses to save bandwidth.
-app.UseHttpsRedirection(); // Redirects HTTP requests to HTTPS.
+
+// Disable HTTPS redirection in development to avoid certificate issues in container environments
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection(); // Redirects HTTP requests to HTTPS.
+}
+
 app.UseAuthorization(); // Applies authorization policies.
 
 // This middleware is responsible for routing incoming requests to the correct controller action.
 app.MapControllers();
+
+// Map root path to redirect to the API documentation
+app.MapGet("/", async (HttpContext context) =>
+{
+    context.Response.Redirect("/scalar/v1");
+    await Task.CompletedTask;
+});
 
 // --- Run the Application ---
 // This final line starts the web server and begins listening for incoming HTTP requests.
