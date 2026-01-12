@@ -159,12 +159,12 @@ Enable XML documentation in `TaskFlowAPI.csproj`:
 </PropertyGroup>
 ```
 
-Update `AddSwaggerGen()` in `Program.cs`:
+Update `AAddOpenApi()` in `Program.cs`:
 
 ```csharp
 using System.Reflection;
 
-builder.Services.AddSwaggerGen(c =>
+bbuilder.Services.AddOpenApi(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo 
     { 

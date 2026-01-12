@@ -181,7 +181,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services using extension methods
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddOpenApi();
 
 // Database
 builder.Services.AddDbContext<TaskFlowDbContext>(options =>
