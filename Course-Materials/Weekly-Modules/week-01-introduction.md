@@ -94,6 +94,7 @@ dotnet test TaskFlowAPI.sln
 ### Discussion Prep:
 
 - *What did you learn about the curriculum structure?*
+We'll be doing hands-on learning about how to write clean code in a C# api project
 - *Where do you expect to struggle?*
 - *What's your plan when blocked longer than 30 minutes?*
 
