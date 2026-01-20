@@ -9,3 +9,4 @@ TaskFlowAPI/taskflow.db
 TestResults/
 coverage/
 *.lcov
+.vscode/

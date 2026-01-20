@@ -19,15 +19,15 @@ namespace TaskFlowAPI.Controllers;
 // CODE SMELL: Abbreviations & Unclear Names (Clean Code Ch 2, pp. 17-48)
 // This controller WORKS but has TERRIBLE names that violate every principle of meaningful naming.
 // Problems to identify and fix:
-// 1. Abbreviations that obscure intent: svc (service), s (service?), t (task), dt (data/datetime?), req (request, but confusing)
+// 1. Abbreviations that obscure intent: _taskService (service), s (service?), t (task), dt (data/datetime?), req (request, but confusing)
 // 2. Single-letter variables: 't' (ambiguous), 's' (ambiguous), 'dt' (is this DateTime or DataTable?  Confusing!)
 // 3. Method names that don't reveal intention: Get() (get what?), GetOne() (one what?), Add() (add what?)
 // 4. Inconsistent naming style: some use abbreviations, some don't
 // 5. Disinformation: abbreviations can mean multiple things (dt = DateTime OR DataTransfer?)
 //
 // Refactor by: Apply Clean Code Chapter 2 principles:
-// - Replace abbreviations with full names (svc → taskService, t → taskDto, dt → ???)
-// - Use searchable names (can find 'svc' everywhere, which is noise)
+// - Replace abbreviations with full names (_taskService → taskService, t → taskDto, dt → ???)
+// - Use searchable names (can find '_taskService' everywhere, which is noise)
 // - Make distinctions meaningful (what's the difference between 't' and 'taskDto'?)
 // - Use pronounceable names (spell out 'taskRepository' so people can discuss it)
 // - Method names should be verb phrases (GetAllTasks, not Get; CreateTask, not Add)
@@ -61,16 +61,16 @@ public class TasksController : ControllerBase // Our class 'TasksController' inh
     // This is a private field to hold a reference to our task service.
     // The 'readonly' keyword means it can only be assigned a value when it's declared or in the constructor.
     // This is a common pattern for "Dependency Injection".
-    private readonly ITaskService svc; // TODO: Fix this name!
+    private readonly ITaskService _taskService; // TODO: Fix this name!
 
     // This is the constructor for the TasksController. It's called when a new instance of the controller is created.
     // The 'ITaskService s' parameter is an example of DEPENDENCY INJECTION.
     // Instead of the controller creating its own TaskService, the ASP.NET Core framework "injects" (provides) one for us.
     // This makes our code more modular and easier to test.
-    public TasksController(ITaskService s) // TODO: Fix this name!
+    public TasksController(ITaskService taskService) // TODO: Fix this name!
     {
         // We assign the injected service to our private field so we can use it in our methods below.
-        svc = s;
+        _taskService = taskService;
     }
 
     // This method is called an "Action Method". It handles HTTP GET requests.
@@ -80,14 +80,14 @@ public class TasksController : ControllerBase // Our class 'TasksController' inh
     // It's an 'async' method that returns a 'Task<IActionResult>'.
     // 'async' and 'await' allow for non-blocking operations, which is crucial for web server performance.
     // 'IActionResult' is an interface that represents the result of an action method (e.g., Ok, NotFound, BadRequest).
-    public async Task<IActionResult> Get(CancellationToken ct)
+    public async Task<IActionResult> GetTasks(CancellationToken cancellationToken)
     {
         // We call the service layer to get the data. The controller's job is not to know HOW to get the tasks,
         // but to know WHO to ask. In this case, it asks the ITaskService.
-        var t = await svc.GetAll(ct); // TODO: Fix the variable and method names.
+        var tasks = await _taskService.GetAll(cancellationToken); // TODO: Fix the variable and method names.
         
         // We wrap the result in an 'Ok' response, which sends the data back to the client with an HTTP 200 OK status code.
-        return Ok(t);
+        return Ok(tasks);
     }
 
     // This action method also handles HTTP GET requests, but for a specific task.
@@ -95,20 +95,20 @@ public class TasksController : ControllerBase // Our class 'TasksController' inh
     // The "{id}" part is a route parameter that gets mapped to the 'id' parameter in the method.
     // TODO: 'GetOne' one what?
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetOne(int id, CancellationToken ct)
+    public async Task<IActionResult> GetOne(int id, CancellationToken cancellationToken)
     {
         // We ask the service for a single task by its ID.
-        var t = await svc.Get(id, ct);
+        var task = await _taskService.GetOne(id, cancellationToken);
 
         // It's important to handle cases where the requested item doesn't exist.
-        if (t == null)
+        if (task == null)
         {
             // If the service returns null, we send back an HTTP 404 Not Found response.
             return NotFound();
         }
 
         // If the task is found, we send it back with an HTTP 200 OK status code.
-        return Ok(t);
+        return Ok(task);
     }
 
     // This action method handles HTTP POST requests, which are typically used for creating new resources.
@@ -116,7 +116,7 @@ public class TasksController : ControllerBase // Our class 'TasksController' inh
     [HttpPost]
     // The [FromBody] attribute tells ASP.NET to get the 'CreateTaskRequest' data from the body of the incoming HTTP request.
     // The client will send this data as JSON.
-    public async Task<IActionResult> Add([FromBody] CreateTaskRequest req, CancellationToken ct)
+    public async Task<IActionResult> AddTask([FromBody] CreateTaskRequest req, CancellationToken cancellationToken)
     {
         // Basic validation to ensure the client sent something.
         if (req == null)
@@ -126,12 +126,12 @@ public class TasksController : ControllerBase // Our class 'TasksController' inh
         }
 
         // We call the service to create the new task, passing the data we received from the client.
-        var dt = await svc.Add(req, ct);
+        var taskDto = await _taskService.AddTask(req, cancellationToken);
 
         // A best practice for POST requests is to return an HTTP 201 Created status code.
         // 'CreatedAtAction' does this and also includes a "Location" header in the response,
         // which points to the URL of the newly created resource (using the 'GetOne' action).
-        return CreatedAtAction(nameof(GetOne), new { id = dt.Id }, dt);
+        return CreatedAtAction(nameof(GetOne), new { id = taskDto.Id }, taskDto);
     }
 
     // WEEK 4 TODO: Add UpdateTask and DeleteTask action methods
