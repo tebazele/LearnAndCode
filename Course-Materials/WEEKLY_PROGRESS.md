@@ -3,7 +3,7 @@
 Mark a checkbox only when the assignment is complete, tests pass, and you have submitted your PR for review. Anything unchecked means the work is incomplete—seek help immediately.
 
 ## Phase 1 · Foundation
-- [ ] Week 1: Introduction & Quality Manifesto
+- [x] Week 1: Introduction & Quality Manifesto
 - [ ] Week 2: Meaningful Names
 - [ ] Week 3: Comments & Documentation
 - [ ] Week 4: Functions

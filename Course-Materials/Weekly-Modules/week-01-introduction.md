@@ -70,6 +70,8 @@ dotnet test TaskFlowAPI.sln
 
 (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
+see below
+
 ### Journal:
 
 **After completing Code Smell Scavenger Hunt:**
@@ -80,10 +82,14 @@ dotnet test TaskFlowAPI.sln
    - How many minutes might they waste?
    - How does this delay = increased cost to customer?
 
+   they'll wonder what it is and need to trace it through the code
+
 2. **Bug Risk Example:**
    The `GenerateProjectSummaryReport` method has 100+ lines. 
    - If a bug exists in "calculate percentage" logic, how hard is it to find?
    - How many OTHER things might break when you fix it?
+
+   Lots of things
 
 3. **Manifesto Connection:**
    - *The Cost of Mess: Robert C. Martin argues messy code is a professional failure. How does this align with the Manifesto's value of Refactoring?*
@@ -91,9 +97,12 @@ dotnet test TaskFlowAPI.sln
    - *Your Role: Which Manifesto value do you think will be the most challenging for you to implement in the `TaskFlow` API project and why?*
    - *NFRs: Beyond just functionality, what is one Non-Functional Requirement (NFR) that the `TaskFlow` API must meet to be considered "quality" by a partner?*
 
+   technical documenation because the code is written poorly
+
 ### Discussion Prep:
 
 - *What did you learn about the curriculum structure?*
+We'll be doing hands-on learning about how to write clean code in a C# api project
 - *Where do you expect to struggle?*
 - *What's your plan when blocked longer than 30 minutes?*
 
@@ -218,3 +227,23 @@ Before exploring the codebase, review these architecture diagrams to understand 
 - Team chat `#_____` for quick questions.
 - Mentor: `_____`.
 - Schedule 1:1 with mentor or L&C leadership if still blocked after chat/office hours.
+
+# Journal Entry Week 1
+Install ef 8.0.11 `dotnet tool install --global dotnet-ef --version 8.0.11`
+Update model for migration: 
+```
+dotnet ef migrations add UpdateModel
+dotnet ef database update
+```
+Swagger is set up on port 5000 (make public? Not necessary)
+https://opulent-computing-machine-x54v96r9qg5q2pxp9-5000.app.github.dev/swagger/index.html
+
+In codespaces, github only forwards the primary port and handles https redirection so you can comment out `app.UseHttpsRedirection();`
+
+Locally, both 5000 and 5001 are configured. Looks like this: 
+```
+Local:     Browser → https://localhost:5001 → Your API (direct HTTPS)
+
+Codespaces: Browser → https://...github.dev:5000 → GitHub Proxy (HTTPS) → http://container:5000 → Your API (HTTP)
+```
+![swagger screenshot](image-1.png)
