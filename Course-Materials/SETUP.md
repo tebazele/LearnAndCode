@@ -90,7 +90,7 @@ echo 'export PATH="$PATH:$HOME/.dotnet/tools"' >> ~/.bashrc
 dotnet ef --version
 ```
 
-> **Expected Output:** You should see a version number like `8.0.11`  
+> **Expected Output:** You should see a version number like `10.0.1`  
 > **If you see "command not found":** See the troubleshooting section at the end of this guide
 
 ### Step 4: Prepare the Database
