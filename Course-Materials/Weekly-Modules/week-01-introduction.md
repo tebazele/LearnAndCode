@@ -246,4 +246,4 @@ Local:     Browser → https://localhost:5001 → Your API (direct HTTPS)
 
 Codespaces: Browser → https://...github.dev:5000 → GitHub Proxy (HTTPS) → http://container:5000 → Your API (HTTP)
 ```
-
+![swagger screenshot](image-1.png)
