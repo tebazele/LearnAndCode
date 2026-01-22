@@ -70,6 +70,8 @@ dotnet test TaskFlowAPI.sln
 
 (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
+see below
+
 ### Journal:
 
 **After completing Code Smell Scavenger Hunt:**
@@ -80,16 +82,22 @@ dotnet test TaskFlowAPI.sln
    - How many minutes might they waste?
    - How does this delay = increased cost to customer?
 
+   they'll wonder what it is and need to trace it through the code
+
 2. **Bug Risk Example:**
    The `GenerateProjectSummaryReport` method has 100+ lines. 
    - If a bug exists in "calculate percentage" logic, how hard is it to find?
    - How many OTHER things might break when you fix it?
+
+   Lots of things
 
 3. **Manifesto Connection:**
    - *The Cost of Mess: Robert C. Martin argues messy code is a professional failure. How does this align with the Manifesto's value of Refactoring?*
    - *Customer Impact: How does a lack of clean code (e.g., poor organization, missing tests) directly harm the value of Customer Centric Design? Give one specific example in a task management app.*
    - *Your Role: Which Manifesto value do you think will be the most challenging for you to implement in the `TaskFlow` API project and why?*
    - *NFRs: Beyond just functionality, what is one Non-Functional Requirement (NFR) that the `TaskFlow` API must meet to be considered "quality" by a partner?*
+
+   technical documenation because the code is written poorly
 
 ### Discussion Prep:
 
