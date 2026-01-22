@@ -53,7 +53,7 @@ public class TaskService : ITaskService
     /// It implements the Get method defined in the ITaskService interface.
     /// TODO Week 9: Fetch a single task. Throw or return null when not found (see doc for guidance).
     /// </summary>
-    public Task<TaskDto?> Get(int id, CancellationToken cancellationToken = default)
+    public Task<TaskDto?> GetOne(int id, CancellationToken cancellationToken = default)
     {
         // This is a placeholder. You will implement the logic to fetch a specific task in Week 9.
         throw new NotImplementedException("Week 9: Implement Get and handle not-found behavior.");
@@ -65,7 +65,7 @@ public class TaskService : ITaskService
     /// TODO Week 9: Validate request (temporary inline validation).
     /// Week 10 adds FluentValidation + custom exceptions.
     /// </summary>
-    public Task<TaskDto> Add(CreateTaskRequest request, CancellationToken cancellationToken = default)
+    public Task<TaskDto> CreateTask(CreateTaskRequest request, CancellationToken cancellationToken = default)
     {
         // This is a placeholder. You will implement the logic to add a new task in Week 9.
         throw new NotImplementedException("Week 9: Implement Add to create a new task.");

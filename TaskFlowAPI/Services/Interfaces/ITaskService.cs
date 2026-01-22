@@ -46,7 +46,7 @@ public interface ITaskService
     /// <param name="request">The data needed to create the new task, wrapped in a CreateTaskRequest object.</param>
     /// <param name="cancellationToken">A token to allow the operation to be cancelled.</param>
     /// <returns>A Task that represents the asynchronous operation. The task result contains the newly created TaskDto.</returns>
-    Task<TaskDto> AddTask(CreateTaskRequest request, CancellationToken cancellationToken = default);
+    Task<TaskDto> CreateTask(CreateTaskRequest request, CancellationToken cancellationToken = default);
 
     // WEEK 4 TODO: Add UpdateTaskAsync and DeleteTaskAsync method signatures
     // 

@@ -116,17 +116,17 @@ public class TasksController : ControllerBase // Our class 'TasksController' inh
     [HttpPost]
     // The [FromBody] attribute tells ASP.NET to get the 'CreateTaskRequest' data from the body of the incoming HTTP request.
     // The client will send this data as JSON.
-    public async Task<IActionResult> AddTask([FromBody] CreateTaskRequest req, CancellationToken cancellationToken)
+    public async Task<IActionResult> CreateTask([FromBody] CreateTaskRequest createTaskRequest, CancellationToken cancellationToken)
     {
         // Basic validation to ensure the client sent something.
-        if (req == null)
+        if (createTaskRequest == null)
         {
             // If the request body is empty, we send back an HTTP 400 Bad Request response.
             return BadRequest("request body required");
         }
 
         // We call the service to create the new task, passing the data we received from the client.
-        var taskDto = await _taskService.AddTask(req, cancellationToken);
+        var taskDto = await _taskService.CreateTask(createTaskRequest, cancellationToken);
 
         // A best practice for POST requests is to return an HTTP 201 Created status code.
         // 'CreatedAtAction' does this and also includes a "Location" header in the response,
