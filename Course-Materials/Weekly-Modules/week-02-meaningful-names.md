@@ -146,26 +146,26 @@ For these scenarios, select an option or propose an alternative:
 - Option A: `TaskResponse` (emphasizes it's API output).
 - Option B: `TaskDto` (keeps DTO suffix, standard).
 - Option C: `TaskViewModel` (emphasizes presentation layer).
-- **Your Choice?** ___________
+- **Your Choice?** __B_________
 
 **Scenario 2:** Rename parameter `request` in `Add(CreateTaskRequest request)`  
 - Option A: Keep `request` (obvious from type).
 - Option B: `createTaskRequest` (fully descriptive).
 - Option C: `taskRequest` (balance).
-- **Your Choice?** ___________
+- **Your Choice?** ___B________
 
 **Scenario 3:** Rename `Get(int id)` - what verb?
 - Option A: `GetTaskByIdAsync` (fully explicit).
 - Option B: `GetByIdAsync` (Task implied by context).
 - Option C: `FindAsync` (different semantic meaning - implies might not find).
-- **Your Choice?** ___________
+- **Your Choice?** ____A_______
 
 **Scenario 4:** Method that returns multiple tasks
 - Option A: `GetTasks` (simple, plural).
 - Option B: `GetAllTasks` (explicit - all tasks).
 - Option C: `GetTaskList` (emphasizes return type).
 - Option D: `RetrieveTasks` (different verb).
-- **Your Choice?** ___________
+- **Your Choice?** ___A________
 
 **Why This Matters:**
 - Forces you to analyze, not just execute.
