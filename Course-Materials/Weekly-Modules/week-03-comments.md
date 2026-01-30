@@ -71,14 +71,20 @@ Optional: Run `dotnet format --verify-no-changes` to ensure no whitespace regres
 ### Journal:
 
 - *Comment Debt: Which comment deletions felt risky, and how did you mitigate the loss of context?*
+I changed some of the variable and function names to better describe what is going on. I didn't delete any of the project-context comments because I will take care of those in later weeks, but I plan to pretty much delete all comments by the end of this series. I know how C# apis work, so pretty much all of the comments that weren't XML felt unnecessary. 
 - *Documentation Mindset: Capture one scenario where written documentation (`README.md`, journal, ticket) communicates intent better than inline comments.*
+Running the code is always something to put in the readme. And if you want a route overview, that's best in a postman/swagger schema json file. 
 
 ### Discussion Prep:
 
 - *Share an example where you transformed a noisy comment into expressive code.*
+GetTasks method name
 - *When are warning comments acceptable in production code?*
+Non-thread safe code and time-intensive code
 - *How will you keep documentation updated as the `TaskFlowAPI` changes?*
+I'm going to rely on my code to show changes and auto-generated documentation like postman schema json files
 - *Which areas still need better naming before more comments can be removed?*
+Maybe some of the summary info in the ITaskService could be removed if the interface was better named
 
 ## 10. Time Estimate
 
