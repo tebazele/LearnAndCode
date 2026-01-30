@@ -1,10 +1,3 @@
-// This file contains the "Service" layer for our tasks.
-// A service class holds the core business logic of the application.
-// Its job is to coordinate operations, enforce rules, and work with data repositories.
-// It acts as the bridge between the web-facing Controller and the database-facing Repository.
-// For example, the TaskService knows HOW to get all tasks, create a new task, etc.,
-// by calling the appropriate methods on the TaskRepository.
-
 using Microsoft.Extensions.Logging; // Imports the logging framework to allow us to write log messages.
 using TaskFlowAPI.DTOs.Requests; // Imports the request DTOs.
 using TaskFlowAPI.DTOs.Responses; // Imports the response DTOs.
@@ -15,20 +8,13 @@ using TaskFlowAPI.Services.Interfaces; // Imports the service interface this cla
 namespace TaskFlowAPI.Services.Tasks;
 
 /// <summary>
-/// This is the concrete implementation of the ITaskService interface.
-/// It contains the actual business logic for managing tasks.
-/// It depends on the ITaskRepository to interact with the database and ILogger to log information.
 /// Week 9 scaffolding: methods throw until students implement them using repository + mapping helpers.
 /// Week 11: students will refactor mapper/validator logic into dedicated classes.
 /// </summary>
 public class TaskService : ITaskService
 {
-    // Private, readonly fields to hold the dependencies that are injected through the constructor.
-    private readonly ITaskRepository _taskRepository; // The repository for data access.
-    private readonly ILogger<TaskService> _logger; // The logger for logging messages.
-
-    // This is the constructor, where Dependency Injection happens.
-    // The ASP.NET Core service container will provide an instance of ITaskRepository and ILogger<TaskService>.
+    private readonly ITaskRepository _taskRepository; 
+    private readonly ILogger<TaskService> _logger; 
     public TaskService(ITaskRepository taskRepository, ILogger<TaskService> logger)
     {
         _taskRepository = taskRepository;
@@ -36,38 +22,29 @@ public class TaskService : ITaskService
     }
 
     /// <summary>
-    /// This method will contain the logic to get all tasks.
-    /// It implements the GetAll method defined in the ITaskService interface.
     /// TODO Week 9: Fetch all tasks, map to DTOs, and return as read-only list.
     /// Steps provided in assignment doc.
     /// </summary>
     public Task<List<TaskDto>> GetAll(CancellationToken cancellationToken = default)
     {
-        // This line is a placeholder. It throws an exception to indicate that the method hasn't been implemented yet.
         // In Week 9, you will replace this with the actual logic to fetch tasks from the repository.
         throw new NotImplementedException("Week 9: Implement GetAll and return TaskDto list.");
     }
 
     /// <summary>
-    /// This method will contain the logic to get a single task by its ID.
-    /// It implements the Get method defined in the ITaskService interface.
     /// TODO Week 9: Fetch a single task. Throw or return null when not found (see doc for guidance).
     /// </summary>
     public Task<TaskDto?> GetOne(int id, CancellationToken cancellationToken = default)
     {
-        // This is a placeholder. You will implement the logic to fetch a specific task in Week 9.
         throw new NotImplementedException("Week 9: Implement Get and handle not-found behavior.");
     }
 
     /// <summary>
-    /// This method will contain the logic to create a new task.
-    /// It implements the Add method defined in the ITaskService interface.
     /// TODO Week 9: Validate request (temporary inline validation).
     /// Week 10 adds FluentValidation + custom exceptions.
     /// </summary>
     public Task<TaskDto> CreateTask(CreateTaskRequest request, CancellationToken cancellationToken = default)
     {
-        // This is a placeholder. You will implement the logic to add a new task in Week 9.
         throw new NotImplementedException("Week 9: Implement Add to create a new task.");
     }
 

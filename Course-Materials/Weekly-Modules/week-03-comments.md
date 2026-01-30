@@ -1,4 +1,4 @@
-# Week 3: Comments & Documentation
+git # Week 3: Comments & Documentation
 
 This week, we are focusing on the importance of comments in code, and how they contribute to clean code principles. We will explore best practices for writing comments that are clear, concise, and necessary. This module is based on **Clean Code Chapter 4: Comments**.
 
