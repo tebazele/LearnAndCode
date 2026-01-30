@@ -72,16 +72,24 @@ dotnet test TaskFlowAPI.sln
 ### Journal:
 
 - *Customer-Centric Design: How does a vague name like `svc` or `dt` in a critical service method ultimately increase customer risk (e.g., through delayed bug fixes or new feature implementation)?*
+It's harder to debug
+
 - *Code Review/Collaboration: Which type of bad name (abbreviations, noise words, or mental mapping) is the most difficult for a new teammate to understand, and why does this slow team velocity?*
+abbreviations are the most problematic because it takes time to figure out what they stand for and the code is less understandable as a whole
 - *Single Responsibility: Can a bad class name (`Helper`, `Manager`) hide a Single Responsibility Principle (SRP) violation? Give an example from a real codebase or propose one.*
 - *Performance vs. Clarity: If a shorter, vague name like `p1` compiles faster than `priorityOne`, why do we prioritize the reader's time over the computer's time, and how does this align with professionalism?*
+The time saving for shorter names is so minimal and the developer's time is way more valuable
 
 ### Discussion Prep:
 
 - *Where did poor naming hide important behavior?*
+it's bad if the developer has no idea they're passing a cancellation token
 - *Which rename felt controversial and why?*
+I liked "req" -- everyone in web knows what it stands for so it seems overkill to use createTaskRequest
 - *How did you verify you didn't miss any references?*
+I looked through the code and used search
 - *Please identify one problematic naming convention 'in the wild' (from a real-world or personal project) to share during the discussion.*
+license-related variables and functions in PlexTrac's code
 
 ## 10. Time Estimate
 
@@ -114,7 +122,8 @@ dotnet test TaskFlowAPI.sln
 | dt | TasksController | Abbreviation | Context-dependent | 4 |
 | Get() | ITaskService | Too generic | Doesn't reveal what | 3 |
 | s | TaskService | Single letter | Parameter of what? | 5 |
-| (add more from your findings) | | | | |
+| ct | TasksService | Abbreviation | Don't know what you're passing into the function | 5 |
+| Add() | TasksService | Inconsistent with domain | Should be create | 1 |
 
 **Categories:**
 - Abbreviation.
@@ -137,26 +146,26 @@ For these scenarios, select an option or propose an alternative:
 - Option A: `TaskResponse` (emphasizes it's API output).
 - Option B: `TaskDto` (keeps DTO suffix, standard).
 - Option C: `TaskViewModel` (emphasizes presentation layer).
-- **Your Choice?** ___________
+- **Your Choice?** __B_________
 
 **Scenario 2:** Rename parameter `request` in `Add(CreateTaskRequest request)`  
 - Option A: Keep `request` (obvious from type).
 - Option B: `createTaskRequest` (fully descriptive).
 - Option C: `taskRequest` (balance).
-- **Your Choice?** ___________
+- **Your Choice?** ___B________
 
 **Scenario 3:** Rename `Get(int id)` - what verb?
 - Option A: `GetTaskByIdAsync` (fully explicit).
 - Option B: `GetByIdAsync` (Task implied by context).
 - Option C: `FindAsync` (different semantic meaning - implies might not find).
-- **Your Choice?** ___________
+- **Your Choice?** ____A_______
 
 **Scenario 4:** Method that returns multiple tasks
 - Option A: `GetTasks` (simple, plural).
 - Option B: `GetAllTasks` (explicit - all tasks).
 - Option C: `GetTaskList` (emphasizes return type).
 - Option D: `RetrieveTasks` (different verb).
-- **Your Choice?** ___________
+- **Your Choice?** ___A________
 
 **Why This Matters:**
 - Forces you to analyze, not just execute.
