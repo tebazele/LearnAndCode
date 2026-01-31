@@ -37,11 +37,34 @@ namespace TaskFlowAPI.Controllers
         [HttpGet("project-summary/{projectId}")]
         public async Task<IActionResult> GenerateProjectSummaryReport(int projectId, CancellationToken cancellationToken)
         {
-
-            if (projectId <= 0)
+            try
             {
-                return BadRequest("Invalid project ID.");
+                if (projectId <= 0)
+                {
+                    throw new Exception("Invalid project ID.");
+                }
+                
+                var tasksMatchingProjectID = await _taskService.GetFilteredTasks(projectId, new CancellationToken());
+
+                //move this over to reports service
+                // if there are no tasks send back a NotFound actionresult immediately
+                // if there are tasks, handle the project summary there
+
+                
+                if (tasksMatchingProjectID == null || tasksMatchingProjectID.Count == 0)
+                {
+                    throw new Exception("No tasks found for the specified project.");
+                }
+
+                
             }
+            catch (Exception e)
+            {
+                
+                return BadRequest(e.Message);
+            }
+
+            
 
             // TODO Week 22: Fix async best-practices violations in this method.
             //
@@ -51,29 +74,12 @@ namespace TaskFlowAPI.Controllers
             // Fix guidelines:
             // - Use the incoming cancellationToken (ASP.NET binds it to RequestAborted).
             // - Await async calls; do not block.
-            var allTasks = await _taskService.GetAll(new CancellationToken());
+            
 
             // TODO Week 22: Remove this redundant call and sync-over-async.
             // This duplicates work and blocks a thread waiting for async I/O.
-            var allTasksAgain = _taskService.GetAll(new CancellationToken()).Result;
-            if (allTasks == null || !allTasks.Any())
-            {
-                return NotFound("No tasks found for the project.");
-            }
 
-            var projectTasks = new List<TaskDto>();
-            foreach (var task in allTasksAgain)
-            {
-                if (task.ProjectId == projectId)
-                {
-                    projectTasks.Add(task);
-                }
-            }
-
-            if (!projectTasks.Any())
-            {
-                return NotFound("No tasks found for the specified project.");
-            }
+            
 
             var totalTasks = projectTasks.Count;
             // TODO Week 22: Avoid Task.Run for normal request logic AND avoid .Result.

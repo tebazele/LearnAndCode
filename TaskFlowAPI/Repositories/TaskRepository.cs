@@ -51,6 +51,11 @@ public class TaskRepository : ITaskRepository
         throw new NotImplementedException("Week 8: Implement repository read operations.");
     }
 
+    public Task<List<TaskEntity>> GetFilteredTasks(String filter, CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException("Implement Repository read operation with filter");
+    }
+
     // CODE SMELL: Primitive Obsession (Clean Code Ch 17, p. 292)
     // Using int for ID instead of a type-safe TaskId value object.
     // This allows invalid values (negative, zero) and makes code less type-safe.

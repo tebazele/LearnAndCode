@@ -1,9 +1,9 @@
-using Microsoft.Extensions.Logging; // Imports the logging framework to allow us to write log messages.
-using TaskFlowAPI.DTOs.Requests; // Imports the request DTOs.
-using TaskFlowAPI.DTOs.Responses; // Imports the response DTOs.
-using TaskFlowAPI.Entities; // Imports the database entity classes.
-using TaskFlowAPI.Repositories.Interfaces; // Imports the repository interface.
-using TaskFlowAPI.Services.Interfaces; // Imports the service interface this class will implement.
+using Microsoft.Extensions.Logging; 
+using TaskFlowAPI.DTOs.Requests; 
+using TaskFlowAPI.DTOs.Responses; 
+using TaskFlowAPI.Entities; 
+using TaskFlowAPI.Repositories.Interfaces; 
+using TaskFlowAPI.Services.Interfaces; 
 
 namespace TaskFlowAPI.Services.Tasks;
 
@@ -29,6 +29,11 @@ public class TaskService : ITaskService
     {
         // In Week 9, you will replace this with the actual logic to fetch tasks from the repository.
         throw new NotImplementedException("Week 9: Implement GetAll and return TaskDto list.");
+    }
+
+    public Task<List<TaskDto>> GetFilteredTasks(int id, CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException("Not implemented");
     }
 
     /// <summary>

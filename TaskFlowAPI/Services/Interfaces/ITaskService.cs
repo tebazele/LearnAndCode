@@ -13,7 +13,9 @@ public interface ITaskService
     /// </summary>
     /// <param name="cancellationToken">A token to allow the operation to be cancelled.</param>
     /// <returns>A Task that represents the asynchronous operation. The task result contains a list of TaskDto objects.</returns>
-    Task<List<TaskDto>> GetAll(CancellationToken cancellationToken = default); // TODO: Rename to reveal intent.
+    Task<List<TaskDto>> GetAll(CancellationToken cancellationToken = default); 
+
+    Task<List<TaskDto>> GetFilteredTasks(int id, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Defines a method for retrieving a single task by its unique identifier.
