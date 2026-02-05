@@ -35,6 +35,8 @@ public interface ITaskService
     /// <returns>A Task that represents the asynchronous operation. The task result contains the newly created TaskDto.</returns>
     Task<TaskDto> CreateTask(CreateTaskRequest request, CancellationToken cancellationToken = default);
 
+    // Task<TaskDto> UpdateTaskAsync()
+
     // WEEK 4 TODO: Add UpdateTaskAsync and DeleteTaskAsync method signatures
     // 
     // UpdateTaskAsync:
