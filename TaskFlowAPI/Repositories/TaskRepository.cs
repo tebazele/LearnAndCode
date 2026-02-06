@@ -52,7 +52,8 @@ public class TaskRepository : ITaskRepository
     }
 
     public Task<List<TaskEntity>> GetFilteredTasks(String filter, CancellationToken cancellationToken = default)
-    {
+    {   
+        // This will get tasks using a sql 'where' statement 
         throw new NotImplementedException("Implement Repository read operation with filter");
     }
 

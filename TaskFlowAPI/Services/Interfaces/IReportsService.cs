@@ -5,11 +5,17 @@ namespace TaskFlowAPI.Services.Interfaces;
 
 public interface IReportsService
 {
-    ProjectSummaryDto GenerateReport();
+    ProjectSummaryDto GenerateReport(int projectId, List<TaskDto> tasks);
 
     int CalculateTotal(List<TaskDto> tasks);
 
-    int CalculatePercentComplete(List<TaskDto> tasks);
+    decimal CalculatePercentComplete(List<TaskDto> completedTasks, List<TaskDto> tasks);
 
-    List<TaskDto> FilterTasks(List<TaskDto> tasks, Func<Task, bool> filter);
+    int CountOverdueTasks(List<TaskDto> tasks);
+
+    DateTime? GetNextDueDate(List<TaskDto> tasks);
+
+    List<TaskDto> FilterTasks(List<TaskDto> tasks, Func<TaskDto, bool> filter);
+
+    bool ValidateProjectId(int projectId);
 }

@@ -4,6 +4,7 @@ using TaskFlowAPI.DTOs.Responses;
 using TaskFlowAPI.Entities; 
 using TaskFlowAPI.Repositories.Interfaces; 
 using TaskFlowAPI.Services.Interfaces; 
+using System.Linq;
 
 namespace TaskFlowAPI.Services.Reports;
 
@@ -20,9 +21,20 @@ public class ReportsService : IReportsService
         //constructor
     }
 
-    public ProjectSummaryDto GenerateReport()
+    public ProjectSummaryDto GenerateReport(int projectId, List<TaskDto> tasks)
     {
-        throw new NotImplementedException("working on it");
+        List<TaskDto> completedTasks = FilterTasks(tasks, t => t.IsCompleted == true);
+        return new ProjectSummaryDto
+            {
+                Id = projectId,
+                Name = $"Project {projectId}",
+                TotalTasks = CalculateTotal(tasks),
+                CompletedTasks = CalculateTotal(completedTasks),
+                PercentageComplete = CalculatePercentComplete(completedTasks, tasks),
+                OverdueTasks = CountOverdueTasks(tasks),
+                HighPriorityTasks = CalculateTotal(FilterTasks(tasks, t => t.Priority == 1)),
+                NextUpcomingDeadline = GetNextDueDate(tasks)
+            };
     }
 
     public int CalculateTotal(List<TaskDto> tasks)
@@ -30,22 +42,47 @@ public class ReportsService : IReportsService
         return tasks.Count;
     }
 
-    public decimal CalculatePercentComplete(List<TaskDto> tasks)
+    public decimal CalculatePercentComplete(List<TaskDto> completedTasks, List<TaskDto> tasks)
     {
-        int completedTasks = this.FilterTasks(tasks, t => t.IsCompleted == true).Count;
-        decimal percentageComplete = 0;
-        percentageComplete = (decimal)completedTasks / tasks.Count * 100;
+        decimal percentageComplete = Math.Round((decimal)completedTasks.Count / tasks.Count * 100, 2);
         return percentageComplete;
     }
 
-    public List<TaskDto> FilterTasks(List<TaskDto> tasks, Func<Task, bool> filter)
+    public int CountOverdueTasks(List<TaskDto> tasks)
+    {
+        // This could definitely still be better
+        var overdueTasks = new List<TaskDto>();
+        var now = DateTime.UtcNow;
+        foreach (var task in tasks)
+        {
+            if (!task.IsCompleted && task.DueDate < now)
+            {
+                overdueTasks.Add(task);
+            }
+        }
+        return overdueTasks.Count();
+    }
+
+    public DateTime? GetNextDueDate(List<TaskDto> tasks)
+    {
+        return tasks
+            .Where(t => !t.IsCompleted && t.DueDate.HasValue)
+            .MinBy(t => t.DueDate)?
+            .DueDate;
+    }
+
+    public List<TaskDto> FilterTasks(List<TaskDto> tasks, Func<TaskDto, bool> filter)
     {
         return tasks.Where(filter).ToList();
     }
-    // filter tasks (move filtering to own class)
-    // turn tasks into Task DTO objects
-    // count tasks
-    // generate project summary DTO
-
+    
+    public bool ValidateProjectId(int projectId)
+    {
+        if (projectId <= 0)
+            {
+                throw new Exception("Invalid project ID.");
+            }
+        return true;
+    }
 
 }
