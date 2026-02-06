@@ -164,3 +164,5 @@ Extract from bottom-up to avoid compiler errors:
 1. Leaf operations (no dependencies): `CountCompleted()`, `CountOverdue()`.
 2. Mid-level operations: `CalculatePercentage()`.
 3. Coordinator: `AssembleSummary()`.
+
+([Swagger screenshot](image-2.png))
