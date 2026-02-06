@@ -41,6 +41,7 @@ namespace TaskFlowAPI.Controllers
         {
             try
             {
+                _reportsService.ValidateProjectId(projectId);
                 List<TaskDto> tasks = await _taskService.GetFilteredTasks(projectId, new CancellationToken());
 
                 ProjectSummaryDto summary = _reportsService.GenerateReport(projectId, tasks);

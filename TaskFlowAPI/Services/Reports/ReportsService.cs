@@ -34,21 +34,21 @@ public class ReportsService : IReportsService
                 OverdueTasks = CountOverdueTasks(tasks),
                 HighPriorityTasks = CalculateTotal(FilterTasks(tasks, t => t.Priority == 1)),
                 NextUpcomingDeadline = GetNextDueDate(tasks)
-            };
+            };          
     }
 
-    public int CalculateTotal(List<TaskDto> tasks)
+    private int CalculateTotal(List<TaskDto> tasks)
     {
         return tasks.Count;
     }
 
-    public decimal CalculatePercentComplete(List<TaskDto> completedTasks, List<TaskDto> tasks)
+    private decimal CalculatePercentComplete(List<TaskDto> completedTasks, List<TaskDto> tasks)
     {
         decimal percentageComplete = Math.Round((decimal)completedTasks.Count / tasks.Count * 100, 2);
         return percentageComplete;
     }
 
-    public int CountOverdueTasks(List<TaskDto> tasks)
+    private int CountOverdueTasks(List<TaskDto> tasks)
     {
         // This could definitely still be better
         var overdueTasks = new List<TaskDto>();
@@ -63,7 +63,7 @@ public class ReportsService : IReportsService
         return overdueTasks.Count();
     }
 
-    public DateTime? GetNextDueDate(List<TaskDto> tasks)
+    private DateTime? GetNextDueDate(List<TaskDto> tasks)
     {
         return tasks
             .Where(t => !t.IsCompleted && t.DueDate.HasValue)
@@ -71,7 +71,7 @@ public class ReportsService : IReportsService
             .DueDate;
     }
 
-    public List<TaskDto> FilterTasks(List<TaskDto> tasks, Func<TaskDto, bool> filter)
+    private List<TaskDto> FilterTasks(List<TaskDto> tasks, Func<TaskDto, bool> filter)
     {
         return tasks.Where(filter).ToList();
     }
