@@ -51,7 +51,20 @@ public class TasksController : ControllerBase
     //   - Parameters: int id, [FromBody] UpdateTaskRequest request, CancellationToken cancellationToken
     //   - Call: await _taskService.UpdateTaskAsync(id, request, cancellationToken)
     //   - Return: NoContent() for HTTP 204 status
-    //
+    
+    [HttpPut("{id}")]
+    public async Task<IActionResult> UpdateTaskAsync(int id, [FromBody] CreateTaskRequest updatedTaskBody, CancellationToken cancellationToken)
+    {
+        bool taskUpdated = await _taskService.UpdateTaskAsync(id, updatedTaskBody);
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteTaskAsync(int id, CancellationToken cancellationToken)
+    {
+        int returnedId = await _taskService.DeleteTaskAsync(id);
+        return NoContent();
+    }
     // DeleteTask:
     //   - Attribute: [HttpDelete("{id}")]
     //   - Method name: DeleteTask

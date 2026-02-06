@@ -53,6 +53,16 @@ public class TaskService : ITaskService
         throw new NotImplementedException("Week 9: Implement Add to create a new task.");
     }
 
+    public Task<bool> UpdateTaskAsync(int id, CreateTaskRequest updatedTask, CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException("working on it");
+    }
+
+    public Task<int> DeleteTaskAsync(int taskId, CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException("working on it.");
+    }
+
     // WEEK 4 TODO: Implement UpdateTaskAsync and DeleteTaskAsync
     //
     // Both methods should:
