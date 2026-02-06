@@ -7,9 +7,9 @@ public interface IReportsService
 {
     ProjectSummaryDto GenerateReport();
 
-    int CalculateTotal();
+    int CalculateTotal(List<TaskDto> tasks);
 
-    int CalculatePercentComplete();
+    int CalculatePercentComplete(List<TaskDto> tasks);
 
     List<TaskDto> FilterTasks(List<TaskDto> tasks, Func<Task, bool> filter);
 }

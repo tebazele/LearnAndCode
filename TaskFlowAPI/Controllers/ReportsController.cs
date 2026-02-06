@@ -28,10 +28,12 @@ namespace TaskFlowAPI.Controllers
     public class ReportsController : ControllerBase
     {
         private readonly ITaskService _taskService;
+        private readonly IReportsService _reportsService;
 
-        public ReportsController(ITaskService taskService)
+        public ReportsController(ITaskService taskService, IReportsService reportsService)
         {
             _taskService = taskService;
+            _reportsService = reportsService;
         }
 
         [HttpGet("project-summary/{projectId}")]
@@ -46,15 +48,13 @@ namespace TaskFlowAPI.Controllers
                 
                 var tasksMatchingProjectID = await _taskService.GetFilteredTasks(projectId, new CancellationToken());
 
-                //move this over to reports service
-                // if there are no tasks send back a NotFound actionresult immediately
-                // if there are tasks, handle the project summary there
-
                 
                 if (tasksMatchingProjectID == null || tasksMatchingProjectID.Count == 0)
                 {
-                    throw new Exception("No tasks found for the specified project.");
+                    return Ok("No tasks found for project");
                 }
+
+                int totalTasksForProject = _reportsService.CalculateTotal(tasksMatchingProjectID);
 
                 
             }
@@ -81,7 +81,7 @@ namespace TaskFlowAPI.Controllers
 
             
 
-            var totalTasks = projectTasks.Count;
+            
             // TODO Week 22: Avoid Task.Run for normal request logic AND avoid .Result.
             // This work is CPU-bound and fast; just compute it synchronously.
             var completedTasks = CountCompletedTasksAsync(projectTasks, cancellationToken).Result;
