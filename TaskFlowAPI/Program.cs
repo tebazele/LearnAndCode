@@ -2,7 +2,7 @@
 // In modern .NET applications, `Program.cs` is where the application is configured and launched.
 // It sets up all the necessary services, configures the HTTP request pipeline, and starts the web server.
 // This file uses the "minimal hosting model" introduced in .NET 6, which simplifies the startup process.
-using Scalar.AspNetCore;
+
 using FluentValidation.AspNetCore; // Integrates FluentValidation with ASP.NET Core.
 using Microsoft.EntityFrameworkCore; // Provides Entity Framework Core functionality.
 using Serilog; // Imports the Serilog logging library.
@@ -12,6 +12,8 @@ using TaskFlowAPI.Repositories; // Imports our repository implementation.
 using TaskFlowAPI.Repositories.Interfaces; // Imports the repository interface.
 using TaskFlowAPI.Services.Interfaces; // Imports the service interface.
 using TaskFlowAPI.Services.Tasks; // Imports our service implementation.
+using Microsoft.OpenApi;
+using Swashbuckle.AspNetCore.SwaggerGen;
 
 // The `WebApplication.CreateBuilder(args)` creates a new web application builder.
 // The `builder` object is used to configure everything about our application before it runs.
@@ -40,7 +42,7 @@ builder.Services.AddControllers(); // Adds the services required for controllers
 
 // These two lines set up Swagger, a tool for generating interactive API documentation.
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddOpenApi();
+builder.Services.AddSwaggerGen();
 
 // Here we register our `TaskFlowDbContext` with the DI container.
 // We configure it to use SQLite as the database provider and get the connection string from our configuration file.
@@ -104,8 +106,8 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     // If so, we enable the Swagger UI, which provides a helpful, interactive page for testing the API.
-    app.MapOpenApi();
-    app.MapScalarApiReference();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 // This is our custom global exception handler, defined in the `ExceptionMiddlewareExtensions` file.
@@ -113,25 +115,11 @@ app.UseTaskFlowExceptionHandler();
 
 app.UseSerilogRequestLogging(); // Adds a middleware that logs details about each incoming request.
 app.UseResponseCompression(); // Compresses responses to save bandwidth.
-
-
-// Disable HTTPS redirection in development to avoid certificate issues in container environments
-if (!app.Environment.IsDevelopment())
-{
-    app.UseHttpsRedirection(); // Redirects HTTP requests to HTTPS.
-}
-
+// app.UseHttpsRedirection(); // Redirects HTTP requests to HTTPS.
 app.UseAuthorization(); // Applies authorization policies.
 
 // This middleware is responsible for routing incoming requests to the correct controller action.
 app.MapControllers();
-
-// Map root path to redirect to the API documentation
-app.MapGet("/", async (HttpContext context) =>
-{
-    context.Response.Redirect("/scalar/v1");
-    await Task.CompletedTask;
-});
 
 // --- Run the Application ---
 // This final line starts the web server and begins listening for incoming HTTP requests.

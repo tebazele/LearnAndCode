@@ -13,7 +13,9 @@ public interface ITaskService
     /// </summary>
     /// <param name="cancellationToken">A token to allow the operation to be cancelled.</param>
     /// <returns>A Task that represents the asynchronous operation. The task result contains a list of TaskDto objects.</returns>
-    Task<List<TaskDto>> GetAll(CancellationToken cancellationToken = default); // TODO: Rename to reveal intent.
+    Task<List<TaskDto>> GetAll(CancellationToken cancellationToken = default); 
+
+    Task<List<TaskDto>> GetFilteredTasks(int id, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Defines a method for retrieving a single task by its unique identifier.
@@ -32,6 +34,10 @@ public interface ITaskService
     /// <param name="cancellationToken">A token to allow the operation to be cancelled.</param>
     /// <returns>A Task that represents the asynchronous operation. The task result contains the newly created TaskDto.</returns>
     Task<TaskDto> CreateTask(CreateTaskRequest request, CancellationToken cancellationToken = default);
+
+    Task<bool> UpdateTaskAsync(int id, CreateTaskRequest updatedTask, CancellationToken cancellationToken = default);
+
+    Task<int> DeleteTaskAsync(int taskId, CancellationToken cancellationToken = default);
 
     // WEEK 4 TODO: Add UpdateTaskAsync and DeleteTaskAsync method signatures
     // 

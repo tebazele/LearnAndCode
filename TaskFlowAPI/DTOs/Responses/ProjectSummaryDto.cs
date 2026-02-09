@@ -1,12 +1,3 @@
-// This file defines a Data Transfer Object (DTO) that represents a summarized view of a project.
-// Sometimes, a client doesn't need all the details of an object.
-// For example, on a dashboard, you might want to show a list of projects with just their names
-// and a count of their tasks, rather than sending all the tasks for every project.
-
-// This is a key principle of API design: only send the data that the client actually needs.
-// This `ProjectSummaryDto` is a lightweight object designed for exactly that purpose.
-// It provides a high-level overview without the heavy details of the full ProjectEntity.
-
 using System;
 
 namespace TaskFlowAPI.DTOs.Responses

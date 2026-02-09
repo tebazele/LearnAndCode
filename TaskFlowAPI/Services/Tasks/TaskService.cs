@@ -1,9 +1,9 @@
-using Microsoft.Extensions.Logging; // Imports the logging framework to allow us to write log messages.
-using TaskFlowAPI.DTOs.Requests; // Imports the request DTOs.
-using TaskFlowAPI.DTOs.Responses; // Imports the response DTOs.
-using TaskFlowAPI.Entities; // Imports the database entity classes.
-using TaskFlowAPI.Repositories.Interfaces; // Imports the repository interface.
-using TaskFlowAPI.Services.Interfaces; // Imports the service interface this class will implement.
+using Microsoft.Extensions.Logging; 
+using TaskFlowAPI.DTOs.Requests; 
+using TaskFlowAPI.DTOs.Responses; 
+using TaskFlowAPI.Entities; 
+using TaskFlowAPI.Repositories.Interfaces; 
+using TaskFlowAPI.Services.Interfaces; 
 
 namespace TaskFlowAPI.Services.Tasks;
 
@@ -31,6 +31,11 @@ public class TaskService : ITaskService
         throw new NotImplementedException("Week 9: Implement GetAll and return TaskDto list.");
     }
 
+    public Task<List<TaskDto>> GetFilteredTasks(int id, CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException("Not implemented");
+    }
+
     /// <summary>
     /// TODO Week 9: Fetch a single task. Throw or return null when not found (see doc for guidance).
     /// </summary>
@@ -46,6 +51,16 @@ public class TaskService : ITaskService
     public Task<TaskDto> CreateTask(CreateTaskRequest request, CancellationToken cancellationToken = default)
     {
         throw new NotImplementedException("Week 9: Implement Add to create a new task.");
+    }
+
+    public Task<bool> UpdateTaskAsync(int id, CreateTaskRequest updatedTask, CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException("working on it");
+    }
+
+    public Task<int> DeleteTaskAsync(int taskId, CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException("working on it.");
     }
 
     // WEEK 4 TODO: Implement UpdateTaskAsync and DeleteTaskAsync

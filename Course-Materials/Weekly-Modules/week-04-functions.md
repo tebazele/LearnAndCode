@@ -92,8 +92,28 @@ dotnet run --project TaskFlowAPI
 ### Journal:
 
 - *Function Size: Describe the most significant function you extracted. Why did you choose to separate it? What naming strategy did you use to make its purpose clear?*
+
+
+I wanted the controller to only do a few things
+1. validate the project id (catch error)
+2. get the tasks by project id
+3. Generate the report
+4. Send the reponse
+The most significant function is the GenerateReport that I moved into the reports service and separated into lots of private functions handling the generation of the report/project summary
+
+
 - *Readability: How did applying the "Stepdown Rule" change the way you read and understand the `GenerateProjectSummaryReport` function?*
+
+
+It helped me break it down into parts that could be separated into private methods
+
+
 - *Abstraction Levels: Did you find any places where you mixed high-level and low-level operations in the same method? How did you resolve this?*
+
+
+The percent of completed tasks was one that mixed up high-level and low-level operations in the generatesummary function. I moved all that functionality to it's own method so the generate function could just get the answer it wanted to without having to further manipulate the data. 
+
+
 - *Testability (Critical Thinking):* *Now that you've extracted logic like CalculatePercentage into private methods inside the Controller, how would you write a unit test for JUST that calculation? Is it easier or harder than testing the original function?* **Hint:** If you find it hard (or impossible) to test a private method in a Controller, what does that tell you about WHERE that logic belongs? (We will solve this architectural puzzle in Week 9).
 
 ### Discussion Prep:
@@ -144,3 +164,5 @@ Extract from bottom-up to avoid compiler errors:
 1. Leaf operations (no dependencies): `CountCompleted()`, `CountOverdue()`.
 2. Mid-level operations: `CalculatePercentage()`.
 3. Coordinator: `AssembleSummary()`.
+
+([Swagger screenshot](image-2.png))

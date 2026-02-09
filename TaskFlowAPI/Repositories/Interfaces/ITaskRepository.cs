@@ -36,6 +36,13 @@ public interface ITaskRepository
     Task<List<TaskEntity>> GetAllAsync(CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Defines a method for retrieving all tasks from the data source.
+    /// </summary>
+    /// <param name="cancellationToken">A token to allow the operation to be cancelled.</param>
+    /// <returns>A Task that resolves to a List of all TaskEntity objects.</returns>
+    Task<List<TaskEntity>> GetFilteredTasks(String filter, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Defines a method for finding a single task by its unique ID.
     /// </summary>
     /// <param name="id">The ID of the task to find.</param>

@@ -31,8 +31,10 @@
     <!-- FluentValidation: For creating strongly-typed validation rules. -->
     <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
     
-    <!-- Support for OpenAPI (Swagger) documentation. -->
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+    <!-- 
+      REMOVED: Microsoft.AspNetCore.OpenApi - conflicts with Swashbuckle
+      Using Swashbuckle.AspNetCore instead for full Swagger support
+    -->
 
     <!-- 
       NOTE: Microsoft.AspNetCore.ResponseCompression is now built into ASP.NET Core 10.0
@@ -57,7 +59,10 @@
     <!-- Serilog: A structured logging library for .NET. -->
     <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
     
-    <!-- Scalar: The library that generates the Swagger UI for our API. -->
+    <!-- Swashbuckle: Generates Swagger/OpenAPI documentation -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.8.0" />
+    
+    <!-- Scalar: Alternative API documentation UI (can use alongside or instead of Swagger UI) -->
     <PackageReference Include="Scalar.AspNetCore" Version="1.2.42" />
   </ItemGroup>
 

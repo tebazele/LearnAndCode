@@ -28,20 +28,37 @@ namespace TaskFlowAPI.Controllers
     public class ReportsController : ControllerBase
     {
         private readonly ITaskService _taskService;
+        private readonly IReportsService _reportsService;
 
-        public ReportsController(ITaskService taskService)
+        public ReportsController(ITaskService taskService, IReportsService reportsService)
         {
             _taskService = taskService;
+            _reportsService = reportsService;
         }
 
         [HttpGet("project-summary/{projectId}")]
         public async Task<IActionResult> GenerateProjectSummaryReport(int projectId, CancellationToken cancellationToken)
         {
-
-            if (projectId <= 0)
+            try
             {
-                return BadRequest("Invalid project ID.");
+                _reportsService.ValidateProjectId(projectId);
+                List<TaskDto> tasks = await _taskService.GetFilteredTasks(projectId, new CancellationToken());
+
+                ProjectSummaryDto summary = _reportsService.GenerateReport(projectId, tasks);
+                //Honestly not sure what this is doing, so leaving it in until week 22
+                // TODO Week 22: Fix fire-and-forget. Discarding tasks can lose exceptions and makes completion non-deterministic.
+                _ = SimulateAuditLogWriteAsync(projectId, cancellationToken);
+
+                return Ok(summary);
+                
             }
+            catch (Exception e)
+            {
+                
+                return BadRequest(e.Message);
+            }
+
+            
 
             // TODO Week 22: Fix async best-practices violations in this method.
             //
@@ -51,89 +68,12 @@ namespace TaskFlowAPI.Controllers
             // Fix guidelines:
             // - Use the incoming cancellationToken (ASP.NET binds it to RequestAborted).
             // - Await async calls; do not block.
-            var allTasks = await _taskService.GetAll(new CancellationToken());
+            
 
             // TODO Week 22: Remove this redundant call and sync-over-async.
             // This duplicates work and blocks a thread waiting for async I/O.
-            var allTasksAgain = _taskService.GetAll(new CancellationToken()).Result;
-            if (allTasks == null || !allTasks.Any())
-            {
-                return NotFound("No tasks found for the project.");
-            }
-
-            var projectTasks = new List<TaskDto>();
-            foreach (var task in allTasksAgain)
-            {
-                if (task.ProjectId == projectId)
-                {
-                    projectTasks.Add(task);
-                }
-            }
-
-            if (!projectTasks.Any())
-            {
-                return NotFound("No tasks found for the specified project.");
-            }
-
-            var totalTasks = projectTasks.Count;
             // TODO Week 22: Avoid Task.Run for normal request logic AND avoid .Result.
             // This work is CPU-bound and fast; just compute it synchronously.
-            var completedTasks = CountCompletedTasksAsync(projectTasks, cancellationToken).Result;
-
-            decimal percentageComplete = 0;
-            if (totalTasks > 0)
-            {
-                percentageComplete = ((decimal)completedTasks / totalTasks) * 100;
-            }
-
-            var overdueTasks = new List<TaskDto>();
-            var now = DateTime.UtcNow;
-            foreach (var task in projectTasks)
-            {
-                if (!task.IsCompleted && task.DueDate < now)
-                {
-                    overdueTasks.Add(task);
-                }
-            }
-
-            var highPriorityTasks = new List<TaskDto>();
-            foreach (var task in projectTasks)
-            {
-
-                if (task.Priority == 1)
-                {
-                    highPriorityTasks.Add(task);
-                }
-            }
-            
-            DateTime? nextDeadline = null;
-            foreach (var task in projectTasks)
-            {
-                if (!task.IsCompleted)
-                {
-                    if (!nextDeadline.HasValue || task.DueDate < nextDeadline.Value)
-                    {
-                        nextDeadline = task.DueDate;
-                    }
-                }
-            }
-
-            var summary = new ProjectSummaryDto
-            {
-                Id = projectId,
-                Name = $"Project {projectId}",
-                TotalTasks = totalTasks,
-                CompletedTasks = completedTasks,
-                PercentageComplete = Math.Round(percentageComplete, 2),
-                OverdueTasks = overdueTasks.Count,
-                HighPriorityTasks = highPriorityTasks.Count,
-                NextUpcomingDeadline = nextDeadline
-            };
-
-            // TODO Week 22: Fix fire-and-forget. Discarding tasks can lose exceptions and makes completion non-deterministic.
-            _ = SimulateAuditLogWriteAsync(projectId, cancellationToken);
-
-            return Ok(summary);
         }
 
         // TODO Week 22: Remove Task.Run usage. Prefer synchronous code for synchronous work.
