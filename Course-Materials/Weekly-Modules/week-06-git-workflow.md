@@ -84,6 +84,8 @@ git status
 
 (Use this section as a journal of your learning. Answer the questions below after completing the reading and assignment. ALSO record any questions or comments you would like to bring up during this week's discussion.)
 
+Moving around in git is interesting -- I think I need more practice with the parent ^ and grandparent ~2 syntax.
+
 ### Journal:
 
 - *Git Tutorial Reflection: What was the most challenging concept in the Learn Git Branching tutorial, and how did you work through it?*
@@ -94,6 +96,7 @@ git status
 
 - *What git commands or concepts do you still find confusing?*
 - *How would you explain the difference between merge and rebase to a teammate?*
+rebase is when you move the base -- it actually erases history. 
 - *What challenges do you anticipate with git workflows in a team setting?*
 - *How does good commit hygiene help with code review and debugging?*
 
