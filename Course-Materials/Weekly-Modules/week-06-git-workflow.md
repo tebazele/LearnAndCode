@@ -89,16 +89,27 @@ Moving around in git is interesting -- I think I need more practice with the par
 ### Journal:
 
 - *Git Tutorial Reflection: What was the most challenging concept in the Learn Git Branching tutorial, and how did you work through it?*
-- *Commit Strategy: What criteria did you use to decide when to make a commit? How did you determine the scope of each commit?*
+I'm having trouble with the revert -- I'm just not sure how it works exactly. I spent some time asking Claude to explain it. 
+
+- *Commit Strategy: What criteria did you use to decide when to make a commit? How did you determine the scope of each commit?* 
+I commit all the time with WIP commits that I then squash later into a more meaningful commit. I commit whenever I've gotten something working and whenever I need to change branches and whenever I'm done working on something for a while. 
+
 - *Workflow Insights: How does the feature branch workflow (branch → commit → PR → merge) compare to how you've used version control in the past?*
+This is the version control system I've always used.
 
 ### Discussion Prep:
 
 - *What git commands or concepts do you still find confusing?*
+revert
+
 - *How would you explain the difference between merge and rebase to a teammate?*
-rebase is when you move the base -- it actually erases history. 
+rebase is when you move the base -- it actually erases history. You pretend that you originally branched off a different base commit. Merging means you still have a pointer back to the commit you originally branched from.
+
 - *What challenges do you anticipate with git workflows in a team setting?*
+MERGE CONFLICTS! Especially if you have stale PRs.
+
 - *How does good commit hygiene help with code review and debugging?*
+It helps keep down clutter
 
 ## 10. Time Estimate
 
