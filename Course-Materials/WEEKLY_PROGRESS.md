@@ -4,14 +4,14 @@ Mark a checkbox only when the assignment is complete, tests pass, and you have s
 
 ## Phase 1 · Foundation
 - [x] Week 1: Introduction & Quality Manifesto
-- [ ] Week 2: Meaningful Names
-- [ ] Week 3: Comments & Documentation
-- [ ] Week 4: Functions
-- [ ] Week 5: AI Tools & Prompt Engineering
-- [ ] Week 6: Git Workflow & Collaboration
+- [x] Week 2: Meaningful Names
+- [x] Week 3: Comments & Documentation
+- [x] Week 4: Functions
+- [x] Week 5: AI Tools & Prompt Engineering
+- [x] Week 6: Git Workflow & Collaboration
 
 ## Phase 2 · Architecture
-- [ ] Week 7: Classes & Encapsulation
+- [x] Week 7: Classes & Encapsulation
 - [ ] Week 8: Repository Pattern
 - [ ] Week 9: Service Layer & DTOs
 - [ ] Week 10: Error Handling & Validation

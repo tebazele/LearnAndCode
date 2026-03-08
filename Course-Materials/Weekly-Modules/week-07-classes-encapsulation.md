@@ -157,14 +157,30 @@ dotnet test TaskFlowAPI.sln
 ### Journal:
 
 - *Objects vs. Data Structures: Look at TaskDto.cs and your new TaskEntity.cs. Which one is a Data Structure? Which one is an Object? Why?*
+
+TaskDto is a struct because it only has data.
+TaskEntity is an object because it has functionality. It does stuff.
 - *The "Hybrid" Trap: Clean Code warns against "Hybrids" (half object, half data structure). Did we create a hybrid? Why or why not?*
+
+We did not because all the data is hidden.
+
 - *EF Core Friction: How did the requirement to use a private parameterless constructor make you feel about the tool (EF Core) dictating your design?*
+
+It was weird
 
 ### Discussion Prep:
 
 - *Why do we allow TaskDto to have public setters if we are so strict about TaskEntity?*
+
+Task Dto is a dumb data carrier and represents a copy of our actual data.
+
 - *How does this change affect how we write Unit Tests for TaskEntity?*
+
+We should test the fail cases of trying to construct a task without a title to make sure we have stuff set up correctly. 
+
 - *Share the specific compiler error you hit in TaskService and how you fixed it.*
+
+TaskEntity cannot be called with 'new'
 
 ## 10. Time Estimate
 
