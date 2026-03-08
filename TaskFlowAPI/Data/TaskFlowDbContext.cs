@@ -4,6 +4,7 @@
 // This class is the heart of our data access layer when using Entity Framework (EF) Core.
 
 using Microsoft.EntityFrameworkCore; // Imports the core functionality of Entity Framework Core.
+using Microsoft.VisualBasic;
 using TaskFlowAPI.Entities; // Imports our data models (entities) so EF Core knows about them.
 
 namespace TaskFlowAPI.Data;
@@ -108,25 +109,9 @@ public class TaskFlowDbContext : DbContext
             }
         );
 
-        modelBuilder.Entity<TaskEntity>().HasData(
-            new TaskEntity
-            {
-                Id = 1,
-                Title = "Wireframe onboarding flow",
-                Description = "Starter task included for Week 2 naming refactor.",
-                Priority = 1,
-                ProjectId = 1,
-                CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, DateTimeKind.Utc)
-            },
-            new TaskEntity
-            {
-                Id = 2,
-                Title = "Interview stakeholders",
-                Description = "Use this to practice refactoring and testing.",
-                Priority = 2,
-                ProjectId = 1,
-                CreatedAt = new DateTime(2024, 1, 2, 0, 0, 0, DateTimeKind.Utc)
-            }
-        );
+        var task1 = TaskEntity.Create("Wireframe onboarding flow", 1);
+        var task2 = TaskEntity.Create("Interview stakeholders", 2);
+
+        modelBuilder.Entity<TaskEntity>().HasData(task1, task2);
     }
 }

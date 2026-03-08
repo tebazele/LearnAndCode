@@ -3,6 +3,9 @@
 // It is the most detailed and authoritative data model for a task in our system.
 // Entity Framework (EF) Core uses this class to interact with the `Tasks` table in the database.
 
+using Microsoft.AspNetCore.Components.Web;
+using TaskFlowAPI.Exceptions;
+
 namespace TaskFlowAPI.Entities;
 
 /// <summary>
@@ -14,66 +17,78 @@ namespace TaskFlowAPI.Entities;
 /// </summary>
 public class TaskEntity
 {
-    // TODO Week 7: Replace these auto-properties with properly encapsulated members.
-    
-    /// <summary>
-    /// The unique identifier and Primary Key for the task.
-    /// </summary>
+    private TaskEntity(string title, int projectId)
+    {
+        if (string.IsNullOrEmpty(title))
+        {
+            throw new DomainValidationException("Title cannot be empty");
+        }
+        Title = title;
+        ProjectId = projectId;
+        CreatedAt = DateTime.UtcNow;
+        IsCompleted = false;
+        Priority = 1;
+    }
+
+    // for EF core
+    private TaskEntity() { }
     public int Id { get; set; }
+    // Title can only be set within the class itself (domain method below)
+    public string Title { get; private set; } = string.Empty;
+    // private string _title = string.Empty;
+    // public required string Title
+    // {
+    //     get { return _title; }
+    //     set
+    //     {
+    //         if (string.IsNullOrEmpty(value))
+    //         {
+    //             throw new ArgumentException("Title cannot be empty");
+    //         }
+    //         _title = value;
+    //     }
+    // }
 
-    // TODO Week 7: Enforce non-empty titles and move validation into rich domain behavior.
-    /// <summary>
-    /// The title of the task. This is a required field.
-    /// </summary>
-    public string Title { get; set; } = string.Empty;
-
-    /// <summary>
-    /// An optional, detailed description of the task.
-    /// </summary>
     public string? Description { get; set; }
 
-    // TODO Week 7: Replace primitive priority with value object or guarded property.
-    /// <summary>
-    /// A numerical priority for the task.
-    /// </summary>
-    public int Priority { get; set; }
+    private int _priority;
+    public int Priority
+    {
+        get { return _priority; }
+        set
+        {
+            if (value < 0 || value > 16)
+            {
+                throw new ArgumentException("Priority must be between 1 and 15");
+            }
+            _priority = value;
+        }
+    }
 
-    /// <summary>
-    /// The optional date that the task is due.
-    /// </summary>
     public DateTime? DueDate { get; set; }
 
-    /// <summary>
-    /// A flag indicating if the task has been completed.
-    /// </summary>
-    public bool IsCompleted { get; set; }
+    public bool IsCompleted { get; private set; }
 
-    /// <summary>
-    /// The timestamp of when the task was created. Defaults to the current UTC time.
-    /// </summary>
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
 
-    /// <summary>
-    /// The timestamp of when the task was marked as complete. Null if not completed.
-    /// </summary>
-    public DateTime? CompletedAt { get; set; }
+    public DateTime? CompletedAt { get; private set; }
 
-    // These two properties work together to define the relationship to the ProjectEntity.
-
-    /// <summary>
-    /// This is the "foreign key" property.
-    /// It holds the ID of the Project that this Task belongs to.
-    /// EF Core uses this to create the relationship between the Tasks and Projects tables in the database.
-    /// </summary>
     public int ProjectId { get; set; }
 
-    /// <summary>
-    /// This is a "navigation property".
-    /// It allows us to easily access the related ProjectEntity object from a TaskEntity instance.
-    /// For example, you could get the project name via `myTask.Project.Name`.
-    /// The `?` indicates that it can be null, though in a valid database state, it should be populated if ProjectId has a value.
-    /// </summary>
+    private ProjectEntity? _project;
     public ProjectEntity? Project { get; set; }
 
+    public static TaskEntity Create(string title, int projectId)
+    {
+        return new TaskEntity(title, projectId);
+    }
+
+    public void Complete()
+    {
+        if (IsCompleted) return;
+
+        IsCompleted = true;
+        CompletedAt = DateTime.UtcNow;
+    }
     // TODO Week 7: Add domain behaviors like Complete, Reopen, UpdateDetails, etc.
 }
