@@ -79,15 +79,15 @@ builder.Services.AddMemoryCache(); // Adds a default in-memory cache service.
 builder.Services.AddResponseCompression(); // Adds services for compressing HTTP responses.
 
 // Add CORS policy
-// builder.Services.AddCors(options =>
-// {
-//     options.AddPolicy("AllowAll", policy =>
-//     {
-//         policy.AllowAnyOrigin()
-//               .AllowAnyMethod()
-//               .AllowAnyHeader();
-//     });
-// });
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
 
 // TODO Week 11: Register TaskMapper and validators once extracted
 // TODO Week 12: Register task filter strategies and composite filter
@@ -115,7 +115,7 @@ app.UseTaskFlowExceptionHandler();
 
 app.UseSerilogRequestLogging(); // Adds a middleware that logs details about each incoming request.
 app.UseResponseCompression(); // Compresses responses to save bandwidth.
-// app.UseHttpsRedirection(); // Redirects HTTP requests to HTTPS.
+app.UseHttpsRedirection(); // Redirects HTTP requests to HTTPS.
 app.UseAuthorization(); // Applies authorization policies.
 
 // This middleware is responsible for routing incoming requests to the correct controller action.

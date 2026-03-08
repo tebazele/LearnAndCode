@@ -11,7 +11,7 @@ Mark a checkbox only when the assignment is complete, tests pass, and you have s
 - [x] Week 6: Git Workflow & Collaboration
 
 ## Phase 2 · Architecture
-- [ ] Week 7: Classes & Encapsulation
+- [x] Week 7: Classes & Encapsulation
 - [ ] Week 8: Repository Pattern
 - [ ] Week 9: Service Layer & DTOs
 - [ ] Week 10: Error Handling & Validation

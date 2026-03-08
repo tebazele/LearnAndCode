@@ -126,13 +126,13 @@ public class TaskService : ITaskService
     /// <returns>An entity ready to be saved to the database.</returns>
     internal TaskEntity MapToEntity(CreateTaskRequest request)
     {
-        return new TaskEntity
-        {
-            Title = request.Title ?? string.Empty,
-            Description = request.Description,
-            Priority = request.Priority ?? 0,
-            DueDate = request.DueDate,
-            ProjectId = request.ProjectId ?? 1 // Default to project 1 if not provided.
-        };
+        var entity = TaskEntity.Create(request.Title!, request.ProjectId ?? 0);
+        
+        entity.Description = request.Description;
+        entity.Priority = request.Priority ?? 1;
+        entity.DueDate = request.DueDate;
+
+        return entity;
+        
     }
 }

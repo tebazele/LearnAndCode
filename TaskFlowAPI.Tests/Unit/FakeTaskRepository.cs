@@ -45,4 +45,9 @@ public sealed class FakeTaskRepository : ITaskRepository
         // TODO Week 13: Delete should be idempotent: if entity is missing, do nothing (no throw).
         throw new NotImplementedException("Week 13: Implement FakeTaskRepository.DeleteAsync");
     }
+
+    public Task<List<TaskEntity>> GetFilteredTasks(string filterString, CancellationToken cancellationToken = default)
+    {
+        throw new NotImplementedException("working on it");
+    }
 }

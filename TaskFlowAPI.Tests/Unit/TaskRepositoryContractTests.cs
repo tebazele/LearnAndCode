@@ -49,11 +49,7 @@ public class TaskRepositoryContractTests
         await using var fixture = await RepositoryFixture.CreateAsync(repositoryKind);
         var repository = fixture.Repository;
 
-        var entity = new TaskEntity
-        {
-            Title = "Week 13 contract test task",
-            ProjectId = RepositoryFixture.DefaultProjectId
-        };
+        var entity = TaskEntity.Create("Week 13 contract test task",RepositoryFixture.DefaultProjectId);
 
         // Act
         var created = await repository.CreateAsync(entity, cancellationToken: default);
@@ -72,13 +68,8 @@ public class TaskRepositoryContractTests
         await using var fixture = await RepositoryFixture.CreateAsync(repositoryKind);
         var repository = fixture.Repository;
 
+        var entity = TaskEntity.Create("Not persisted", RepositoryFixture.DefaultProjectId);
         // This entity is intentionally not persisted first.
-        var entity = new TaskEntity
-        {
-            Id = 999,
-            Title = "Not persisted",
-            ProjectId = RepositoryFixture.DefaultProjectId
-        };
 
         // Act
         Func<Task> act = async () => await repository.DeleteAsync(entity, cancellationToken: default);
