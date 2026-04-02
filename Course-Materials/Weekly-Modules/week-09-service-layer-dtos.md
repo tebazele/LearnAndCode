@@ -61,10 +61,10 @@ This week, we will focus on implementing business logic in the service layer and
    ```
    
    **Checkpoint - Ask yourself:**
-   - [ ] Did I call repository's async method?
-   - [ ] Did I pass cancellationToken through?
-   - [ ] Did I map ALL entities to DTOs?
-   - [ ] Why return DTO instead of entity? (Hint: See Decision Framework)
+   - [x] Did I call repository's async method?
+   - [x] Did I pass cancellationToken through?
+   - [x] Did I map ALL entities to DTOs?
+   - [x] Why return DTO instead of entity? (Hint: See Decision Framework)
 
 4. **Implement GetAsync (20 min)**
    
@@ -88,9 +88,9 @@ This week, we will focus on implementing business logic in the service layer and
    ```
    
    **Checkpoint - Ask yourself:**
-   - [ ] What happens if id doesn't exist? (Should return null, not throw)
-   - [ ] Did I log the warning?
-   - [ ] Why check null HERE instead of in repository? (Service handles business logic)
+   - [x] What happens if id doesn't exist? (Should return null, not throw)
+   - [x] Did I log the warning?
+   - [x] Why check null HERE instead of in repository? (Service handles business logic)
 
 5. **Implement AddAsync (25 min)**
    
@@ -123,10 +123,10 @@ This week, we will focus on implementing business logic in the service layer and
    ```
    
    **Checkpoint - Ask yourself:**
-   - [ ] Why validate here instead of controller? (Service = business logic layer)
-   - [ ] Why use `TaskEntity.Create()` from Week 7? (Factory enforces invariants)
-   - [ ] What information is in the log? (Id and Title for traceability)
-   - [ ] Why return DTO instead of entity? (API boundary - don't expose domain internals)
+   - x ] Why validate here instead of controller? (Service = business logic layer)
+   - [x] Why use `TaskEntity.Create()` from Week 7? (Factory enforces invariants)
+   - [x] What information is in the log? (Id and Title for traceability)
+   - [x] Why return DTO instead of entity? (API boundary - don't expose domain internals)
 
 6. **Update Mapping Helper (10 min)**
    
@@ -151,9 +151,9 @@ This week, we will focus on implementing business logic in the service layer and
    ```
    
    **Checkpoint - Ask yourself:**
-   - [ ] Did I handle `Project` navigation property safely? (null check with `?.`)
-   - [ ] Are all Entity properties represented in DTO?
-   - [ ] Why is DTO flat (no nested Project object)? (API simplicity)
+   - [x] Did I handle `Project` navigation property safely? (null check with `?.`)
+   - [x] Are all Entity properties represented in DTO?
+   - [x] Why is DTO flat (no nested Project object)? (API simplicity)
 
 7. Run build and tests:
    ```bash
@@ -201,9 +201,10 @@ Optional manual testing:
 ### Discussion Prep:
 
 - *How does the service shield controllers from repository details?*
-- *What validation gaps remain before Week 10?*
+separation of concerns -- service layer separates controllers (handle routing) from repositories (handle moving data)
+- *What validation gaps remain before Week 10?* FluentValidation -- AbstractValidator and setting rules so you can collect validation errors and return all at once
 - *How will you extract mapper/validator in Week 11 without breaking consumers?*
-- *Where might AutoMapper or manual mappers introduce risk in future refactors?*
+- *Where might AutoMapper or manual mappers introduce risk in future refactors?* if someone changes a key in the entity or dto
 - *What is the relationship between organizing objects and data structures and the Quality Manifesto's emphasis on technical excellence?*
 
 ## 10. Time Estimate

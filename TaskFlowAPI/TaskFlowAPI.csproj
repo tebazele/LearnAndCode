@@ -11,7 +11,7 @@
   -->
   <PropertyGroup>
     <!-- Specifies the target framework for the application. `net10.0` means we are using .NET 10. -->
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net9.0</TargetFramework>
     <!-- Enables nullable reference types. This helps prevent null reference exceptions by making the compiler warn you about potential nulls. -->
     <Nullable>enable</Nullable>
     <!-- Enables implicit global usings. The compiler will automatically generate a file with common `using` statements (like `System`, `System.Linq`, etc.) so you don't have to add them to every file. -->
@@ -48,13 +48,13 @@
       The `PrivateAssets` and `IncludeAssets` tags control how this dependency is used and published.
       `PrivateAssets="all"` means this package is only for development and won't be published with the final application.
     -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.1">
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.4">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     
     <!-- The EF Core database provider for SQLite. -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.4" />
     
     <!-- Serilog: A structured logging library for .NET. -->
     <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />

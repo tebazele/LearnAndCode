@@ -12,7 +12,7 @@ Mark a checkbox only when the assignment is complete, tests pass, and you have s
 
 ## Phase 2 · Architecture
 - [x] Week 7: Classes & Encapsulation
-- [ ] Week 8: Repository Pattern
+- [x] Week 8: Repository Pattern
 - [ ] Week 9: Service Layer & DTOs
 - [ ] Week 10: Error Handling & Validation
 

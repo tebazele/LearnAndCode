@@ -37,12 +37,12 @@ namespace TaskFlowAPI.Controllers
         }
 
         [HttpGet("project-summary/{projectId}")]
-        public async Task<IActionResult> GenerateProjectSummaryReport(int projectId, CancellationToken cancellationToken)
+        public async Task<IActionResult> GenerateProjectSummaryReport(int projectId, string filter, CancellationToken cancellationToken)
         {
             try
             {
                 _reportsService.ValidateProjectId(projectId);
-                List<TaskDto> tasks = await _taskService.GetFilteredTasks(projectId, new CancellationToken());
+                List<TaskDto> tasks = await _taskService.GetFilteredTasks(projectId, filter, new CancellationToken());
 
                 ProjectSummaryDto summary = _reportsService.GenerateReport(projectId, tasks);
                 //Honestly not sure what this is doing, so leaving it in until week 22

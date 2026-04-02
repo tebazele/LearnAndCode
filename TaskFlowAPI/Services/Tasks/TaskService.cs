@@ -1,56 +1,90 @@
-using Microsoft.Extensions.Logging; 
-using TaskFlowAPI.DTOs.Requests; 
-using TaskFlowAPI.DTOs.Responses; 
-using TaskFlowAPI.Entities; 
-using TaskFlowAPI.Repositories.Interfaces; 
-using TaskFlowAPI.Services.Interfaces; 
+using Microsoft.Extensions.Logging;
+using TaskFlowAPI.DTOs.Requests;
+using TaskFlowAPI.DTOs.Responses;
+using TaskFlowAPI.Entities;
+using TaskFlowAPI.Repositories.Interfaces;
+using TaskFlowAPI.Services.Interfaces;
 
 namespace TaskFlowAPI.Services.Tasks;
 
-/// <summary>
-/// Week 9 scaffolding: methods throw until students implement them using repository + mapping helpers.
+/// <summary>.
 /// Week 11: students will refactor mapper/validator logic into dedicated classes.
 /// </summary>
 public class TaskService : ITaskService
 {
-    private readonly ITaskRepository _taskRepository; 
-    private readonly ILogger<TaskService> _logger; 
+    private readonly ITaskRepository _taskRepository;
+    private readonly ILogger<TaskService> _logger;
     public TaskService(ITaskRepository taskRepository, ILogger<TaskService> logger)
     {
         _taskRepository = taskRepository;
         _logger = logger;
     }
 
-    /// <summary>
-    /// TODO Week 9: Fetch all tasks, map to DTOs, and return as read-only list.
-    /// Steps provided in assignment doc.
-    /// </summary>
-    public Task<List<TaskDto>> GetAll(CancellationToken cancellationToken = default)
+    public async Task<List<TaskDto>> GetAll(CancellationToken cancellationToken = default)
     {
-        // In Week 9, you will replace this with the actual logic to fetch tasks from the repository.
-        throw new NotImplementedException("Week 9: Implement GetAll and return TaskDto list.");
+        var entities = await _taskRepository.GetAllAsync(cancellationToken);
+        var dtos = entities.Select(MapToDto).ToList();
+        // var dtos = entities.Select(e => MapToDto(e)).ToList();
+
+        return dtos;
+
+        // var dtos = entities.Select(e => new TaskDto
+        //     {
+        //     Id = e.Id,
+        //     Title = e.Title,
+        //     Description = e.Description,
+        //     Priority = e.Priority,
+        //     DueDate = e.DueDate,
+        //     IsCompleted = e.IsCompleted,
+        //     CreatedAt = e.CreatedAt,
+        //     CompletedAt = e.CompletedAt,
+        //     ProjectId = e.ProjectId,
+        //     ProjectName = e.Project?.Name ?? string.Empty
+        // }).ToList();
     }
 
-    public Task<List<TaskDto>> GetFilteredTasks(int id, CancellationToken cancellationToken = default)
+    public async Task<List<TaskDto>> GetFilteredTasks(int id, string filter, CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException("Not implemented");
+        var entities = await _taskRepository.GetFilteredTasks(filter, cancellationToken);
+        var dtos = entities.Select(MapToDto).ToList();
+        // var dtos = entities.Select(e => MapToDto(e)).ToList();
+
+        return dtos;
     }
 
-    /// <summary>
-    /// TODO Week 9: Fetch a single task. Throw or return null when not found (see doc for guidance).
-    /// </summary>
-    public Task<TaskDto?> GetOne(int id, CancellationToken cancellationToken = default)
+    public async Task<TaskDto?> GetOne(int id, CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException("Week 9: Implement Get and handle not-found behavior.");
+        var entity = await _taskRepository.GetByIdAsync(id, cancellationToken);
+
+        if (entity == null)
+        {
+            _logger.LogWarning("Task {TaskId} not found", id);
+            return null;
+        }
+
+        return MapToDto(entity);
     }
 
-    /// <summary>
-    /// TODO Week 9: Validate request (temporary inline validation).
-    /// Week 10 adds FluentValidation + custom exceptions.
-    /// </summary>
-    public Task<TaskDto> CreateTask(CreateTaskRequest request, CancellationToken cancellationToken = default)
+    public async Task<TaskDto> CreateTask(CreateTaskRequest request, CancellationToken cancellationToken = default)
     {
-        throw new NotImplementedException("Week 9: Implement Add to create a new task.");
+        if (string.IsNullOrWhiteSpace(request.Title)) throw new ArgumentException("Title is required", nameof(request.Title));
+
+        if (request.ProjectId <= 0)
+        {
+            throw new ArgumentException("Project ID must be positive!", nameof(request.ProjectId));
+
+        }
+
+        var entity = TaskEntity.Create(request.Title, request.ProjectId.Value);
+        entity.Description = request.Description;
+        entity.DueDate = request.DueDate;
+        entity.Priority = request.Priority ?? 1;
+
+        var savedEntity = await _taskRepository.CreateAsync(entity, cancellationToken);
+
+        _logger.LogInformation("Created task {taskId}: {Title}", savedEntity.Id, savedEntity.Title);
+
+        return MapToDto(savedEntity);
     }
 
     public Task<bool> UpdateTaskAsync(int id, CreateTaskRequest updatedTask, CancellationToken cancellationToken = default)
@@ -63,28 +97,6 @@ public class TaskService : ITaskService
         throw new NotImplementedException("working on it.");
     }
 
-    // WEEK 4 TODO: Implement UpdateTaskAsync and DeleteTaskAsync
-    //
-    // Both methods should:
-    //   1. Match the signatures you defined in ITaskService exactly
-    //   2. Throw NotImplementedException with message: "Week 9: Implement [operation] logic"
-    //   3. Have the async keyword in the method signature
-    //
-    // Example structure:
-    //   public async Task<ReturnType> MethodName(parameters)
-    //   {
-    //       throw new NotImplementedException("Week 9: Implement update logic");
-    //   }
-    //
-    // After adding, run 'dotnet build' - you should see warnings about NotImplementedException (expected!).
-    // If you see errors about "does not implement interface member", your signatures don't match the interface.
-    
-
-    // Helper methods are used to encapsulate logic that is repeated within a class.
-    // These two methods handle the conversion between database "Entity" objects and "DTO" (Data Transfer Objects).
-    // This is an important separation: Entities map to the database, while DTOs map to what the outside world (the client) sees.
-    // Helper methods intentionally private for Week 11 extraction into TaskMapper / TaskValidator classes.
-    
     // CODE SMELL: Feature Envy (Clean Code Ch 17, p. 291)
     // This method accesses multiple properties of TaskEntity to create a DTO.
     // The mapping logic should be in a dedicated mapper class, not in the service.
@@ -127,12 +139,12 @@ public class TaskService : ITaskService
     internal TaskEntity MapToEntity(CreateTaskRequest request)
     {
         var entity = TaskEntity.Create(request.Title!, request.ProjectId ?? 0);
-        
+
         entity.Description = request.Description;
         entity.Priority = request.Priority ?? 1;
         entity.DueDate = request.DueDate;
 
         return entity;
-        
+
     }
 }
