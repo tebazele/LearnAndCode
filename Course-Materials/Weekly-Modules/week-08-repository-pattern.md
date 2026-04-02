@@ -72,10 +72,10 @@ This week, we will focus on the principles of organizing systems, emphasizing ho
    **Pattern:** Similar to GetAllAsync, but use `.FirstOrDefaultAsync(t => t.Id == id)`
    
    **Self-Check After Implementation:**
-   - [ ] Used `AsNoTracking()`?
-   - [ ] Included `Project` navigation property?
-   - [ ] Returns `null` if not found (NOT exception)?
-   - [ ] Passed `cancellationToken`?
+   - [x] Used `AsNoTracking()`?
+   - [x] Included `Project` navigation property?
+   - [x] Returns `null` if not found (NOT exception)?
+   - [x] Passed `cancellationToken`?
    
    ```csharp
    // Template to guide you:
@@ -93,9 +93,9 @@ This week, we will focus on the principles of organizing systems, emphasizing ho
    **Pattern:** `Add` entity, then `SaveChangesAsync`
    
    **Self-Check After Implementation:**
-   - [ ] Called `SaveChangesAsync()`?
-   - [ ] Returned entity with generated `Id`?
-   - [ ] Used `cancellationToken` in SaveChangesAsync?
+   - [x] Called `SaveChangesAsync()`?
+   - [x] Returned entity with generated `Id`?
+   - [x] Used `cancellationToken` in SaveChangesAsync?
    
    ```csharp
    // Template:
@@ -114,9 +114,9 @@ This week, we will focus on the principles of organizing systems, emphasizing ho
    **Note:** EF Core must be tracking the entity to detect changes
    
    **Self-Check:**
-   - [ ] Called `SaveChangesAsync()`?
-   - [ ] Entity is tracked (don't use AsNoTracking for updates)?
-   - [ ] Used `cancellationToken`?
+   - [x] Called `SaveChangesAsync()`?
+   - [x] Entity is tracked (don't use AsNoTracking for updates)?
+   - [x] Used `cancellationToken`?
 
 6. **Implement DeleteAsync (15 min)**
    
@@ -125,9 +125,9 @@ This week, we will focus on the principles of organizing systems, emphasizing ho
    **Important:** Silently succeed if entity doesn't exist (idempotent operation)
    
    **Self-Check:**
-   - [ ] Null check (don't throw if missing)?
-   - [ ] Called `SaveChangesAsync()` only if entity found?
-   - [ ] Used `cancellationToken`?
+   - [x] Null check (don't throw if missing)?
+   - [x] Called `SaveChangesAsync()` only if entity found?
+   - [x] Used `cancellationToken`?
 
 7. **Optional:** Add `cancellationToken.ThrowIfCancellationRequested()` at method start for long operations.
 
